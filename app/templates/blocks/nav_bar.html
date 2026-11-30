@@ -15,7 +15,7 @@
         </nav>
         <div class="header-actions">
             {% if landing_page %}
-                <a class="button button--small header-buy" href="{% url 'checkout' %}">Começar <span aria-hidden="true">↗</span></a>
+                <a class="button button--small header-buy" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}WhatsApp{% else %}Começar{% endif %} <span aria-hidden="true">↗</span></a>
             {% endif %}
             {% if user.is_authenticated %}
                 {% include "blocks/profile_menu.html" %}

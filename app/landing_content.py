@@ -114,7 +114,7 @@ FAQS = (
     ),
     (
         "O que acontece depois de confirmar minha inscrição?",
-        "Você segue para o WhatsApp com uma mensagem pronta para a equipe da PRO, que orienta os próximos passos.",
+        "Depois que o Mercado Pago confirma o pagamento, sua matrícula e o contato da equipe pelo WhatsApp ficam disponíveis no site.",
     ),
 )
 

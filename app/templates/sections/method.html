@@ -51,7 +51,7 @@
             </div>
             <div>
                 <p>Conforme você progride ou sua rotina muda, o treino pode ser ajustado. O acompanhamento ajuda a decidir quando aumentar a carga, adaptar um exercício ou repensar a estratégia.</p>
-                <a class="text-link" href="{% url 'checkout' %}">Quero treinar com direção
+                <a class="text-link" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}Falar no WhatsApp{% else %}Quero treinar com direção{% endif %}
                     {% include "blocks/arrow.html" %}
                 </a>
             </div>

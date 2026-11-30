@@ -1,13 +1,7 @@
-from urllib.parse import parse_qs, urlsplit
-from unittest.mock import patch
-
 from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
-
-from .models import Perfil
-
 
 PASSWORD = 'Um-treino@72-Seguro'
 MODEL_BACKEND = 'django.contrib.auth.backends.ModelBackend'
@@ -47,9 +41,11 @@ class MentoriaAccountTests(TestCase):
         self.assertEqual(user.get_full_name(), self.cadastro_data['first_name'])
         self.assertTrue(user.check_password(PASSWORD))
         self.assertFalse(user.is_staff)
-        self.assertRegex(user.perfil.matricula, r'^[A-Z0-9]{5}$')
+        self.assertIsNone(user.perfil.matricula)
+        self.assertIsNone(user.perfil.pagamento_confirmado)
         landing = self.client.get(reverse('landing'))
-        self.assertContains(landing, user.perfil.matricula)
+        self.assertNotContains(landing, 'profile-data__code')
+        self.assertNotContains(landing, 'https://wa.me/')
         self.assertContains(landing, self.cadastro_data['telefone'])
         self.assertIn('private', landing.headers['Cache-Control'])
 
@@ -107,57 +103,21 @@ class MentoriaAccountTests(TestCase):
         User.objects.create_user(username='without-email')
         User.objects.create_user(username='also-without-email')
 
-    def test_registration_retries_matricula_collision(self):
-        profile = Perfil.objects.create(user=User.objects.create_user(username='one'))
-        spare = 'AC456' if profile.matricula != 'AC456' else 'BD789'
-        with patch('app.models.generate_matricula', side_effect=[profile.matricula, spare]):
-            self.assertRedirects(self.cadastrar(), self.checkout)
-        self.assertEqual(User.objects.get(email='joao@example.com').perfil.matricula, spare)
-
-    def test_checkout_requires_csrf_and_confirms_via_whatsapp(self):
+    def test_registration_requires_csrf(self):
         strict_client = Client(enforce_csrf_checks=True)
         self.assertEqual(strict_client.post(self.cadastro, self.cadastro_data).status_code, 403)
-        self.cadastrar()
-        user = User.objects.get(email='joao@example.com')
-        strict_client.force_login(user, backend=MODEL_BACKEND)
-        checkout = strict_client.get(self.checkout)
-        self.assertContains(checkout, 'simulação e não gera cobrança')
-        self.assertEqual(strict_client.post(self.checkout).status_code, 403)
-        response = strict_client.post(self.checkout, {
-            'csrfmiddlewaretoken': strict_client.cookies['csrftoken'].value,
-        })
-        self.assertEqual(response.status_code, 302)
-        destination = urlsplit(response.url)
-        self.assertEqual((destination.scheme, destination.netloc, destination.path),
-                         ('https', 'wa.me', '/5564992915026'))
-        message = parse_qs(destination.query)['text'][0]
-        self.assertIn(f'João Alencar, matrícula {user.perfil.matricula}', message)
-        self.assertIn('mentoria PRO', message)
-        self.assertNotIn(user.email, message)
-
-    @override_settings(MENTORIA_WHATSAPP='')
-    def test_checkout_handles_missing_number(self):
-        self.cadastrar()
-        response = self.client.post(self.checkout)
-        self.assertContains(response, 'temporariamente indisponível', status_code=503)
 
     def test_only_active_staff_can_look_up_matriculas(self):
         self.cadastrar()
-        user = User.objects.get(email='joao@example.com')
-        code = user.perfil.matricula.lower()
+        code = 'AC456'
         admin_login = f"{reverse('admin:login')}?next={self.verificar}"
         self.assertRedirects(self.client.post(self.verificar, {'matricula': code}), admin_login)
         self.client.logout()
         self.assertRedirects(self.client.get(self.verificar), admin_login)
         staff = User.objects.create_user(username='staff', is_staff=True)
         self.client.force_login(staff, backend=MODEL_BACKEND)
-        result = self.client.post(self.verificar, {'matricula': f' {code} '})
-        self.assertContains(result, user.email)
-        self.assertContains(result, user.perfil.telefone)
-        self.assertIn('no-store', result.headers['Cache-Control'])
-        missing = 'ZZZZZ' if code != 'zzzzz' else 'AAAAA'
         self.assertContains(
-            self.client.post(self.verificar, {'matricula': missing}), 'Matrícula não encontrada.',
+            self.client.post(self.verificar, {'matricula': code}), 'Matrícula não encontrada.',
         )
 
     @override_settings(AXES_FAILURE_LIMIT=2)

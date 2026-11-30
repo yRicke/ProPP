@@ -1,12 +1,8 @@
-from urllib.parse import urlencode
-
 from django.conf import settings
 from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import RedirectURLMixin
 from django.db import IntegrityError
 from django.shortcuts import redirect, render
-from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
@@ -51,35 +47,16 @@ class CadastroView(RedirectURLMixin, FormView):
         return super().form_valid(form)
 
 
-@never_cache
-@login_required
-@require_http_methods(['GET', 'HEAD', 'POST'])
-def checkout(request):
-    number = settings.MENTORIA_WHATSAPP
-    if request.method == 'POST' and number:
-        perfil = Perfil.for_user(request.user)
-        name = request.user.get_full_name() or request.user.username
-        message = (
-            f'Olá! Sou {name}, matrícula {perfil.matricula}. '
-            'Acabei de confirmar minha inscrição na mentoria PRO '
-            'e gostaria de saber quais são os próximos passos.'
-        )
-        return redirect(f'https://wa.me/{number}?{urlencode({"text": message})}')
-
-    return render(
-        request, 'accounts/checkout.html', {'whatsapp_configured': bool(number)},
-        status=503 if request.method == 'POST' else 200,
-    )
-
-
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def verificar_matricula(request):
     form = MatriculaForm(request.POST if request.method == 'POST' else None)
     perfil = None
     searched = form.is_bound and form.is_valid()
     if searched:
-        perfil = Perfil.objects.select_related('user').filter(
+        perfil = Perfil.objects.select_related('user', 'pagamento_confirmado').filter(
             matricula=form.cleaned_data['matricula'],
+            pagamento_confirmado__ambiente=settings.MERCADO_PAGO_AMBIENTE,
+            pagamento_confirmado__estado='pago',
         ).first()
     return render(
         request, 'accounts/matricula.html',

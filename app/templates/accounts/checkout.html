@@ -2,13 +2,26 @@
 {% block title %}Inscrição na mentoria | PRO{% endblock %}
 {% block heading %}Inscrição na mentoria{% endblock %}
 {% block panel %}
-    <p>Confirme para abrir o WhatsApp com uma mensagem pronta para a equipe da PRO. Por enquanto, esta etapa é uma simulação e não gera cobrança.</p>
-    {% if whatsapp_configured %}
+    {% if pago %}
+        {% include "accounts/pagamento_confirmado.html" %}
+    {% elif not configurado %}
+        <p role="status">O pagamento está temporariamente indisponível.</p>
+    {% elif not tem_email %}
+        <p role="status">Sua conta precisa de um e-mail para iniciar o pagamento.</p>
+    {% else %}
+        <p>O pagamento de <strong>R$ {{ valor|floatformat:2 }}</strong> é feito no Mercado Pago. Após a confirmação, sua matrícula e o contato da equipe ficam disponíveis aqui.</p>
+        {% if ambiente_teste %}
+            <p class="account-note">Ambiente de teste. Use um cartão de teste do Mercado Pago.</p>
+        {% endif %}
+        {% if erro %}
+            <p class="account-note" role="alert">Não foi possível iniciar o pagamento. Tente novamente em instantes.</p>
+        {% endif %}
         <form method="post" class="account-form">
             {% csrf_token %}
-            <button class="button button--full" type="submit">Confirmar e abrir WhatsApp {% include "blocks/arrow.html" %}</button>
+            <button class="button button--full" type="submit">Pagar com Mercado Pago {% include "blocks/arrow.html" %}</button>
         </form>
-    {% else %}
-        <p class="account-note" role="status">O contato pelo WhatsApp está temporariamente indisponível.</p>
+    {% endif %}
+    {% if pedido_aberto %}
+        <p class="account-note"><a href="{% url 'checkout-retorno' pedido_aberto.pk %}">Consultar pagamento</a></p>
     {% endif %}
 {% endblock %}

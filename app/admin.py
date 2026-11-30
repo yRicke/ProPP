@@ -18,8 +18,8 @@ class AdminEditarUsuarioForm(UniqueEmailMixin, UserChangeForm):
 
 class PerfilInline(admin.StackedInline):
     model = Perfil
-    fields = ('telefone', 'matricula')
-    readonly_fields = ('matricula',)
+    fields = ('telefone', 'matricula', 'pagamento_confirmado')
+    readonly_fields = ('matricula', 'pagamento_confirmado')
     can_delete = False
 
 

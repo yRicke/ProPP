@@ -18,7 +18,7 @@
     font-weight: 800;
     line-height: 1;
 }
-.account-card > p {
+.account-card > p:not(.status-pago) {
     color: var(--muted);
 }
 .account-form {
@@ -80,4 +80,13 @@
 .account-result h2 {
     margin-bottom: 12px;
     font-size: var(--text-body);
+}
+.status-pago {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    background: #d9f2de;
+    color: #155734;
+    font-size: var(--text-small);
+    font-weight: 800;
 }

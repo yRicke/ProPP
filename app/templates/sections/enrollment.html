@@ -23,10 +23,10 @@
                 <li>Suporte direto para dúvidas e correção por vídeo</li>
                 <li>Ajustes no planejamento e acompanhamento da evolução</li>
             </ul>
-            <a class="button button--full" href="{% url 'checkout' %}">Quero começar minha mentoria
+            <a class="button button--full" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}Falar no WhatsApp{% else %}Quero começar minha mentoria{% endif %}
                 {% include "blocks/arrow.html" %}
             </a>
-            <p class="payment-note">Os próximos passos são combinados com a equipe pelo WhatsApp.</p>
+            <p class="payment-note">{% if mentoria_whatsapp %}<a href="{{ mentoria_whatsapp.url }}">{{ mentoria_whatsapp.numero }}</a>{% else %}Após o pagamento, combine os próximos passos com a equipe pelo WhatsApp.{% endif %}</p>
         </div>
     </div>
 </section>

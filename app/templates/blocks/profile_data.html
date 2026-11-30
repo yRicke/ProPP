@@ -11,8 +11,10 @@
         <dt>Telefone</dt>
         <dd>{{ perfil.telefone|default:"Não informado" }}</dd>
     </div>
-    <div>
-        <dt>Matrícula</dt>
-        <dd class="profile-data__code">{{ perfil.matricula|default:"—" }}</dd>
-    </div>
+    {% if perfil.mentoria_paga %}
+        <div>
+            <dt>Matrícula</dt>
+            <dd class="profile-data__code">{{ perfil.matricula }}</dd>
+        </div>
+    {% endif %}
 </dl>

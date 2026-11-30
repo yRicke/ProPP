@@ -13,7 +13,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 import re
 from datetime import timedelta
+from decimal import Decimal
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
@@ -111,6 +113,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'app.context_processors.contact',
+                'app.context_processors.mentoria',
             ],
         },
     },
@@ -147,6 +150,29 @@ if re.fullmatch(r'[0-9]{10,11}', whatsapp):
     MENTORIA_WHATSAPP = f'55{whatsapp}'
 if whatsapp and not re.fullmatch(r'[1-9][0-9]{7,14}', MENTORIA_WHATSAPP):
     raise ImproperlyConfigured('Configure MENTORIA_WHATSAPP com DDD e número ou no formato internacional.')
+
+MERCADO_PAGO_AMBIENTE = os.environ.get('MERCADO_PAGO_AMBIENTE', 'teste').strip()
+if MERCADO_PAGO_AMBIENTE not in ('teste', 'producao'):
+    raise ImproperlyConfigured('MERCADO_PAGO_AMBIENTE deve ser teste ou producao.')
+MERCADO_PAGO_ACCESS_TOKEN = os.environ.get('MERCADO_PAGO_ACCESS_TOKEN', '').strip()
+MERCADO_PAGO_WEBHOOK_SECRET = os.environ.get('MERCADO_PAGO_WEBHOOK_SECRET', '').strip()
+MERCADO_PAGO_EMAIL_COMPRADOR_TESTE = os.environ.get('MERCADO_PAGO_EMAIL_COMPRADOR_TESTE', '').strip()
+MERCADO_PAGO_URL_PUBLICA = os.environ.get('MERCADO_PAGO_URL_PUBLICA', '').strip().rstrip('/')
+if MERCADO_PAGO_URL_PUBLICA:
+    url_publica = urlsplit(MERCADO_PAGO_URL_PUBLICA)
+    if (
+        url_publica.scheme != 'https' or not url_publica.hostname or url_publica.username
+        or url_publica.path or url_publica.query or url_publica.fragment
+    ):
+        raise ImproperlyConfigured('MERCADO_PAGO_URL_PUBLICA deve ser a origem HTTPS pública do site.')
+
+valor_mentoria = os.environ.get('MENTORIA_VALOR', '').strip()
+if valor_mentoria and (
+    not re.fullmatch(r'[0-9]{1,8}(\.[0-9]{1,2})?', valor_mentoria)
+    or Decimal(valor_mentoria) <= 0
+):
+    raise ImproperlyConfigured('MENTORIA_VALOR deve ser positivo, no formato 0.00.')
+MENTORIA_VALOR = Decimal(valor_mentoria).quantize(Decimal('0.01')) if valor_mentoria else None
 
 
 # Password validation

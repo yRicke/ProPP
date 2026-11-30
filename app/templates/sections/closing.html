@@ -5,7 +5,7 @@
             <br>
             <span>SUA EVOLUÇÃO.</span>
         </h2>
-        <a class="button" href="{% url 'checkout' %}">Quero começar minha mentoria
+        <a class="button" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}Falar no WhatsApp{% else %}Quero começar minha mentoria{% endif %}
             {% include "blocks/arrow.html" %}
         </a>
     </div>

@@ -439,6 +439,15 @@ em {
 .profile-menu form {
     margin-top: 16px;
 }
+.profile-menu__whatsapp {
+    margin-top: 12px;
+    color: var(--red);
+}
+.profile-menu__whatsapp small {
+    display: block;
+    color: var(--ink);
+    font-size: var(--text-caption);
+}
 .menu-toggle {
     width: 44px;
     height: 44px;

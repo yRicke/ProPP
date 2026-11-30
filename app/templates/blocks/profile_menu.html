@@ -9,6 +9,12 @@
     </summary>
     <div class="profile-menu__panel">
         {% include "blocks/profile_data.html" with account=user perfil=user.perfil only %}
+        {% if mentoria_whatsapp %}
+            <a class="text-link profile-menu__whatsapp" href="{{ mentoria_whatsapp.url }}">
+                <span>Falar no WhatsApp<small>{{ mentoria_whatsapp.numero }}</small></span>
+                {% include "blocks/arrow.html" %}
+            </a>
+        {% endif %}
         {% if user.is_staff %}
             <a class="text-link" href="{% url 'verificar-matricula' %}">Verificar matrícula <span aria-hidden="true">↗</span></a>
         {% endif %}

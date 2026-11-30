@@ -1,0 +1,21 @@
+{% extends "accounts/base.html" %}
+{% block title %}Status do pagamento | PRO{% endblock %}
+{% block heading %}Status do pagamento{% endblock %}
+{% block panel %}
+    {% if pedido.estado == 'pago' %}
+        {% include "accounts/pagamento_confirmado.html" %}
+    {% elif erro %}
+        <p role="alert">Não foi possível consultar o Mercado Pago agora.</p>
+        <p class="account-note"><a href="{% url 'checkout-retorno' pedido.pk %}">Consultar novamente</a></p>
+    {% elif pedido.estado == 'aberto' %}
+        <p>Estamos aguardando a confirmação do Mercado Pago.</p>
+        <p class="account-note"><a href="{% url 'checkout-retorno' pedido.pk %}">Consultar novamente</a></p>
+    {% elif pedido.estado == 'estornado' %}
+        <p>O pagamento foi estornado.</p>
+    {% else %}
+        <p>O pagamento foi encerrado sem confirmação.</p>
+    {% endif %}
+    {% if pedido.estado != 'pago' %}
+        <p class="account-note"><a href="{% url 'checkout' %}">Voltar ao checkout</a></p>
+    {% endif %}
+{% endblock %}

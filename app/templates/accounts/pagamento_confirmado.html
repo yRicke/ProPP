@@ -1,0 +1,9 @@
+<p class="status-pago">Pagamento confirmado</p>
+{% if mentoria_whatsapp %}
+    <div class="account-form">
+        <a class="button button--full" href="{{ mentoria_whatsapp.url }}">Falar no WhatsApp {% include "blocks/arrow.html" %}</a>
+    </div>
+    <p class="account-note"><a href="{{ mentoria_whatsapp.url }}">{{ mentoria_whatsapp.numero }}</a></p>
+{% else %}
+    <p class="account-note">Sua matrícula está disponível no menu da conta.</p>
+{% endif %}

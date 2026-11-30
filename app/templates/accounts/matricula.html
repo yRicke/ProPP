@@ -11,6 +11,7 @@
         <div class="account-result" role="status">
             {% if perfil %}
                 <h2>Matrícula encontrada</h2>
+                <p class="status-pago">Pagamento confirmado</p>
                 {% include "blocks/profile_data.html" with account=perfil.user perfil=perfil only %}
             {% else %}
                 <p>Matrícula não encontrada.</p>
