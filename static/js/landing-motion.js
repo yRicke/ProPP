@@ -80,12 +80,14 @@
 
         // Register asynchronous animations in this media context for cleanup.
         context.add("reveal", (element) => {
+            // Apply the starting opacity in the same frame as the class removal.
             gsap.from(element, {
                 y: 24,
-                autoAlpha: 0,
+                opacity: 0,
+                lazy: false,
                 duration: 0.65,
                 ease: "power3.out",
-                clearProps: "transform,opacity,visibility",
+                clearProps: "transform,opacity",
             });
             const words = element.querySelectorAll("[data-heading] .word");
             if (words.length) {
@@ -100,20 +102,32 @@
             }
         });
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    context.reveal(entry.target);
-                    observer.unobserve(entry.target);
-                });
-            },
-            { threshold: 0.08 },
+        // Only prepare elements below the viewport so visible content never disappears.
+        const viewportHeight = document.documentElement.clientHeight;
+        const elements = [...document.querySelectorAll("[data-reveal]")].filter(
+            (element) => element.getBoundingClientRect().top >= viewportHeight,
         );
-        document
-            .querySelectorAll("[data-reveal]")
-            .forEach((element) => observer.observe(element));
-        return () => observer.disconnect();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(({ target, isIntersecting }) => {
+                if (
+                    !isIntersecting ||
+                    !target.classList.contains("reveal-pending")
+                ) return;
+                observer.unobserve(target);
+                target.classList.remove("reveal-pending");
+                if (!target.matches(":focus-within")) context.reveal(target);
+            });
+        });
+        elements.forEach((element) => {
+            element.classList.add("reveal-pending");
+            observer.observe(element);
+        });
+        return () => {
+            observer.disconnect();
+            elements.forEach((element) => {
+                element.classList.remove("reveal-pending");
+            });
+        };
     });
 
     motion.add(

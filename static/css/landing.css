@@ -833,6 +833,9 @@
 }
 
 /* Motion is progressive enhancement: content is visible before JavaScript. */
+.reveal-pending:not(:focus-within) {
+    opacity: 0;
+}
 .word-clip {
     display: inline-block;
     overflow: clip;
