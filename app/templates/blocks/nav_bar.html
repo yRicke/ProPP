@@ -1,22 +1,27 @@
 <header class="site-header" data-header>
+    {% url 'landing' as home %}
     <div class="container header-inner">
         <a class="brand"
-           href="#inicio"
+           href="{{ home }}"
            aria-label="PRO Prevenção e Performance — início">{% include "blocks/brand.html" %}</a>
         <nav class="site-nav"
              id="navegacao"
              aria-label="Navegação principal"
              data-navigation>
-            <a href="#metodo">O método</a>
-            <a href="#para-quem">Para quem</a>
-            <a href="#mentores">Os mentores</a>
-            <a href="#depoimentos">Depoimentos</a>
-            <a class="nav-student" href="{{ course.login_url }}">Área do aluno <span aria-hidden="true">↗</span>
-            </a>
+            <a href="{% if not landing_page %}{{ home }}{% endif %}#metodo">Como funciona</a>
+            <a href="{% if not landing_page %}{{ home }}{% endif %}#para-quem">Para quem</a>
+            <a href="{% if not landing_page %}{{ home }}{% endif %}#mentores">A equipe</a>
+            <a href="{% if not landing_page %}{{ home }}{% endif %}#duvidas">Dúvidas</a>
         </nav>
         <div class="header-actions">
-            <a class="button button--small" href="#inscricao">Quero fazer parte <span aria-hidden="true">↗</span>
-            </a>
+            {% if landing_page %}
+                <a class="button button--small header-buy" href="{% url 'checkout' %}">Começar <span aria-hidden="true">↗</span></a>
+            {% endif %}
+            {% if user.is_authenticated %}
+                {% include "blocks/profile_menu.html" %}
+            {% else %}
+                <a class="button button--small button--outline" href="{% url 'login' %}">Entrar</a>
+            {% endif %}
             <button class="menu-toggle"
                     type="button"
                     aria-label="Abrir menu"

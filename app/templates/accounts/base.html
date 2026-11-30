@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+{% block styles %}
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+{% block content %}
+    <section class="container account-page">
+        <div class="account-card">
+            <h1>{% block heading %}{% endblock %}</h1>
+            {% block panel %}{% endblock %}
+        </div>
+    </section>
+{% endblock %}

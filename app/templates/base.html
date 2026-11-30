@@ -7,10 +7,10 @@
         <meta name="theme-color" content="#f3f1eb">
         <title>{% block title %}PRO — Prevenção & Performance{% endblock %}</title>
         <meta name="description"
-              content="Treine com método. Protocolos práticos de prevenção de lesões e performance para atletas, profissionais de Educação Física e fisioterapeutas.">
-        <meta property="og:title" content="PRO — Prevenção & Performance">
+              content="Mentoria online de treino personalizado. Receba um plano para sua rotina, com suporte, correção técnica e ajustes para evoluir.">
+        <meta property="og:title" content="Mentoria Online de Treino Personalizado | PRO">
         <meta property="og:description"
-              content="Prevenção, performance e aplicação prática. Evolua com segurança, força e direção.">
+              content="Treino individualizado, suporte e ajustes para você evoluir na academia, no condomínio ou em casa.">
         <meta property="og:type" content="website">
         <meta property="og:locale" content="pt_BR">
         <meta property="og:image"
@@ -29,6 +29,7 @@
               crossorigin>
         <link rel="stylesheet" href="{% static 'css/base.css' %}">
         {% block styles %}{% endblock %}
+        <script defer src="{% static 'js/navigation.js' %}"></script>
         {% block scripts %}{% endblock %}
     </head>
     <body>
@@ -38,6 +39,5 @@
             {% block content %}{% endblock %}
         </main>
         {% include "blocks/footer.html" %}
-        {% block overlays %}{% endblock %}
     </body>
 </html>

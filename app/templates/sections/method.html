@@ -1,69 +1,59 @@
-{% load static %}
 <section class="section method" id="metodo" aria-labelledby="method-title">
     <div class="container">
         <div class="section-heading section-heading--split" data-reveal>
             <div>
                 <p class="eyebrow">
-                    <span class="section-index">02 /</span> O MÉTODO PRO
+                    <span class="section-index">02 /</span> COMO FUNCIONA
                 </p>
                 <h2 class="section-title" id="method-title" data-heading>
-                    PREPARAÇÃO QUE
+                    UM PLANO FEITO
                     <br>
-                    <em>ENTRA EM JOGO.</em>
+                    <em>PARA VOCÊ.</em>
                 </h2>
             </div>
-            <p>Prevenção, performance e aplicação prática. Um caminho para desenvolver as capacidades que o esporte exige de você.</p>
+            <p>Seu histórico, sua rotina, seu objetivo e os equipamentos disponíveis orientam cada escolha do treino.</p>
         </div>
         <div class="method-grid">
-            <figure class="method-photo" data-reveal>
-                <img src="{% static 'img/atleta-ciclismo.webp' %}"
-                     alt="Atleta de ciclismo em treino na estrada"
-                     width="900"
-                     height="900"
-                     loading="lazy"
-                     decoding="async">
-                <div class="method-photo__overlay" aria-hidden="true">
-                    <span>DA BASE
-                        <br>
-                    À PERFORMANCE.</span>
-                    <span class="red-slashes">///</span>
+            <figure class="training-preview" data-reveal>
+                <div class="training-preview__phone">
+                    <div class="training-preview__top">
+                        <span>PRO<span class="red-slashes" aria-hidden="true">///</span></span>
+                        <span>Meu treino</span>
+                    </div>
+                    <div class="training-preview__session">
+                        <p class="eyebrow">TREINO A</p>
+                        <p>Força de membros inferiores</p>
+                    </div>
+                    <ol class="training-preview__list">
+                        <li><span>Agachamento com halter</span><small>Vídeo e orientações</small></li>
+                        <li><span>Passada no lugar</span><small>Vídeo e orientações</small></li>
+                        <li><span>Elevação pélvica</span><small>Vídeo e orientações</small></li>
+                    </ol>
                 </div>
-                <figcaption>O movimento é seu. A preparação é PRO.</figcaption>
+                <figcaption>Exemplo ilustrativo de visualização do treino no app</figcaption>
             </figure>
             <div class="method-list">
-                {% for item in method %}
+                {% for title, description in method %}
                     <article class="method-item" data-reveal>
                         <span class="method-item__number">0{{ forloop.counter }}</span>
                         <div>
-                            <h3>{{ item.title }}</h3>
-                            <p>{{ item.description }}</p>
-                            <span class="method-item__detail">{{ item.detail }}</span>
+                            <h3>{{ title }}</h3>
+                            <p>{{ description }}</p>
                         </div>
-                        <span class="method-item__arrow" aria-hidden="true">↗</span>
                     </article>
                 {% endfor %}
             </div>
         </div>
         <div class="delivery" data-reveal>
             <div class="delivery-heading">
-                <p class="eyebrow">DENTRO DA PLATAFORMA</p>
-                <h3>
-                    Conhecimento para
-                    <br>
-                    colocar em movimento.
-                </h3>
-                <a class="text-link" href="#inscricao">Tenha acesso completo
+                <p class="eyebrow">ACOMPANHAMENTO INDIVIDUAL</p>
+                <h3>Seu treino evolui com você.</h3>
+            </div>
+            <div>
+                <p>Conforme você progride ou sua rotina muda, o treino pode ser ajustado. O acompanhamento ajuda a decidir quando aumentar a carga, adaptar um exercício ou repensar a estratégia.</p>
+                <a class="text-link" href="{% url 'checkout' %}">Quero treinar com direção
                     {% include "blocks/arrow.html" %}
                 </a>
-            </div>
-            <div class="delivery-grid">
-                {% for title, description in benefits %}
-                    <div class="delivery-item">
-                        <span class="delivery-item__mark" aria-hidden="true">+</span>
-                        <h4>{{ title }}</h4>
-                        <p>{{ description }}</p>
-                    </div>
-                {% endfor %}
             </div>
         </div>
     </div>

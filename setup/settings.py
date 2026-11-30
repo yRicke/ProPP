@@ -11,8 +11,11 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import re
+from datetime import timedelta
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -78,6 +81,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'axes',
     'app',
 ]
 
@@ -89,6 +93,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'axes.middleware.AxesMiddleware',
 ]
 
 ROOT_URLCONF = 'setup.urls'
@@ -105,6 +110,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'app.context_processors.contact',
             ],
         },
     },
@@ -116,12 +122,31 @@ WSGI_APPLICATION = 'setup.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
+DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+if ON_VERCEL and not DATABASE_URL:
+    raise ImproperlyConfigured('Configure DATABASE_URL com um PostgreSQL na Vercel.')
+
+if DATABASE_URL:
+    database = dj_database_url.parse(DATABASE_URL)
+    if ON_VERCEL:
+        if database['ENGINE'] != 'django.db.backends.postgresql':
+            raise ImproperlyConfigured('Use PostgreSQL para DATABASE_URL na Vercel.')
+        options = database.setdefault('OPTIONS', {})
+        if options.get('sslmode') not in ('require', 'verify-ca', 'verify-full'):
+            options['sslmode'] = 'require'
+else:
+    database = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
-}
+DATABASES = {'default': database}
+
+whatsapp = os.environ.get('MENTORIA_WHATSAPP', '').strip()
+MENTORIA_WHATSAPP = whatsapp.removeprefix('+')
+if re.fullmatch(r'[0-9]{10,11}', whatsapp):
+    MENTORIA_WHATSAPP = f'55{whatsapp}'
+if whatsapp and not re.fullmatch(r'[1-9][0-9]{7,14}', MENTORIA_WHATSAPP):
+    raise ImproperlyConfigured('Configure MENTORIA_WHATSAPP com DDD e número ou no formato internacional.')
 
 
 # Password validation
@@ -141,6 +166,25 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'app.authentication.EmailBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'landing'
+LOGOUT_REDIRECT_URL = 'landing'
+
+AXES_FAILURE_LIMIT = 8
+AXES_COOLOFF_TIME = timedelta(minutes=15)
+AXES_LOCKOUT_PARAMETERS = ['ip_address', 'username']
+AXES_USERNAME_CALLABLE = 'app.authentication.attempt_username'
+AXES_RESET_ON_SUCCESS = True
+AXES_HTTP_RESPONSE_CODE = 429
+AXES_LOCKOUT_TEMPLATE = 'accounts/locked.html'
+if ON_VERCEL:
+    AXES_CLIENT_IP_CALLABLE = 'app.authentication.vercel_client_ip'
 
 
 # Internationalization

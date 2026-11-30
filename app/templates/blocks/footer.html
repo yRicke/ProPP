@@ -1,23 +1,23 @@
 <footer class="site-footer">
+    {% url 'landing' as home %}
     <div class="container footer-top">
         <a class="brand brand--light"
-           href="#inicio"
+           href="{{ home }}"
            aria-label="PRO Prevenção e Performance — início">{% include "blocks/brand.html" %}</a>
         <p>
-            Preparação para o esporte.
+            Treino personalizado.
             <br>
-            Conhecimento para a vida.
+            Acompanhamento online.
         </p>
-        <a class="text-link" href="mailto:{{ course.contact_email }}">Fale com a PRO
+        <a class="text-link" href="mailto:{{ contact_email }}">Fale com a PRO
             {% include "blocks/arrow.html" %}
         </a>
     </div>
     <div class="container footer-bottom">
         <small>© {% now "Y" %} PRO Prevenção e Performance.</small>
         <nav aria-label="Links do rodapé">
-            <a href="#metodo">O método</a>
-            <a href="#duvidas">Dúvidas</a>
-            <a href="{{ course.login_url }}">Área do aluno ↗</a>
+            <a href="{{ home }}#metodo">Como funciona</a>
+            <a href="{{ home }}#duvidas">Dúvidas</a>
         </nav>
         <span class="footer-signature">PREVENIR. PREPARAR. PERFORMAR.</span>
     </div>

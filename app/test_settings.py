@@ -15,6 +15,7 @@ class EnvironmentSettingsTests(SimpleTestCase):
         environment = {
             'VERCEL': '1',
             'DJANGO_SECRET_KEY': 'chave-exclusiva-dos-testes-' * 3,
+            'DATABASE_URL': 'postgresql://usuario:senha@db.example.com/propp',
         }
         environment.update(overrides)
         with patch.dict(os.environ, environment, clear=True):
@@ -63,6 +64,15 @@ class EnvironmentSettingsTests(SimpleTestCase):
         with patch('dotenv.load_dotenv') as load_dotenv:
             self.load_settings()
         load_dotenv.assert_not_called()
+
+    def test_vercel_requires_a_persistent_database(self):
+        with self.assertRaisesMessage(ImproperlyConfigured, 'DATABASE_URL'):
+            self.load_settings(DATABASE_URL='')
+        self.assertEqual(self.load_settings()['DATABASES']['default']['OPTIONS']['sslmode'], 'require')
+
+    def test_checkout_uses_brazilian_country_code_for_local_whatsapp(self):
+        config = self.load_settings(MENTORIA_WHATSAPP='64992915026')
+        self.assertEqual(config['MENTORIA_WHATSAPP'], '5564992915026')
 
     def test_local_environment_keeps_hosting_values_and_supports_debug(self):
         with patch('dotenv.load_dotenv') as load_dotenv:

@@ -1,0 +1,14 @@
+{% extends "accounts/base.html" %}
+{% block title %}Entrar | PRO{% endblock %}
+{% block heading %}Entrar{% endblock %}
+{% block panel %}
+    <form method="post" class="account-form">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% include "accounts/fields.html" %}
+        <button class="button button--full" type="submit">Entrar {% include "blocks/arrow.html" %}</button>
+    </form>
+    <p class="account-note">Primeira vez por aqui?
+        <a href="{% url 'cadastro' %}{% if next %}?next={{ next|urlencode:"" }}{% endif %}">Crie sua conta</a>
+    </p>
+{% endblock %}

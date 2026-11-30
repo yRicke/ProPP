@@ -1,84 +1,44 @@
-"""Conteúdo editorial da landing; fonte: proprevencaoeperformance.digital.
-
-Separado dos templates para facilitar a revisão da oferta e dos textos.
-"""
-
-COURSE = {
-    "checkout_url": "https://go.sharkspayments.com/qy16fobcn4",
-    "login_url": "https://proprevencaoeperformance.digital/login",
-    "contact_email": "contato@proprevencaoeperformance.com.br",
-    "video_url": "https://scripts.converteai.net/54a2ce33-f379-4e1b-85df-997c94054762/players/6883c1d7580d2081f285d7c7/embed.html",
-    "price": "197",
-    "original_price": "397,00",
-    "installment": "16,41",
-}
+"""Conteúdo da mentoria online da PRO."""
 
 METHOD = (
-    {
-        "title": "Prevenção de lesões",
-        "description": "Prepare o corpo, melhore o controle e a estabilidade e reduza riscos durante a prática esportiva.",
-        "detail": "Controle · Estabilidade · Preparação",
-    },
-    {
-        "title": "Performance esportiva",
-        "description": "Desenvolva aceleração, velocidade, força, potência, pliometria e mudança de direção com treinos específicos.",
-        "detail": "Força · Velocidade · Potência",
-    },
-    {
-        "title": "Treino com objetivo",
-        "description": "Vá além da musculação tradicional com conteúdos que respondem às demandas reais da sua modalidade.",
-        "detail": "Especificidade · Aplicação · Direção",
-    },
-    {
-        "title": "Progressão com segurança",
-        "description": "Vídeos detalhados, orientações claras e progressão inteligente para treinar com mais confiança.",
-        "detail": "Execução · Progressão · Confiança",
-    },
+    (
+        "Anamnese e avaliação inicial",
+        "A equipe avalia seu histórico, rotina, nível atual, limitações, equipamentos e metas.",
+    ),
+    (
+        "Prescrição individualizada",
+        "Exercícios, séries, repetições, intervalos e progressão entram no plano de acordo com o seu objetivo.",
+    ),
+    (
+        "Treino no aplicativo",
+        "Consulte o planejamento no celular e veja vídeos demonstrativos dos exercícios.",
+    ),
+    (
+        "Suporte e correção técnica",
+        "Tire dúvidas com a equipe e envie vídeos da execução para receber orientações.",
+    ),
+    (
+        "Ajustes ao longo do acompanhamento",
+        "O plano é revisto conforme você evolui e quando sua rotina ou suas necessidades mudam.",
+    ),
 )
 
 AUDIENCES = (
     {
-        "title": "Quem entra em jogo.",
-        "label": "Atletas amadores e profissionais",
-        "description": "Para quem pratica esportes e quer melhorar o desempenho, reduzir lesões e evoluir com mais segurança.",
+        "label": "Iniciantes",
+        "title": "Quer começar com orientação.",
+        "description": "Saiba quais exercícios fazer, aprenda a executá-los e avance de acordo com seu nível.",
     },
     {
-        "title": "Quem prepara atletas.",
-        "label": "Profissionais de Educação Física",
-        "description": "Mais repertório, estrutura e segurança para os treinos dos seus alunos e atletas.",
+        "label": "Intermediários e avançados",
+        "title": "Já treina e quer voltar a evoluir.",
+        "description": "Identifique onde o treino estagnou e ajuste exercícios, cargas e progressão com acompanhamento.",
     },
     {
-        "title": "Quem cuida do movimento.",
-        "label": "Fisioterapeutas e especialistas",
-        "description": "Protocolos aplicáveis ao dia a dia de quem atua com reabilitação, prevenção e performance.",
+        "label": "Rotina variável",
+        "title": "Precisa de um treino flexível.",
+        "description": "Tenha um plano que considere seus horários e os equipamentos da academia, do condomínio ou de casa.",
     },
-)
-
-BENEFITS = (
-    (
-        "Treinos específicos",
-        "Aceleração, velocidade, mudança de direção, pliometria, força e potência.",
-    ),
-    (
-        "Exercícios em vídeo",
-        "Demonstrações detalhadas para facilitar a execução correta de cada movimento.",
-    ),
-    (
-        "Protocolos de prevenção",
-        "Exercícios para preparar o corpo e reduzir riscos durante os treinos.",
-    ),
-    (
-        "Acesso ilimitado",
-        "Seu conteúdo disponível para consultar e treinar no seu ritmo.",
-    ),
-    (
-        "Atualizações constantes",
-        "Novos conteúdos e melhorias para continuar evoluindo.",
-    ),
-    (
-        "Grupo no WhatsApp",
-        "Um espaço exclusivo para tirar dúvidas e trocar experiências com outros alunos.",
-    ),
 )
 
 MENTORS = (
@@ -112,91 +72,56 @@ MENTORS = (
     },
 )
 
-TESTIMONIALS = (
-    (
-        "Depois que comecei a aplicar os protocolos da PRO, senti mais confiança nos treinos e mais segurança nos movimentos.",
-        "Rafael Moretti",
-        "Futebol amador · SP",
-    ),
-    (
-        "A diferença na aceleração e no controle do corpo apareceu em poucas semanas de treino específico.",
-        "Lucas Ferraz",
-        "Corredor de rua · RJ",
-    ),
-    (
-        "Passei a entregar treinos com muito mais estrutura, direção e segurança para os meus alunos.",
-        "Thiago Almeida",
-        "Personal Trainer · MG",
-    ),
-    (
-        "Menos dores, mais performance e um método claro para seguir na semana inteira.",
-        "Camila Rocha",
-        "Cross Training · PR",
-    ),
-    (
-        "Os protocolos de prevenção mudaram a forma como eu me preparo antes dos jogos.",
-        "Bruno Cavalcante",
-        "Futsal · CE",
-    ),
-    (
-        "Conteúdo realmente aplicável no dia a dia clínico e esportivo. Recomendo para colegas de área.",
-        "Juliana Prado",
-        "Fisioterapeuta esportiva · RS",
-    ),
-)
+# Publique aqui depoimentos específicos da mentoria, quando estiverem disponíveis.
+TESTIMONIALS = ()
 
 FAQS = (
     (
-        "O curso serve para atletas iniciantes?",
-        "Sim. A plataforma foi pensada para orientar atletas de diferentes níveis, sempre respeitando progressão e segurança.",
+        "Como funciona a mentoria online?",
+        "Você começa com uma avaliação inicial. A partir dela, a equipe prepara seu treino no aplicativo e acompanha dúvidas, execução e evolução para orientar os ajustes.",
     ),
     (
-        "Preciso ser atleta profissional?",
-        "Não. Atletas amadores, profissionais e praticantes de diferentes modalidades podem utilizar os conteúdos.",
+        "O treino é individual?",
+        "Sim. O plano considera seu histórico, nível, objetivo, limitações, rotina e os equipamentos a que você tem acesso.",
     ),
     (
-        "Sou profissional de Educação Física. Esse conteúdo serve para mim?",
-        "Sim. A PRO também é indicada para profissionais que desejam ampliar repertório, estrutura e segurança nos treinos.",
+        "Posso treinar em casa ou no condomínio?",
+        "Sim. A equipe considera o espaço e os equipamentos disponíveis na hora de montar o seu plano.",
     ),
     (
-        "O acesso é imediato?",
-        "Após a confirmação do pagamento, você recebe as instruções para acessar a plataforma.",
+        "Como recebo os treinos?",
+        "O planejamento é entregue por um aplicativo, onde você consulta seus exercícios e vídeos demonstrativos.",
     ),
     (
-        "Tem suporte?",
-        "Sim. Os alunos têm acesso ao grupo exclusivo no WhatsApp para tirar dúvidas e trocar experiências.",
+        "Posso enviar vídeos dos exercícios?",
+        "Sim. Você pode enviar vídeos da execução para receber orientações e correções da equipe.",
     ),
     (
-        "Os treinos servem para qualquer esporte?",
-        "A plataforma trabalha capacidades presentes na maioria dos esportes, como força, potência, aceleração, saltos e mudança de direção.",
+        "Como funcionam os ajustes?",
+        "A equipe ajusta o planejamento conforme a execução, a evolução, o retorno sobre os treinos e mudanças na sua rotina.",
     ),
     (
-        "Como funciona o pagamento?",
-        "O pagamento é realizado pelo checkout seguro da SharkPays. Consulte as condições de pagamento ao finalizar a inscrição.",
+        "A mentoria funciona para iniciantes?",
+        "Sim. A avaliação inicial orienta a escolha de exercícios e a progressão de acordo com seu nível.",
     ),
     (
-        "E se o curso não for para mim?",
-        "Você tem 7 dias de garantia para conhecer o conteúdo e a plataforma, conforme a oferta apresentada.",
+        "E se eu já treinar e estiver estagnado?",
+        "A avaliação ajuda a identificar pontos que podem ser ajustados, como a escolha de exercícios, o volume e a progressão de cargas.",
+    ),
+    (
+        "Como é o suporte?",
+        "Você tem um canal direto para tirar dúvidas e enviar vídeos de execução para correção técnica.",
+    ),
+    (
+        "O que acontece depois de confirmar minha inscrição?",
+        "Você segue para o WhatsApp com uma mensagem pronta para a equipe da PRO, que orienta os próximos passos.",
     ),
 )
 
 LANDING_CONTEXT = {
-    "course": COURSE,
     "method": METHOD,
     "audiences": AUDIENCES,
-    "benefits": BENEFITS,
     "mentors": MENTORS,
     "testimonials": TESTIMONIALS,
     "faqs": FAQS,
-    "sports": (
-        "Futebol",
-        "Futsal",
-        "Corrida",
-        "Cross Training",
-        "Lutas",
-        "Basquete",
-        "Vôlei",
-        "Tênis",
-        "Esportes coletivos",
-    ),
 }

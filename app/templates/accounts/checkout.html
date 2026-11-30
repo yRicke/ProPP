@@ -1,0 +1,14 @@
+{% extends "accounts/base.html" %}
+{% block title %}Inscrição na mentoria | PRO{% endblock %}
+{% block heading %}Inscrição na mentoria{% endblock %}
+{% block panel %}
+    <p>Confirme para abrir o WhatsApp com uma mensagem pronta para a equipe da PRO. Por enquanto, esta etapa é uma simulação e não gera cobrança.</p>
+    {% if whatsapp_configured %}
+        <form method="post" class="account-form">
+            {% csrf_token %}
+            <button class="button button--full" type="submit">Confirmar e abrir WhatsApp {% include "blocks/arrow.html" %}</button>
+        </form>
+    {% else %}
+        <p class="account-note" role="status">O contato pelo WhatsApp está temporariamente indisponível.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "accounts/base.html" %}
+{% block title %}Criar conta | PRO{% endblock %}
+{% block heading %}Criar conta{% endblock %}
+{% block panel %}
+    <form method="post" class="account-form">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% include "accounts/fields.html" %}
+        <button class="button button--full" type="submit">Criar conta {% include "blocks/arrow.html" %}</button>
+    </form>
+    <p class="account-note">Já tem uma conta?
+        <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode:"" }}{% endif %}">Entrar</a>
+    </p>
+{% endblock %}

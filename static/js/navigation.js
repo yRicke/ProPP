@@ -4,6 +4,7 @@
     const header = document.querySelector("[data-header]");
     const navigation = document.querySelector("[data-navigation]");
     const toggle = document.querySelector("[data-menu-toggle]");
+    const profile = document.querySelector("[data-profile-menu]");
     if (!header || !navigation || !toggle) return;
 
     const mobile = window.matchMedia("(max-width: 900px)");
@@ -37,6 +38,11 @@
     });
 
     document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && profile?.open) {
+            profile.open = false;
+            profile.querySelector("summary").focus();
+            return;
+        }
         if (
             event.key === "Escape" &&
             toggle.getAttribute("aria-expanded") === "true"
@@ -46,6 +52,7 @@
     });
 
     document.addEventListener("click", (event) => {
+        if (profile?.open && !profile.contains(event.target)) profile.open = false;
         if (!header.contains(event.target)) setMenu(false);
     });
 

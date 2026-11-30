@@ -1,0 +1,21 @@
+{% extends "accounts/base.html" %}
+{% block title %}Verificar matrícula | PRO{% endblock %}
+{% block heading %}Verificar matrícula{% endblock %}
+{% block panel %}
+    <form method="post" class="account-form">
+        {% csrf_token %}
+        {% include "accounts/fields.html" %}
+        <button class="button button--full" type="submit">Consultar matrícula {% include "blocks/arrow.html" %}</button>
+    </form>
+    {% if searched %}
+        <div class="account-result" role="status">
+            {% if perfil %}
+                <h2>Matrícula encontrada</h2>
+                {% include "blocks/profile_data.html" with account=perfil.user perfil=perfil only %}
+            {% else %}
+                <p>Matrícula não encontrada.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+    <p class="account-note"><a href="{% url 'admin:index' %}">Voltar à administração</a></p>
+{% endblock %}
