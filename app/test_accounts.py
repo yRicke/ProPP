@@ -69,6 +69,13 @@ class MentoriaAccountTests(TestCase):
             'username': staff.username, 'password': PASSWORD, 'next': self.verificar,
         })
         self.assertRedirects(response, self.verificar)
+        self.assertNotContains(self.client.get(self.verificar), 'Voltar à administração')
+        for route in ('admin:index', 'admin:auth_user_changelist'):
+            with self.subTest(route=route):
+                self.assertContains(
+                    self.client.get(reverse(route)),
+                    f'<a href="{self.verificar}">Verificar matrícula</a> /',
+                )
 
     def test_login_and_registration_reject_external_next(self):
         external = 'https://outro.example/checkout'

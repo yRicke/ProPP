@@ -1,0 +1,6 @@
+{% extends "admin/base_site.html" %}
+
+{% block userlinks %}
+    <a href="{% url 'verificar-matricula' %}">Verificar matrícula</a> /
+    {{ block.super }}
+{% endblock %}
