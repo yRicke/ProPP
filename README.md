@@ -1,6 +1,6 @@
 # PRO — Prevenção & Performance
 
-Landing da mentoria online de treino personalizado. A página apresenta o acompanhamento, da avaliação inicial aos ajustes do treino, e encaminha a inscrição para um checkout simulado.
+Landing da mentoria online de treino personalizado. A inscrição usa o Checkout Pro do Mercado Pago via Orders API.
 
 ## Desenvolvimento local
 
@@ -21,11 +21,30 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 
 ## Inscrição e administração
 
-- Os CTAs levam a `/checkout/`. Visitantes entram ou criam uma conta com nome, e-mail, telefone e senha e voltam ao checkout.
-- O cadastro gera uma matrícula alfanumérica de cinco caracteres. O ícone de conta na navegação exibe nome, e-mail, telefone e matrícula, e permite encerrar a sessão.
-- O checkout simulado prepara a mensagem de inscrição no WhatsApp. Para alterar o destino, edite `MENTORIA_WHATSAPP` na `.env`. Use DDD e número para contatos brasileiros ou `+` seguido do código do país e dos dígitos para contatos internacionais.
+- Os CTAs levam a `/checkout/` até a cobrança ser confirmada. Visitantes entram ou criam uma conta e voltam ao checkout. O preço da ordem vem do servidor.
+- Depois da confirmação pela API do Mercado Pago, o sistema gera uma matrícula de cinco caracteres. A navbar exibe a matrícula no menu da conta e libera o link e o número do WhatsApp. Os CTAs passam a levar ao contato.
+- Para alterar o número, edite `MENTORIA_WHATSAPP` na `.env`. Use DDD e número para contatos brasileiros ou `+` seguido do código do país e dos dígitos para contatos internacionais.
 - Use `manage.py createsuperuser` para criar uma conta administrativa, se precisar. A entrada em `/admin/` usa o nome de usuário do Django. O link **Verificar matrícula** abre `/admin/matriculas/` para membros ativos da equipe.
-- Contas existentes são preservadas e recebem matrícula na migração. Se uma base antiga tiver mais de uma conta com o mesmo e-mail, resolva a duplicidade antes de migrar.
+- A consulta mostra **Pagamento confirmado** em verde para uma matrícula válida. A migração de pagamentos remove os códigos emitidos pelo checkout simulado e preserva as contas. Faça backup do banco antes de aplicá-la.
+
+## Configurar o Mercado Pago
+
+Na sua aplicação do Checkout Pro, selecione **Teste** e copie o **Access Token**. No desenvolvimento, preencha a `.env` local com as variáveis abaixo. No deploy, cadastre o token e o segredo do webhook como segredos. [Credenciais do Mercado Pago](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/resources/credentials)
+
+| Variável | Valor |
+| --- | --- |
+| `MERCADO_PAGO_AMBIENTE` | `teste` para desenvolvimento e preview. Use `producao` com as credenciais de produção. |
+| `MERCADO_PAGO_ACCESS_TOKEN` | Access Token do ambiente selecionado no painel. |
+| `MENTORIA_VALOR` | Valor cobrado em reais, com ponto decimal. Use `10.00` no teste ou o preço definido para produção. |
+| `MERCADO_PAGO_EMAIL_COMPRADOR_TESTE` | E-mail completo da conta **Comprador** de teste da mesma aplicação, para identificar o pagador no sandbox. Em produção, o pedido usa o e-mail do usuário logado na PRO. |
+| `MERCADO_PAGO_URL_PUBLICA` | Origem HTTPS pública do site, sem caminho, para as URLs de retorno. |
+| `MERCADO_PAGO_WEBHOOK_SECRET` | Assinatura secreta obtida ao salvar a configuração de webhooks do ambiente. |
+
+1. Aplique as migrações e reinicie o servidor. Para testar apenas no computador local, deixe a URL pública vazia. Depois de pagar, volte ao `/checkout/` da PRO e use **Consultar pagamento**.
+2. Para testar retorno e notificações em um ambiente publicado, em **Configuração de webhooks** selecione **Teste** e o evento **Order (Mercado Pago)**. Use a URL HTTPS pública do seu ambiente seguida de `/webhooks/mercado-pago/`. Salve e copie a assinatura secreta para a configuração do Django. [Webhooks do Checkout Pro com Orders](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/notifications)
+3. Crie uma conta na PRO e inicie o pagamento pelo botão. No Mercado Pago, use o cartão de teste e o titular `APRO`. Ao voltar, confira a matrícula e o WhatsApp no menu da conta. No Django Admin, pesquise a matrícula para conferir o aviso verde. [Teste de compra com cartão](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/integration-test/test-purchase-with-card)
+
+O servidor consulta a ordem pela API antes de liberar a matrícula e o contato. A confirmação exige o estado aprovado e o valor esperado. O ambiente de produção exige também a URL pública e o segredo do webhook. Use um banco separado do ambiente de teste.
 
 ## Ambiente e deploy na Vercel
 
@@ -45,7 +64,7 @@ Configure as variáveis abaixo em **Production** e **Preview**. Use bancos disti
 
 Mantenha as variáveis de sistema da Vercel habilitadas. `VERCEL_URL`, `VERCEL_BRANCH_URL` e `VERCEL_PROJECT_PRODUCTION_URL` já populam os hosts e as origens do próprio deployment.
 
-Execute `manage.py migrate` para cada banco antes de servir o fluxo de inscrição. O PostgreSQL armazena contas, sessões e tentativas de login. Em produção, os cookies de sessão e CSRF exigem HTTPS.
+Execute `manage.py migrate` para cada banco antes de servir o fluxo de inscrição. O PostgreSQL armazena contas, pedidos, sessões e tentativas de login. Em produção, os cookies de sessão e CSRF exigem HTTPS.
 
 ## Organização
 
@@ -53,6 +72,7 @@ Execute `manage.py migrate` para cada banco antes de servir o fluxo de inscriç�
 - `app/templates/sections/` e `static/css/landing.css` compõem a landing. A prévia do aplicativo é ilustrativa.
 - `app/templates/accounts/` contém login, cadastro, checkout e consulta de matrícula.
 - `app/models.py` vincula telefone e matrícula ao modelo de usuário padrão do Django.
+- `app/mercado_pago.py`, `app/mentoria.py` e `app/checkout_views.py` cuidam das chamadas à API, da confirmação e das rotas de pagamento.
 - `app/error_views.py` renderiza as páginas personalizadas 400, 403, 404 e 500, inclusive falhas de CSRF. Em desenvolvimento, use `/preview/erros/400/`, `/preview/erros/403/`, `/preview/erros/404/` ou `/preview/erros/500/`.
 
 ## Verificação
