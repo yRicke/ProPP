@@ -12,7 +12,9 @@ from django.views.decorators.debug import sensitive_variables
 
 
 class ErroMercadoPago(Exception):
-    pass
+    def __init__(self, mensagem, *, status_http=None):
+        super().__init__(mensagem)
+        self.status_http = status_http
 
 
 def checkout_configurado():
@@ -38,7 +40,9 @@ def requisitar(metodo, caminho, *, payload=None, idempotencia=None):
             conexao.request(metodo, caminho, body=body, headers=headers)
             resposta = conexao.getresponse()
             if not 200 <= resposta.status < 300:
-                raise ErroMercadoPago(f'Mercado Pago respondeu HTTP {resposta.status}.')
+                raise ErroMercadoPago(
+                    f'Mercado Pago respondeu HTTP {resposta.status}.', status_http=resposta.status,
+                )
             dados = json.loads(resposta.read())
     except (OSError, HTTPException, ValueError) as exc:
         raise ErroMercadoPago('Não foi possível ler a resposta do Mercado Pago.') from exc
