@@ -203,6 +203,12 @@ em {
     height: 23px;
     flex-shrink: 0;
 }
+.arrow-icon--small {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+}
 .button {
     display: inline-flex;
     min-height: 56px;
@@ -603,7 +609,7 @@ em {
         padding-inline: 10px;
         gap: 8px;
     }
-    .header-buy > span {
+    .header-buy .arrow-icon {
         display: none;
     }
     .site-nav.is-open {

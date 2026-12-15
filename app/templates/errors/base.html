@@ -60,12 +60,12 @@
                 <p class="error-description">{% block description %}{% endblock %}</p>
                 <div class="error-actions">
                     <a class="button" href="/">Voltar ao início {% include "blocks/arrow.html" %}</a>
-                    <a class="text-link" href="mailto:contato@proprevencaoeperformance.com.br">Falar com a PRO <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="mailto:contato@proprevencaoeperformance.com.br">Falar com a PRO {% include "blocks/arrow.html" with small=True %}</a>
                 </div>
                 <p class="error-note">Seu próximo passo pode começar por aqui.</p>
                 <nav class="error-shortcuts" aria-label="Explore a PRO">
-                    <a href="/#metodo">Conheça o método <span aria-hidden="true">↗</span></a>
-                    <a href="/#duvidas">Tire suas dúvidas <span aria-hidden="true">↗</span></a>
+                    <a href="/#metodo">Conheça o método {% include "blocks/arrow.html" with small=True %}</a>
+                    <a href="/#duvidas">Tire suas dúvidas {% include "blocks/arrow.html" with small=True %}</a>
                 </nav>
             </div>
         </main>

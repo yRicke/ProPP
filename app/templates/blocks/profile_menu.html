@@ -16,7 +16,7 @@
             </a>
         {% endif %}
         {% if user.is_staff %}
-            <a class="text-link" href="{% url 'verificar-matricula' %}">Verificar matrícula <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="{% url 'verificar-matricula' %}">Verificar matrícula {% include "blocks/arrow.html" with small=True %}</a>
         {% endif %}
         <form action="{% url 'logout' %}" method="post">
             {% csrf_token %}

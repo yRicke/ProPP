@@ -29,7 +29,7 @@
                              decoding="async">
                         <div class="mentor-photo__caption">
                             <span>EXPERIÊNCIA INTERNACIONAL</span>
-                            <span>{{ mentor.location }} ↗</span>
+                            <span>{{ mentor.location }} {% include "blocks/arrow.html" with small=True %}</span>
                         </div>
                         <span class="mentor-photo__index" aria-hidden="true">0{{ forloop.counter }}</span>
                     </div>
@@ -46,7 +46,7 @@
                             <p>{{ mentor.formation }}</p>
                             <ul>
                                 {% for credential in mentor.credentials %}
-                                    <li>{{ credential }}</li>
+                                    <li>{% include "blocks/arrow.html" with small=True %} {{ credential }}</li>
                                 {% endfor %}
                             </ul>
                         </div>

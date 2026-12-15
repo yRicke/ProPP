@@ -184,12 +184,16 @@
             }
             const photo = element.querySelector(".mentor-photo");
             if (photo) {
+                if (!context.conditions.desktop) {
+                    gsap.from(element, { ...entrance, y: 0, lazy: false });
+                    return;
+                }
                 gsap.fromTo(photo, {
                     clipPath: "polygon(0 0, 0 0, -20% 100%, 0 100%)",
                 }, {
                     clipPath: "polygon(0 0, 120% 0, 100% 100%, 0 100%)",
                     duration: 1.35,
-                    delay: context.conditions.desktop && element.previousElementSibling ? 0.16 : 0,
+                    delay: element.previousElementSibling ? 0.16 : 0,
                     ease: "power2.inOut",
                     clearProps: "clipPath",
                 });

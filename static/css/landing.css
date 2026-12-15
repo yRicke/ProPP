@@ -124,10 +124,8 @@
     align-items: center;
     font-size: var(--text-small);
 }
-.mentorship-strip i {
-    font-style: normal;
+.mentorship-strip .arrow-icon {
     color: var(--red-bright);
-    font-size: var(--text-caption);
 }
 
 .hero, .section {
@@ -275,14 +273,11 @@
         bottom: 1%;
     }
     .route {
-        width: 72%;
-        height: 6vw;
+        left: 8px;
+        width: calc(100% - 16px);
+        height: clamp(32px, 10vw, 72px);
         stroke-width: 3.5;
-        bottom: 22px;
-    }
-    .route--back {
-        left: auto;
-        right: var(--gutter);
+        bottom: 14px;
     }
 }
 
@@ -325,10 +320,9 @@
     border-top: 1px solid var(--line);
     font-size: var(--text-small);
 }
-.problem-list > span::before {
-    content: "↗";
+.problem-list .arrow-icon {
     color: var(--red);
-    margin-right: 8px;
+    margin-right: 4px;
 }
 .method {
     background: var(--night);
@@ -663,10 +657,9 @@
 .mentor-details ul {
     margin-top: 12px;
 }
-.mentor-details li::before {
-    content: "↗";
-    margin-right: 8px;
+.mentor-details .arrow-icon {
     color: var(--red);
+    margin-right: 4px;
 }
 
 .testimonials {
