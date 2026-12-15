@@ -68,44 +68,6 @@
         update();
     }
 
-    function initPortraits() {
-        const controls = document.querySelector(".hero-select");
-        if (!controls) return;
-        const buttons = [...controls.querySelectorAll("button")];
-        const photos = document.querySelectorAll(".hero-photos img");
-        const captions = document.querySelectorAll(".hero-art__caption p");
-
-        function select(index) {
-            buttons.forEach((button, i) => {
-                button.setAttribute("aria-pressed", i === index);
-                photos[i].hidden = i !== index;
-                captions[i].hidden = i !== index;
-            });
-        }
-
-        buttons.forEach((button, index) => {
-            button.addEventListener("click", () => {
-                if (!photos[index].hidden) return;
-                select(index);
-                if (reducedMotion.matches) return;
-
-                const timing = { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" };
-                photos[index].animate(
-                    [{ transform: "scale(1.06)", opacity: 0.45 }, { transform: "scale(1)", opacity: 1 }],
-                    timing,
-                );
-                document.querySelectorAll(".hero-stripes i").forEach((stripe, i) => {
-                    stripe.animate(
-                        [{ transform: "scaleY(1)" }, { transform: "scaleY(.35)" }, { transform: "scaleY(1)" }],
-                        { ...timing, delay: i * 75 },
-                    );
-                });
-            });
-        });
-        select(0);
-        controls.hidden = false;
-    }
-
     function initTrainingWeek() {
         const options = document.querySelector(".plan-options");
         if (!options) return;
@@ -138,7 +100,6 @@
         });
     }
 
-    initPortraits();
     initTrainingWeek();
     initTestimonials();
 })();

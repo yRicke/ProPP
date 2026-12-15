@@ -1,4 +1,7 @@
 <section class="closing" aria-labelledby="closing-title">
+    <svg class="closing-lanes" aria-hidden="true">
+        <path />
+    </svg>
     <div class="container closing-inner">
         <h2 id="closing-title">
             <span>SEU TREINO. SUA ROTINA.</span>
@@ -9,7 +12,7 @@
             </em>
         </h2>
         <div class="closing-action">
-            <a class="button" href="{{ mentoria_cta_url }}">Quero começar a mentoria
+            <a class="button" href="{{ mentoria_cta_url }}" data-magnetic>Quero começar a mentoria
                 {% include "blocks/arrow.html" %}
             </a>
             {% if mentoria_whatsapp %}<p>Pelo WhatsApp</p>{% endif %}
