@@ -38,6 +38,14 @@
                 document.querySelectorAll("[data-hero-line]"),
                 document.querySelector(".title-line--accent [data-hero-line]"),
             );
+            gsap.from(".hero-stripes i", {
+                scaleY: 0,
+                stagger: 0.1,
+                delay: 0.25,
+                duration: 0.8,
+                ease: "power3.out",
+                clearProps: "transform",
+            });
             gsap.from(".hero-art__caption", { ...entrance, delay: 0.16 });
         }
 

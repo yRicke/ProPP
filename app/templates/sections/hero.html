@@ -16,7 +16,7 @@
             </p>
             <h1 class="hero-title" id="hero-title">
                 <span class="title-line">
-                    <span data-hero-line>TREINO</span>
+                    <span data-hero-line>TREINO<span class="hero-stripes" aria-hidden="true"><i></i><i></i><i></i></span></span>
                 </span>
                 <span class="title-line">
                     <span data-hero-line>PERSONALIZADO.</span>
@@ -25,7 +25,7 @@
                     <span data-hero-line>ONDE VOCÊ ESTIVER.</span>
                 </span>
             </h1>
-            <p class="hero-description">Receba seu treino no app e conte com a equipe para corrigir a execução e ajustar o plano quando sua rotina mudar.</p>
+            <p class="hero-description">Treine com um plano feito para você. Envie vídeos dos exercícios e receba correções e ajustes da equipe PRO.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}WhatsApp {{ mentoria_whatsapp.numero }}{% else %}Quero começar minha mentoria{% endif %}
                     {% include "blocks/arrow.html" %}
@@ -34,19 +34,36 @@
                 </a>
             </div>
         </div>
-        <figure class="hero-art">
-            <img src="{% static 'img/mentores-pro.webp' %}"
-                 srcset="{% static 'img/mentores-pro-640.webp' %} 640w,
-                         {% static 'img/mentores-pro.webp' %} 1080w"
-                 sizes="(max-width: 760px) 90vw, 45vw"
-                 alt="Mario de Andrade e Jériton no centro de treinamento"
-                 width="1080"
-                 height="603"
-                 fetchpriority="high"
-                 decoding="async">
+        <figure class="hero-art" aria-label="Equipe PRO">
+            <div class="hero-photos">
+                <img src="{% static 'img/mentores-pro.webp' %}"
+                     srcset="{% static 'img/mentores-pro-640.webp' %} 640w,
+                             {% static 'img/mentores-pro.webp' %} 1080w"
+                     sizes="(max-width: 760px) 100vw, 72vw"
+                     alt="Mario de Andrade e Jériton no centro de treinamento"
+                     width="1080" height="603" fetchpriority="high">
+                {% for mentor in mentors %}
+                    <img src="{% static mentor.image %}" alt="{{ mentor.alt }}"
+                         width="{{ mentor.width }}" height="{{ mentor.height }}" hidden>
+                {% endfor %}
+            </div>
             <figcaption class="hero-art__caption">
-                <strong><span class="red-slashes" aria-hidden="true">///</span> Mario de Andrade &amp; Jériton</strong>
-                <span>Suporte da equipe · Correção por vídeo</span>
+                <div aria-live="polite">
+                    <p>Mario de Andrade &amp; Jériton</p>
+                    {% for mentor in mentors %}
+                        <p hidden>{{ mentor.name }} · {{ mentor.role }}</p>
+                    {% endfor %}
+                </div>
+                <div class="hero-select" role="group" aria-label="Escolher fotografia" hidden>
+                    <button type="button" aria-label="Ver a equipe">
+                        <img src="{% static 'img/mentores-pro-640.webp' %}" alt="">
+                    </button>
+                    {% for mentor in mentors %}
+                        <button type="button" aria-label="Ver {{ mentor.name }} em campo">
+                            <img src="{% static mentor.image %}" alt="">
+                        </button>
+                    {% endfor %}
+                </div>
             </figcaption>
         </figure>
     </div>
