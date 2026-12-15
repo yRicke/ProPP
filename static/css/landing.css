@@ -937,7 +937,7 @@
     padding-block: clamp(76px, 9vw, 152px);
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 32px;
 }
