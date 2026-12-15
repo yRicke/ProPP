@@ -16,17 +16,17 @@
             y: 12,
             opacity: 0,
             ease: "power2.out",
-            duration: 0.76,
+            duration: 1.05,
             clearProps: "transform,opacity",
         };
 
         function revealLines(lines, accent) {
-            const stagger = 0.12;
-            gsap.from(lines, { ...entrance, duration: 0.86, stagger, lazy: false });
+            const stagger = 0.18;
+            gsap.from(lines, { ...entrance, duration: 1.18, stagger, lazy: false });
             if (accent && context.conditions.desktop) {
                 gsap.from(accent, {
                     filter: "blur(2px)",
-                    duration: 0.32,
+                    duration: 0.46,
                     delay: stagger * (lines.length - 1),
                     clearProps: "filter",
                 });
@@ -54,6 +54,7 @@
             gsap.from(element, { ...entrance, lazy: false });
         });
 
+        // Wait until the content has moved past the bottom edge of the screen.
         const observer = new IntersectionObserver((entries) => {
             for (const { target, isIntersecting } of entries) {
                 if (!isIntersecting) continue;
@@ -61,7 +62,7 @@
                 target.classList.remove("reveal-pending");
                 if (!target.matches(":focus-within")) context.reveal(target);
             }
-        });
+        }, { rootMargin: "0px 0px -132px 0px" });
         const elements = [...document.querySelectorAll("[data-reveal]")].filter(
             (element) => element.getBoundingClientRect().top >= window.innerHeight,
         );
@@ -102,29 +103,29 @@
     }
 
     function initClosing() {
-        const closing = document.querySelector(".closing");
+        const heading = document.querySelector("#closing-title");
         const invitation = gsap.timeline({ paused: true });
         invitation.from(".closing h2 > *", {
             opacity: 0.7,
             y: 12,
-            stagger: 0.12,
-            duration: 0.65,
+            stagger: 0.16,
+            duration: 0.9,
             ease: "power2.out",
         });
         invitation.fromTo(
             ".closing-check path",
             { strokeDasharray: 1000, strokeDashoffset: 1000 },
-            { strokeDashoffset: 0, duration: 0.44, ease: "power2.out" },
-            0.31,
+            { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" },
+            0.51,
         );
-        if (closing.getBoundingClientRect().top < window.innerHeight) {
+        if (heading.getBoundingClientRect().top < window.innerHeight * 0.72) {
             invitation.progress(1);
         }
         ScrollTrigger.create({
-            trigger: closing,
-            start: "clamp(top 82%)",
+            trigger: heading,
+            start: "clamp(top 72%)",
             onEnter: () => invitation.timeScale(1).play(),
-            onLeaveBack: () => invitation.timeScale(3.5).reverse(),
+            onLeaveBack: () => invitation.timeScale(4.8).reverse(),
         });
     }
 })();
