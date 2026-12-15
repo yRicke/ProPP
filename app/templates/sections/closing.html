@@ -1,12 +1,18 @@
 <section class="closing" aria-labelledby="closing-title">
-    <div class="container closing-inner" data-reveal>
+    <div class="container closing-inner">
         <h2 id="closing-title">
-            SEU TREINO. SUA ROTINA.
-            <br>
-            <span>SUA EVOLUÇÃO.</span>
+            <span>SEU TREINO. SUA ROTINA.</span>
+            <em>SUA EVOLUÇÃO.
+                <svg class="closing-check" viewBox="0 0 84 60" aria-hidden="true">
+                    <path pathLength="1000" d="M5 32 Q15 39 25 54 Q44 29 79 5" />
+                </svg>
+            </em>
         </h2>
-        <a class="button" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}Falar no WhatsApp{% else %}Quero começar minha mentoria{% endif %}
-            {% include "blocks/arrow.html" %}
-        </a>
+        <div class="closing-action">
+            <a class="button" href="{{ mentoria_cta_url }}">Quero começar a mentoria
+                {% include "blocks/arrow.html" %}
+            </a>
+            {% if mentoria_whatsapp %}<p>Pelo WhatsApp</p>{% endif %}
+        </div>
     </div>
 </section>

@@ -1,12 +1,25 @@
+{% load static %}
 <section class="section method" id="metodo" aria-labelledby="method-title">
+    <svg class="sketch sketch--sheet" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#sheet"></use>
+    </svg>
+    <svg class="sketch sketch--week" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#week"></use>
+    </svg>
+    <svg class="sketch sketch--watch" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#watch"></use>
+    </svg>
+    <svg class="sketch sketch--video" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#video"></use>
+    </svg>
     <div class="container">
         <div class="section-heading section-heading--split" data-reveal>
             <div>
                 <p class="eyebrow">
                     <span class="section-index">02 /</span> COMO FUNCIONA
                 </p>
-                <h2 class="section-title" id="method-title" data-heading>
-                    UM PLANO FEITO
+                <h2 class="section-title" id="method-title">
+                    <span>UM PLANO FEITO</span>
                     <br>
                     <em>PARA VOCÊ.</em>
                 </h2>
@@ -15,22 +28,36 @@
         </div>
         <div class="method-grid">
             <figure class="training-preview" data-reveal>
-                <div class="training-preview__phone">
-                    <div class="training-preview__top">
-                        <span>PRO<span class="red-slashes" aria-hidden="true">///</span></span>
-                        <span>Meu treino</span>
-                    </div>
-                    <div class="training-preview__session">
-                        <p class="eyebrow">TREINO A</p>
-                        <p>Força de membros inferiores</p>
-                    </div>
-                    <ol class="training-preview__list">
-                        <li><span>Agachamento com halter</span><small>Vídeo e orientações</small></li>
-                        <li><span>Passada no lugar</span><small>Vídeo e orientações</small></li>
-                        <li><span>Elevação pélvica</span><small>Vídeo e orientações</small></li>
-                    </ol>
+                <figcaption>
+                    <span class="eyebrow">Exemplo de acompanhamento</span>
+                    Quando a semana muda
+                </figcaption>
+                <div class="plan-options" role="group" aria-label="Comparar planos" hidden>
+                    {% for plan in training_week %}
+                        <button type="button" aria-controls="plan-{{ forloop.counter }}">{{ plan.title }}</button>
+                    {% endfor %}
                 </div>
-                <figcaption>Exemplo ilustrativo de visualização do treino no app</figcaption>
+                <div class="plan-sheets" aria-live="polite">
+                    {% for plan in training_week %}
+                        <div class="plan-sheet" id="plan-{{ forloop.counter }}">
+                            <h3>{{ plan.title }}</h3>
+                            <div class="plan-calendar" aria-hidden="true">
+                                {% for day in weekdays %}
+                                    <span{% if day in plan.days %} class="scheduled"{% endif %}>{{ day }}</span>
+                                {% endfor %}
+                            </div>
+                            <dl>
+                                {% for day, session in plan.sessions %}
+                                    <div>
+                                        <dt>{{ day }}</dt>
+                                        <dd>{{ session }}</dd>
+                                    </div>
+                                {% endfor %}
+                            </dl>
+                            <p>{{ plan.note }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
             </figure>
             <div class="method-list">
                 {% for title, description in method %}

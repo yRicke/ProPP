@@ -23,21 +23,40 @@ METHOD = (
     ),
 )
 
+TRAINING_WEEK = (
+    {
+        "title": "Plano inicial",
+        "days": ("Seg", "Qua", "Sex"),
+        "sessions": (
+            ("Segunda", "Pernas"),
+            ("Quarta", "Braços e costas"),
+            ("Sexta", "Corpo inteiro"),
+        ),
+        "note": "O plano foi montado para três dias. E se nesta semana você só puder treinar na terça e na quinta?",
+    },
+    {
+        "title": "Plano ajustado",
+        "days": ("Ter", "Qui"),
+        "sessions": (
+            ("Terça", "Corpo inteiro · foco em pernas"),
+            ("Quinta", "Corpo inteiro · foco em braços e costas"),
+        ),
+        "note": "A equipe redistribuiu os exercícios em dois treinos e reduziu o número de séries para caber no tempo disponível.",
+    },
+)
+
 AUDIENCES = (
     {
-        "label": "Iniciantes",
-        "title": "Quer começar com orientação.",
-        "description": "Saiba quais exercícios fazer, aprenda a executá-los e avance de acordo com seu nível.",
+        "title": "Estou começando",
+        "description": "Veja como fazer os exercícios no app e envie um vídeo seu para receber orientações sobre a execução.",
     },
     {
-        "label": "Intermediários e avançados",
-        "title": "Já treina e quer voltar a evoluir.",
-        "description": "Identifique onde o treino estagnou e ajuste exercícios, cargas e progressão com acompanhamento.",
+        "title": "Já treino, mas parei de evoluir",
+        "description": "Vamos revisar suas cargas, séries e repetições para entender onde o treino parou de funcionar.",
     },
     {
-        "label": "Rotina variável",
-        "title": "Precisa de um treino flexível.",
-        "description": "Tenha um plano que considere seus horários e os equipamentos da academia, do condomínio ou de casa.",
+        "title": "Minha rotina muda toda semana",
+        "description": "Se os horários apertarem ou você precisar treinar em casa, a equipe adapta o plano ao que estiver disponível.",
     },
 )
 
@@ -120,6 +139,8 @@ FAQS = (
 
 LANDING_CONTEXT = {
     "method": METHOD,
+    "weekdays": ("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"),
+    "training_week": TRAINING_WEEK,
     "audiences": AUDIENCES,
     "mentors": MENTORS,
     "testimonials": TESTIMONIALS,

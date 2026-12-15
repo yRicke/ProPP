@@ -1,8 +1,17 @@
 {% load static %}
 <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <svg class="sketch sketch--frame" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#frame"></use>
+    </svg>
+    <svg class="sketch sketch--tape" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#tape"></use>
+    </svg>
+    <svg class="sketch sketch--bars" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#bars"></use>
+    </svg>
     <div class="container hero-grid">
         <div class="hero-copy">
-            <p class="eyebrow" data-hero-meta>
+            <p class="eyebrow">
                 <span class="eyebrow-rule"></span> MENTORIA ONLINE
             </p>
             <h1 class="hero-title" id="hero-title">
@@ -16,58 +25,30 @@
                     <span data-hero-line>ONDE VOCÊ ESTIVER.</span>
                 </span>
             </h1>
-            <p class="hero-description" data-hero-meta>Um plano de treino feito para sua rotina, seu nível e seu objetivo, com suporte e ajustes para você evoluir com segurança.</p>
-            <div class="hero-actions" data-hero-meta>
+            <p class="hero-description">Receba seu treino no app e conte com a equipe para corrigir a execução e ajustar o plano quando sua rotina mudar.</p>
+            <div class="hero-actions">
                 <a class="button" href="{{ mentoria_cta_url }}">{% if mentoria_whatsapp %}WhatsApp {{ mentoria_whatsapp.numero }}{% else %}Quero começar minha mentoria{% endif %}
                     {% include "blocks/arrow.html" %}
                 </a>
                 <a class="text-link" href="#metodo">Como funciona <span aria-hidden="true">↓</span>
                 </a>
             </div>
-            <p class="hero-footnote" data-hero-meta>Para quem está começando e para quem já treina.</p>
         </div>
-        <div class="hero-art" data-hero-art>
-            <div class="hero-perspective" data-tilt-area>
-                <div class="hero-board" data-tilt-target>
-                    <div class="hero-board__header">
-                        <span>EQUIPE PRO</span>
-                        <span class="red-slashes" aria-hidden="true">///</span>
-                    </div>
-                    <div class="hero-board__image">
-                        <img src="{% static 'img/mentores-pro.webp' %}"
-                             srcset="{% static 'img/mentores-pro-640.webp' %} 640w,
-                                     {% static 'img/mentores-pro.webp' %} 1080w"
-                             sizes="(max-width: 760px) 92vw,
-                                    48vw"
-                             alt="Mario de Andrade e Jériton no centro de treinamento"
-                             width="1080"
-                             height="603"
-                             fetchpriority="high"
-                             decoding="async">
-                        <span class="hero-board__word" aria-hidden="true">PRO.</span>
-                        <svg class="training-route"
-                             viewBox="0 0 500 400"
-                             fill="none"
-                             aria-hidden="true">
-                            <path class="training-route__line" d="M40 338H175Q225 338 225 285V196Q225 142 282 142H405" />
-                            <circle cx="40" cy="338" r="6" />
-                            <path d="m392 130 13 12-13 12" />
-                            <path class="training-route__guide" d="M75 385V30M155 385V30M235 385V30M315 385V30M395 385V30" />
-                        </svg>
-                        <span class="photo-corner photo-corner--top" aria-hidden="true"></span>
-                        <span class="photo-corner photo-corner--bottom" aria-hidden="true"></span>
-                    </div>
-                </div>
-                <div class="hero-art__stamp" aria-hidden="true">
-                    <span>TREINO COM</span>
-                    <strong>SUPORTE.</strong>
-                    <span class="stamp-slashes">///</span>
-                </div>
-            </div>
-            <p class="hero-art__caption">
-                <span>MARIO DE ANDRADE & JÉRITON</span>
-            </p>
-        </div>
+        <figure class="hero-art">
+            <img src="{% static 'img/mentores-pro.webp' %}"
+                 srcset="{% static 'img/mentores-pro-640.webp' %} 640w,
+                         {% static 'img/mentores-pro.webp' %} 1080w"
+                 sizes="(max-width: 760px) 90vw, 45vw"
+                 alt="Mario de Andrade e Jériton no centro de treinamento"
+                 width="1080"
+                 height="603"
+                 fetchpriority="high"
+                 decoding="async">
+            <figcaption class="hero-art__caption">
+                <strong><span class="red-slashes" aria-hidden="true">///</span> Mario de Andrade &amp; Jériton</strong>
+                <span>Suporte da equipe · Correção por vídeo</span>
+            </figcaption>
+        </figure>
     </div>
 </section>
 <div class="mentorship-strip">

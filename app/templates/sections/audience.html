@@ -1,29 +1,42 @@
+{% load static %}
 <section class="section audience"
          id="para-quem"
          aria-labelledby="audience-title">
+    <svg class="sketch sketch--weight" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#weight"></use>
+    </svg>
+    <svg class="sketch sketch--plate" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#plate"></use>
+    </svg>
+    <svg class="sketch sketch--band" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#band"></use>
+    </svg>
     <div class="container">
-        <div class="section-heading section-heading--split" data-reveal>
+        <div class="section-heading" data-reveal>
             <div>
                 <p class="eyebrow">
                     <span class="section-index">03 /</span> PARA QUEM É
                 </p>
-                <h2 class="section-title" id="audience-title" data-heading>
-                    PARA QUEM QUER
+                <h2 class="section-title" id="audience-title">
+                    <span>PARA QUEM QUER</span>
                     <br>
                     <em>TREINAR COM DIREÇÃO.</em>
                 </h2>
             </div>
-            <p>A mentoria parte do seu nível atual e se adapta aos lugares e horários em que você consegue treinar.</p>
+            <p>A equipe monta seu treino a partir do seu nível, do tempo disponível e do equipamento que você tem.</p>
         </div>
         <div class="audience-profiles">
             {% for audience in audiences %}
                 <article data-reveal>
-                    <span class="audience-profiles__index">0{{ forloop.counter }} /</span>
-                    <p class="eyebrow">{{ audience.label }}</p>
                     <h3>{{ audience.title }}</h3>
                     <p>{{ audience.description }}</p>
                 </article>
             {% endfor %}
         </div>
     </div>
+    <svg class="route route--back" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="12" cy="14" r="4" />
+        <path class="route-line" pathLength="1000" d="M12 14C240 76 427 1 669 42S997 81 1184 83" />
+        <path class="route-tip" d="M1167 71L1184 83L1166 94" />
+    </svg>
 </section>

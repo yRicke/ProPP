@@ -6,8 +6,9 @@
 {% endblock %}
 {% block scripts %}
     <script defer src="{% static 'js/vendor/gsap-3.13.0.min.js' %}"></script>
+    <script defer src="{% static 'js/vendor/ScrollTrigger-3.13.0.min.js' %}"></script>
     <script defer src="{% static 'js/landing-motion.js' %}"></script>
-    {% if testimonials %}<script defer src="{% static 'js/landing-interactions.js' %}"></script>{% endif %}
+    <script defer src="{% static 'js/landing-interactions.js' %}"></script>
 {% endblock %}
 {% block content %}
     {% include "sections/hero.html" %}

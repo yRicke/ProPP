@@ -1,8 +1,15 @@
+{% load static %}
 <section class="section faq" id="duvidas" aria-labelledby="faq-title">
+    <svg class="sketch sketch--underline" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#underline"></use>
+    </svg>
+    <svg class="sketch sketch--arrow" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#arrow"></use>
+    </svg>
     <div class="container faq-grid">
         <div class="faq-heading" data-reveal>
             <p class="eyebrow">ANTES DE COMEÇAR</p>
-            <h2 class="section-title" id="faq-title" data-heading>
+            <h2 class="section-title" id="faq-title">
                 DÚVIDAS SOBRE
                 <br>
                 <em>A MENTORIA.</em>

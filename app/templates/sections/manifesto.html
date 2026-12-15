@@ -1,12 +1,16 @@
+{% load static %}
 <section class="section manifesto"
          id="por-que"
          aria-labelledby="manifesto-title">
+    <svg class="sketch sketch--range" aria-hidden="true">
+        <use href="{% static 'img/training.svg' %}#range"></use>
+    </svg>
     <div class="container manifesto-grid">
         <div data-reveal>
             <p class="eyebrow">
                 <span class="section-index">01 /</span> O PONTO DE PARTIDA
             </p>
-            <h2 class="section-title" id="manifesto-title" data-heading>
+            <h2 class="section-title" id="manifesto-title">
                 TREINAR MAIS
                 <br>
                 NEM SEMPRE É
@@ -27,4 +31,9 @@
             </div>
         </div>
     </div>
+    <svg class="route" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="12" cy="14" r="4" />
+        <path class="route-line" pathLength="1000" d="M12 14C330 11 400 88 772 67S1042 38 1184 83" />
+        <path class="route-tip" d="M1170 67L1184 83L1163 87" />
+    </svg>
 </section>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="frame" viewBox="0 0 100 100">
+        <path d="M8 42V8H42 M58 92H92V58 M74 8H92V26 M8 74V92H26"/>
+    </symbol>
+    <symbol id="tape" viewBox="0 0 100 100">
+        <path d="M6 35L10 31 14 35 18 31 22 35H94L90 41 94 46 90 52 94 58 90 65H6L10 60 6 55 10 50 6 45 10 40Z M20 42H80 M20 57H80"/>
+    </symbol>
+    <symbol id="bars" viewBox="0 0 100 100">
+        <path d="M5 92 35 8H45L15 92Z M32 92 62 8H72L42 92Z M59 92 89 8H99L69 92Z"/>
+    </symbol>
+    <symbol id="range" viewBox="0 0 100 100">
+        <path d="M8 88H92 M8 88 77 9 M8 88V10 M8 23A65 65 0 0 1 73 88 M8 39A49 49 0 0 1 57 88 M8 17V29 M26 20 23 30 M44 26 38 36 M70 52 59 58 M76 69 65 72"/>
+    </symbol>
+    <symbol id="sheet" viewBox="0 0 100 100">
+        <path d="M18 5H82V95H18Z M27 18H49 M27 31H74 M27 44H74 M27 57H74 M27 70H74 M27 83H74 M60 31V83"/>
+    </symbol>
+    <symbol id="week" viewBox="0 0 100 100">
+        <path d="M5 17H95V83H5Z M5 34H95 M5 50H95 M5 66H95 M18 10V24 M82 10V24 M20 34V83 M35 34V83 M50 34V83 M65 34V83 M80 34V83 M23 40 27 45 32 38 M54 56 57 61 62 54"/>
+    </symbol>
+    <symbol id="watch" viewBox="0 0 100 100">
+        <path d="M50 20A36 36 0 1 0 50.1 20 M44 20V12H56V20 M40 6H60V12H40Z M76 30 83 23 M78 18 88 28 M50 26V32 M50 80V86 M20 56H26 M74 56H80 M50 56 65 36 M50 53A3 3 0 1 0 50.1 53"/>
+    </symbol>
+    <symbol id="video" viewBox="0 0 100 100">
+        <path d="M4 22H96V78H4Z M4 32H96 M4 68H96 M34 32V68 M66 32V68 M44 41V59L59 50Z M11 27H19 M27 27H35 M43 27H51 M59 27H67 M75 27H83 M11 73H19 M27 73H35 M43 73H51 M59 73H67 M75 73H83"/>
+    </symbol>
+    <symbol id="weight" viewBox="0 0 100 100">
+        <path d="M26 45H74V55H26Z M16 20H26V80H16Z M7 31H16V69H7Z M74 20H84V80H74Z M84 31H93V69H84Z M2 45H7V55H2Z M93 45H98V55H93Z M43 45 38 55 M51 45 46 55 M59 45 54 55"/>
+    </symbol>
+    <symbol id="plate" viewBox="0 0 100 100">
+        <path d="M50 5A45 45 0 1 0 50.1 5 M50 12A38 38 0 1 0 50.1 12 M50 41A9 9 0 1 0 50.1 41 M35 27Q50 17 65 27L60 34Q50 28 40 34Z M35 73Q50 83 65 73L60 66Q50 72 40 66Z"/>
+    </symbol>
+    <symbol id="band" viewBox="0 0 100 100">
+        <path d="M20 15Q52 -4 79 35Q111 88 62 92Q36 94 43 56Q48 35 22 39Q1 40 20 15Z M24 21Q51 4 72 40Q97 82 62 85Q45 86 50 57Q56 29 24 32Q13 32 24 21Z"/>
+    </symbol>
+    <symbol id="field" viewBox="0 0 100 100">
+        <path d="M5 16H95V84H5Z M50 16V84 M50 36A14 14 0 1 0 50.1 36 M5 30H22V70H5 M95 30H78V70H95 M5 41H12V59H5 M95 41H88V59H95 M22 40Q33 50 22 60 M78 40Q67 50 78 60"/>
+    </symbol>
+    <symbol id="clipboard" viewBox="0 0 100 100">
+        <path d="M34 13H17V94H83V13H66 M33 22V10H43Q50 -2 57 10H67V22Z M27 37 31 42 39 33 M46 38H71 M27 56 31 61 39 52 M46 57H71 M27 75 31 80 39 71 M46 76H71"/>
+    </symbol>
+    <symbol id="underline" viewBox="0 0 100 100">
+        <path d="M4 50Q31 41 94 43Q40 48 14 56Q62 49 88 53"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 100 100">
+        <path d="M10 23C73 4 9 83 89 73 M69 55 90 73 72 90"/>
+    </symbol>
+</svg>
