@@ -15,18 +15,19 @@
         const entrance = {
             y: 12,
             opacity: 0,
-            ease: "power3.out",
-            duration: 0.44,
+            ease: "power2.out",
+            duration: 0.76,
             clearProps: "transform,opacity",
         };
 
         function revealLines(lines, accent) {
-            gsap.from(lines, { ...entrance, stagger: 0.06, lazy: false });
+            const stagger = 0.12;
+            gsap.from(lines, { ...entrance, duration: 0.86, stagger, lazy: false });
             if (accent && context.conditions.desktop) {
                 gsap.from(accent, {
                     filter: "blur(2px)",
-                    duration: 0.18,
-                    delay: 0.06 * (lines.length - 1),
+                    duration: 0.32,
+                    delay: stagger * (lines.length - 1),
                     clearProps: "filter",
                 });
             }
@@ -106,15 +107,15 @@
         invitation.from(".closing h2 > *", {
             opacity: 0.7,
             y: 12,
-            stagger: 0.06,
-            duration: 0.32,
+            stagger: 0.12,
+            duration: 0.65,
             ease: "power2.out",
         });
         invitation.fromTo(
             ".closing-check path",
             { strokeDasharray: 1000, strokeDashoffset: 1000 },
-            { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" },
-            0.2,
+            { strokeDashoffset: 0, duration: 0.44, ease: "power2.out" },
+            0.31,
         );
         if (closing.getBoundingClientRect().top < window.innerHeight) {
             invitation.progress(1);
@@ -123,7 +124,7 @@
             trigger: closing,
             start: "clamp(top 82%)",
             onEnter: () => invitation.timeScale(1).play(),
-            onLeaveBack: () => invitation.timeScale(2).reverse(),
+            onLeaveBack: () => invitation.timeScale(3.5).reverse(),
         });
     }
 })();
