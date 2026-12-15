@@ -21,6 +21,20 @@ def pedidos_do_ambiente():
     return PedidoMentoria.objects.filter(ambiente=settings.MERCADO_PAGO_AMBIENTE)
 
 
+def consultar_pedido(pedido):
+    try:
+        dados = mercado_pago.consultar_ordem(pedido.ordem_id)
+    except mercado_pago.ErroMercadoPago as exc:
+        if exc.status_http != 404 or pedido.ambiente != 'teste':
+            raise
+        pedidos_do_ambiente().filter(
+            pk=pedido.pk, ordem_id=pedido.ordem_id, estado=PedidoMentoria.Estado.ABERTO,
+        ).update(estado=PedidoMentoria.Estado.ENCERRADO)
+        pedido.refresh_from_db()
+        return pedido, None
+    return sincronizar_pedido(pedido, pedido.ordem_id, dados), dados
+
+
 @never_cache
 @login_required
 @require_http_methods(['GET', 'HEAD', 'POST'])
@@ -50,24 +64,27 @@ def checkout(request):
             status=503 if request.method == 'POST' else 200,
         )
 
-    pedido = preparar_pedido(request.user, email)
-    if pedido is None:
-        return redirect('checkout')
-    try:
-        if pedido.ordem_id and pedido.checkout_url:
-            dados = mercado_pago.consultar_ordem(pedido.ordem_id)
-            pedido = sincronizar_pedido(pedido, pedido.ordem_id, dados)
-        else:
-            dados = mercado_pago.criar_ordem(pedido)
-            checkout_url = mercado_pago.validar_checkout_url(dados.get('checkout_url'))
-            pedido = sincronizar_pedido(pedido, dados.get('id'), dados, checkout_url=checkout_url)
-        if pedido.estado == PedidoMentoria.Estado.ABERTO and dados.get('status') == 'created':
-            return redirect(mercado_pago.validar_checkout_url(pedido.checkout_url))
-    except mercado_pago.ErroMercadoPago as exc:
-        logger.warning('Checkout Mercado Pago %s: %s', pedido.pk, exc)
-        return render(request, 'accounts/checkout.html', {**contexto, 'erro': True}, status=502)
+    for _ in range(2):
+        pedido = preparar_pedido(request.user, email)
+        if pedido is None:
+            break
+        try:
+            if pedido.ordem_id and pedido.checkout_url:
+                pedido, dados = consultar_pedido(pedido)
+                if dados is None and pedido.estado == PedidoMentoria.Estado.ENCERRADO:
+                    continue
+            else:
+                dados = mercado_pago.criar_ordem(pedido)
+                checkout_url = mercado_pago.validar_checkout_url(dados.get('checkout_url'))
+                pedido = sincronizar_pedido(pedido, dados.get('id'), dados, checkout_url=checkout_url)
+            if dados and pedido.estado == PedidoMentoria.Estado.ABERTO and dados.get('status') == 'created':
+                return redirect(mercado_pago.validar_checkout_url(pedido.checkout_url))
+        except mercado_pago.ErroMercadoPago as exc:
+            logger.warning('Checkout Mercado Pago %s: %s', pedido.pk, exc)
+            return render(request, 'accounts/checkout.html', {**contexto, 'erro': True}, status=502)
 
-    return redirect('checkout-retorno', referencia=pedido.pk)
+        return redirect('checkout-retorno', referencia=pedido.pk)
+    return redirect('checkout')
 
 
 @never_cache
@@ -78,8 +95,7 @@ def checkout_retorno(request, referencia):
     erro = False
     if pedido.ordem_id and pedido.estado == PedidoMentoria.Estado.ABERTO:
         try:
-            dados = mercado_pago.consultar_ordem(pedido.ordem_id)
-            pedido = sincronizar_pedido(pedido, pedido.ordem_id, dados)
+            pedido, _ = consultar_pedido(pedido)
         except mercado_pago.ErroMercadoPago as exc:
             logger.warning('Retorno Mercado Pago %s: %s', pedido.pk, exc)
             erro = True

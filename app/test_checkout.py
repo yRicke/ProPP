@@ -1,6 +1,7 @@
 import hmac
+import json
 from decimal import Decimal
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
@@ -182,6 +183,61 @@ class MercadoPagoTests(TestCase):
         novo_pedido = PedidoMentoria.objects.get(estado=PedidoMentoria.Estado.ABERTO)
         self.assertNotEqual(novo_pedido.pk, pedido.pk)
         self.assertEqual(enviar.call_args.kwargs['idempotencia'], str(novo_pedido.pk))
+
+    def test_checkout_replaces_test_order_missing_from_mercado_pago(self):
+        pedido = self.iniciar()
+        nova_ordem = 'ORDTST01NOVAORDEMPRO'
+        nova_url = CHECKOUT_URL.replace(ORDEM_TESTE, nova_ordem)
+
+        with patch('app.mercado_pago.HTTPSConnection') as conectar:
+            conexao = conectar.return_value
+
+            def responder():
+                metodo, caminho = conexao.request.call_args.args
+                if (metodo, caminho) == ('GET', f'/v1/orders/{ORDEM_TESTE}'):
+                    return Mock(status=404)
+                self.assertEqual((metodo, caminho), ('POST', '/v1/orders'))
+                requisicao = conexao.request.call_args.kwargs
+                referencia = json.loads(requisicao['body'])['external_reference']
+                novo = PedidoMentoria.objects.get(pk=referencia, user=self.user)
+                self.assertNotEqual(novo.pk, pedido.pk)
+                self.assertEqual(requisicao['headers']['X-Idempotency-Key'], str(novo.pk))
+                body = json.dumps(
+                    self.dados_ordem(novo, id=nova_ordem, checkout_url=nova_url),
+                ).encode()
+                return Mock(status=201, **{'read.return_value': body})
+
+            conexao.getresponse.side_effect = responder
+            self.assertRedirects(self.client.post(self.checkout), nova_url, fetch_redirect_response=False)
+
+        pedido.refresh_from_db()
+        self.perfil.refresh_from_db()
+        self.assertEqual(pedido.estado, PedidoMentoria.Estado.ENCERRADO)
+        self.assertEqual(pedido.ordem_id, ORDEM_TESTE)
+        self.assertEqual(PedidoMentoria.objects.get(estado=PedidoMentoria.Estado.ABERTO).ordem_id, nova_ordem)
+        self.assertFalse(self.perfil.mentoria_paga)
+
+    def test_return_closes_test_order_missing_from_mercado_pago(self):
+        pedido = self.iniciar()
+        with patch('app.mercado_pago.HTTPSConnection') as conectar:
+            conectar.return_value.getresponse.return_value.status = 404
+            self.assertContains(self.client.get(self.retorno(pedido)), 'encerrado sem confirmação')
+        pedido.refresh_from_db()
+        self.assertEqual(pedido.estado, PedidoMentoria.Estado.ENCERRADO)
+        self.assertEqual(PedidoMentoria.objects.count(), 1)
+
+    @override_settings(MERCADO_PAGO_AMBIENTE='producao')
+    def test_checkout_preserves_live_order_missing_from_mercado_pago(self):
+        pedido = PedidoMentoria.objects.create(
+            user=self.user, ambiente='producao', valor='10.00', ordem_id='ORD01PRODUCAO',
+            checkout_url=CHECKOUT_URL.replace(ORDEM_TESTE, 'ORD01PRODUCAO'),
+        )
+        with patch('app.mercado_pago.HTTPSConnection') as conectar:
+            conectar.return_value.getresponse.return_value.status = 404
+            self.assertEqual(self.client.post(self.checkout).status_code, 502)
+        pedido.refresh_from_db()
+        self.assertEqual(pedido.estado, PedidoMentoria.Estado.ABERTO)
+        self.assertEqual(PedidoMentoria.objects.count(), 1)
 
     def test_refund_clears_enrollment_and_stale_approval_does_not_restore_it(self):
         pedido = self.iniciar()
