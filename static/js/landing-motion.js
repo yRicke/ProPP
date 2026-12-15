@@ -17,30 +17,65 @@
     });
 
     function initMagnets(signal) {
-        for (const button of document.querySelectorAll("[data-magnetic]")) {
-            const timing = { duration: 0.52, ease: "back.out(1.45)" };
-            const moveX = gsap.quickTo(button, "x", timing);
-            const moveY = gsap.quickTo(button, "y", timing);
-            function follow(event) {
-                if (event.pointerType !== "mouse" || event.buttons || button.matches(":focus-visible")) return;
-                const rect = button.getBoundingClientRect();
-                // Measure from the resting center, even during the return animation.
-                const x = event.clientX - rect.left + gsap.getProperty(button, "x");
-                const y = event.clientY - rect.top + gsap.getProperty(button, "y");
-                moveX((x / rect.width - 0.5) * Math.min(26, rect.width * 0.12));
-                moveY((y / rect.height - 0.5) * 12);
-            }
-            function reset() {
-                moveX(0);
-                moveY(0);
-            }
-            button.addEventListener("pointermove", follow, { signal });
-            button.addEventListener("pointerleave", reset, { signal });
-            button.addEventListener("pointercancel", reset, { signal });
-            button.addEventListener("focus", () => {
-                if (button.matches(":focus-visible")) reset();
-            }, { signal });
+        const range = 64;
+        const timing = { duration: 0.48, ease: "power3.out" };
+        const magnets = Array.from(document.querySelectorAll("[data-magnetic]"), (button) => ({
+            button,
+            moveX: gsap.quickTo(button, "x", timing),
+            moveY: gsap.quickTo(button, "y", timing),
+        }));
+        const clamp = gsap.utils.clamp;
+        let active;
+
+        function reset() {
+            if (!active) return;
+            active.moveX(0);
+            active.moveY(0);
+            active = null;
         }
+
+        document.addEventListener("pointermove", (event) => {
+            if (event.pointerType !== "mouse" || event.buttons) return;
+
+            let nearest;
+            let distance = range;
+            let offsetX, offsetY, strengthX;
+            for (const magnet of magnets) {
+                const { button } = magnet;
+                if (button.matches(":focus-visible")) continue;
+                const rect = button.getBoundingClientRect();
+                if (!rect.width || rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+
+                // The attraction area stays in place as the button moves.
+                const x = event.clientX - rect.left + gsap.getProperty(button, "x") - rect.width / 2;
+                const y = event.clientY - rect.top + gsap.getProperty(button, "y") - rect.height / 2;
+                const edgeDistance = Math.hypot(
+                    Math.max(0, Math.abs(x) - rect.width / 2),
+                    Math.max(0, Math.abs(y) - rect.height / 2),
+                );
+                if (edgeDistance >= distance) continue;
+                nearest = magnet;
+                distance = edgeDistance;
+                offsetX = x;
+                offsetY = y;
+                strengthX = Math.min(0.7, 85 / rect.width);
+            }
+
+            if (active !== nearest) reset();
+            if (!nearest) return;
+            active = nearest;
+            const falloff = clamp(0, 1, (range - distance) / 30);
+            active.moveX(clamp(-48, 48, offsetX * strengthX) * falloff);
+            active.moveY(clamp(-32, 32, offsetY * 0.72) * falloff);
+        }, { passive: true, signal });
+
+        document.documentElement.addEventListener("pointerleave", reset, { signal });
+        document.addEventListener("pointercancel", reset, { signal });
+        document.addEventListener("focusin", (event) => {
+            if (event.target.matches(":focus-visible")) reset();
+        }, { signal });
+        window.addEventListener("scroll", reset, { passive: true, signal });
+        window.addEventListener("blur", reset, { signal });
     }
 
     function initLanes(interactive, signal) {
