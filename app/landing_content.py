@@ -85,7 +85,7 @@ TESTIMONIALS = (
     {
         "name": "Lê",
         "role": "Corredora de montanha",
-        "video": "video/le.mp4",
+        "video": "video/le.webm",
         "poster": "img/le.webp",
         "summary": (
             "Quando decidiu correr em montanhas, Lê procurou Jériton na MOV. "
