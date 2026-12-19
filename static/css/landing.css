@@ -678,23 +678,56 @@
     color: var(--paper);
     overflow: clip;
 }
-.testimonials em,
-.testimonials .section-index {
+.testimonials em {
     color: var(--red-bright);
+}
+.testimonials-heading {
+    margin-bottom: clamp(24px, 4vw, 48px);
+}
+.testimonials-heading,
+.story--testimonial {
+    max-width: 1080px;
+    margin-inline: auto;
 }
 .story {
     display: grid;
-    grid-template-columns: minmax(220px, 30%) 1fr;
-    gap: clamp(28px, 7vw, 104px);
     align-items: center;
+}
+.story--testimonial {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 42%);
+    border: 1px solid var(--line-light);
+    border-radius: 20px;
+    background: #232523;
+}
+.story__copy {
+    padding: clamp(24px, 5vw, 76px);
+}
+.story__copy .eyebrow {
+    color: var(--red-bright);
+}
+.story__media {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    padding: clamp(22px, 3vw, 42px);
+    border-inline-start: 1px solid var(--line-light);
+    border-radius: 0 19px 19px 0;
+    background: radial-gradient(ellipse at center, #3d282b, #1d201e 75%);
+}
+.story--testimonial .testimonial-player {
+    max-width: 288px;
 }
 .story + .story {
     margin-top: 56px;
     padding-top: 56px;
     border-top: 1px solid var(--line-light);
 }
+.story--testimonial + .story--testimonial {
+    padding-top: 0;
+}
 .story--case {
     grid-template-columns: 1fr 40%;
+    gap: clamp(28px, 7vw, 104px);
 }
 .story video, .story img {
     display: block;
@@ -828,19 +861,30 @@
     line-height: 1.7;
     margin-top: 14px;
 }
-.story summary {
+.story__copy details {
     margin-top: 24px;
+    border-top: 1px solid var(--line-light);
+}
+.story__copy summary {
+    padding: 15px 0;
     cursor: pointer;
     font-weight: 700;
+}
+.story__copy summary::marker {
+    color: var(--red-bright);
+}
+.story__copy details p:last-child {
+    margin-bottom: 10px;
 }
 @media (max-width: 760px) {
     .story {
         grid-template-columns: 1fr;
     }
-    .testimonial-player {
-        grid-row: 2;
-        max-width: 320px;
-        justify-self: center;
+    .story__media {
+        padding: 20px;
+        border-inline-start: 0;
+        border-top: 1px solid var(--line-light);
+        border-radius: 0 0 19px 19px;
     }
 }
 
