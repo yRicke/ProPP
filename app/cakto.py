@@ -76,14 +76,9 @@ def consultar_pedido(referencia):
         pedidos, _ = _pedidos(token, moeda, refId=referencia)
         for pedido in pedidos:
             if pedido.get('refId') == referencia:
-                cliente = pedido.get('customer') or {}
                 return {
                     'referencia': pedido['refId'],
-                    'produto': pedido['product'].get('name'),
                     'status': pedido.get('status'),
-                    'nome': cliente.get('name'),
-                    'email': cliente.get('email'),
-                    'telefone': cliente.get('phone'),
                 }
     return None
 

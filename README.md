@@ -29,7 +29,7 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 
 ## Conferir pedidos da Cakto
 
-O endereço `/confirmar-pedido/` exige a senha definida em `CONFIRMAR_PEDIDO_SENHA`. A sessão dura até um ano no navegador. O botão **Sair** encerra a sessão e a troca da senha invalida as sessões anteriores.
+O endereço `/confirmar-pedido/` abre diretamente o formulário público de consulta por referência. O resultado exibe a referência e o status da compra. Para conferir dados do comprador, use o painel da Cakto.
 
 Instale a página pelo botão **Instalar aplicativo** no navegador compatível. No Safari do iPhone, use **Compartilhar → Adicionar à Tela de Início**. A consulta é feita online.
 

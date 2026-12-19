@@ -164,7 +164,6 @@ CAKTO_CLIENT_SECRET = os.environ.get('CAKTO_CLIENT_SECRET', '').strip()
 CAKTO_MENTORIA_PRODUTO_ID = os.environ.get(
     'CAKTO_MENTORIA_PRODUTO_ID', '4e268ee7-7f68-449e-847c-7abcd80cf412',
 ).strip()
-CONFIRMAR_PEDIDO_SENHA = os.environ.get('CONFIRMAR_PEDIDO_SENHA', '')
 
 MERCADO_PAGO_AMBIENTE = os.environ.get('MERCADO_PAGO_AMBIENTE', 'teste').strip()
 if MERCADO_PAGO_AMBIENTE not in ('teste', 'producao'):
@@ -221,7 +220,7 @@ AXES_FAILURE_LIMIT = 8
 AXES_COOLOFF_TIME = timedelta(minutes=15)
 AXES_LOCKOUT_PARAMETERS = ['ip_address', 'username']
 AXES_USERNAME_CALLABLE = 'app.authentication.attempt_username'
-AXES_SENSITIVE_PARAMETERS = ['username', 'ip_address', 'email_compra']
+AXES_SENSITIVE_PARAMETERS = ['username', 'ip_address', 'email_compra', 'pedido']
 AXES_RESET_ON_SUCCESS = True
 AXES_HTTP_RESPONSE_CODE = 429
 AXES_LOCKOUT_TEMPLATE = 'accounts/locked.html'

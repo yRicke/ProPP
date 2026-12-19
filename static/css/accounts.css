@@ -23,16 +23,13 @@
 }
 .order-toolbar {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-end;
     margin: -8px 0 16px;
 }
-.order-toolbar:not(:has(form, [data-pwa-install]:not([hidden]), [data-pwa-ios]:not([hidden]))) {
+.order-toolbar:not(:has([data-pwa-install]:not([hidden]), [data-pwa-ios]:not([hidden]))) {
     margin: 0;
 }
 .order-toolbar__install {
-    margin-left: auto;
     max-width: 185px;
     text-align: right;
 }
@@ -128,18 +125,6 @@
 .account-result h2 {
     margin-bottom: 12px;
     font-size: var(--text-body);
-}
-.order-details {
-    display: grid;
-    gap: 10px;
-    margin: 16px 0 0;
-}
-.order-details dt {
-    font-weight: 700;
-}
-.order-details dd {
-    margin: 2px 0 0;
-    overflow-wrap: anywhere;
 }
 .status-pago {
     display: inline-block;
