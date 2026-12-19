@@ -1,3 +1,5 @@
+from urllib.parse import urlencode
+
 from axes.handlers.proxy import AxesProxyHandler
 from django import forms
 from django.conf import settings
@@ -50,6 +52,21 @@ class ConsultaPedidoForm(forms.Form):
         widget=forms.TextInput(attrs={'autocomplete': 'off', 'autocapitalize': 'none', 'spellcheck': 'false'}),
     )
 
+    def clean_pedido(self):
+        return self.cleaned_data['pedido'].removeprefix('#')
+
+
+@never_cache
+@require_http_methods(['GET', 'HEAD', 'POST'])
+def iniciar_mentoria(request):
+    numero = settings.MENTORIA_WHATSAPP
+    form = ConsultaPedidoForm(request.POST if request.method == 'POST' else None)
+    if numero and form.is_bound and form.is_valid():
+        pedido = form.cleaned_data['pedido']
+        texto = f'Oi, Jériton! Comprei a mentoria. O número do meu pedido é #{pedido}.'
+        return redirect(f'https://wa.me/{numero}?{urlencode({"text": texto})}')
+    return render(request, 'accounts/iniciar_mentoria.html', {'form': form, 'whatsapp_configurado': bool(numero)})
+
 
 @never_cache
 @sensitive_post_parameters('password', 'pedido')
@@ -101,7 +118,7 @@ def confirmar_pedido(request):
     contexto = {'autorizado': True, 'form': form}
     if form.is_bound and form.is_valid():
         try:
-            pedido = consultar_pedido(form.cleaned_data['pedido'].removeprefix('#'))
+            pedido = consultar_pedido(form.cleaned_data['pedido'])
         except CaktoIndisponivel:
             contexto['indisponivel'] = True
             return render(request, template, contexto, status=503)

@@ -26,6 +26,7 @@ class MentoriaAccountTests(TestCase):
     def cadastrar(self):
         return self.client.post(self.cadastro, self.cadastro_data)
 
+    @override_settings(CAKTO_CHECKOUT_URL='')
     def test_cta_and_registration_preserve_checkout_destination(self):
         landing = self.client.get(reverse('landing'))
         self.assertContains(landing, f'href="{self.checkout}"', count=5)
@@ -42,12 +43,19 @@ class MentoriaAccountTests(TestCase):
         self.assertTrue(user.check_password(PASSWORD))
         self.assertFalse(user.is_staff)
         self.assertIsNone(user.perfil.matricula)
+
         self.assertIsNone(user.perfil.pagamento_confirmado)
         landing = self.client.get(reverse('landing'))
         self.assertNotContains(landing, 'profile-data__code')
         self.assertNotContains(landing, 'https://wa.me/')
         self.assertContains(landing, self.cadastro_data['telefone'])
         self.assertIn('private', landing.headers['Cache-Control'])
+
+    @override_settings(CAKTO_CHECKOUT_URL='https://pay.cakto.com.br/344c637_1504434')
+    def test_cta_abre_checkout_cakto_direto(self):
+        self.assertContains(
+            self.client.get(reverse('landing')), 'href="https://pay.cakto.com.br/344c637_1504434"', count=5,
+        )
 
     def test_case_insensitive_login_and_post_only_logout(self):
         self.cadastrar()

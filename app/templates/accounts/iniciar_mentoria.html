@@ -1,0 +1,15 @@
+{% extends "accounts/base.html" %}
+{% block title %}Começar a mentoria | Jériton{% endblock %}
+{% block heading %}Fale com Jériton{% endblock %}
+{% block panel %}
+    {% if whatsapp_configurado %}
+        <p>Copie o número do pedido no e-mail de confirmação da Cakto para preparar sua mensagem.</p>
+        <form method="post" class="account-form">
+            {% csrf_token %}
+            {% include "accounts/fields.html" %}
+            <button class="button button--full" type="submit">Abrir no WhatsApp {% include "blocks/arrow.html" %}</button>
+        </form>
+    {% else %}
+        <p>Entre em contato pelo <a href="mailto:{{ contact_email }}">e-mail da mentoria</a> com a referência do seu pedido.</p>
+    {% endif %}
+{% endblock %}

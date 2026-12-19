@@ -21,7 +21,7 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 
 ## Inscrição e administração
 
-- Os CTAs levam a `/checkout/`. Visitantes entram ou criam uma conta e voltam ao checkout. O botão de pagamento abre o link da Cakto, configurável por `CAKTO_CHECKOUT_URL`.
+- Os CTAs da landing levam direto ao checkout da Cakto, configurável por `CAKTO_CHECKOUT_URL`. Quem já tem matrícula confirmada e está logado recebe o botão de contato pelo WhatsApp.
 - O link da Cakto recebe pagamentos. A confirmação automática e a emissão de matrícula no site dependem da integração com o provedor. O Mercado Pago continua processando a confirmação dos pedidos já emitidos por ele.
 - Com matrícula confirmada no site, o menu da conta exibe o código e os CTAs passam a levar ao WhatsApp.
 - Para alterar o número, edite `MENTORIA_WHATSAPP` na `.env`. Use DDD e número para contatos brasileiros ou `+` seguido do código do país e dos dígitos para contatos internacionais.
@@ -31,6 +31,10 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 ## Conferir pedidos da Cakto
 
 O endereço `/confirmar-pedido/` exige a senha definida em `CONFIRMAR_PEDIDO_SENHA`. A sessão dura até um ano no navegador. O botão **Sair** encerra a sessão e a troca da senha invalida as sessões anteriores.
+
+Instale a página pelo botão **Instalar aplicativo** no navegador compatível. No Safari do iPhone, use **Compartilhar → Adicionar à Tela de Início**. A consulta é feita online.
+
+O endereço `/iniciar-mentoria/` pode ser usado como link de entrega. O comprador informa a referência que recebeu no e-mail da Cakto e abre uma mensagem pronta para o telefone definido em `MENTORIA_WHATSAPP`.
 
 Configure `CAKTO_CLIENT_ID` e `CAKTO_CLIENT_SECRET` no ambiente do servidor. Gere a chave no painel da Cakto em **Integrações → Cakto API**, com permissão de leitura de pedidos (`read` e `orders`). A consulta usa a referência exata do e-mail de confirmação e o produto da mentoria. Se o produto mudar na Cakto, configure também `CAKTO_MENTORIA_PRODUTO_ID`. [Autenticação na API da Cakto](https://docs.cakto.com.br/authentication)
 

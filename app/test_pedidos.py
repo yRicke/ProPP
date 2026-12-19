@@ -58,6 +58,16 @@ class ConferenciaPedidoTests(TestCase):
         client = Client(enforce_csrf_checks=True)
         self.assertEqual(client.post(self.url, {'acao': 'entrar', 'password': 'senha-exclusiva-de-teste'}).status_code, 403)
 
+    @override_settings(MENTORIA_WHATSAPP='5564992915026')
+    def test_prepara_mensagem_com_referencia_no_whatsapp(self):
+        url = reverse('iniciar-mentoria')
+        self.assertContains(self.client.get(url), 'Número do pedido')
+        resposta = self.client.post(url, {'pedido': '#CxA42'})
+        destino = urlsplit(resposta['Location'])
+        self.assertEqual((destino.netloc, destino.path), ('wa.me', '/5564992915026'))
+        self.assertIn('#CxA42', parse_qs(destino.query)['text'][0])
+        self.assertEqual(self.client.post(url, {'pedido': 'x&text=outro'}).status_code, 200)
+
     @override_settings(CAKTO_MENTORIA_PRODUTO_ID='produto-mentoria')
     @patch('app.cakto._token', return_value='token-de-teste')
     @patch('app.cakto._json')

@@ -1,5 +1,14 @@
 {% extends "accounts/base.html" %}
+{% load static %}
 {% block title %}Confirmar pedido | Jériton{% endblock %}
+{% block styles %}
+    {{ block.super }}
+    <link rel="manifest" href="{% static 'pwa/pedidos.webmanifest' %}">
+    <link rel="apple-touch-icon" href="{% static 'pwa/pedidos-192.png' %}">
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'js/instalar-pedidos.js' %}" defer></script>
+{% endblock %}
 {% block heading %}Confirmar pedido{% endblock %}
 {% block panel %}
     {% if desativado %}
@@ -44,4 +53,8 @@
             <button class="button button--outline button--small" name="acao" value="sair" type="submit">Sair</button>
         </form>
     {% endif %}
+    <div class="account-note" data-pwa="{% url 'pedidos-service-worker' %}">
+        <button type="button" class="button button--outline button--small" data-pwa-install hidden>Instalar aplicativo</button>
+        <p data-pwa-ios hidden>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p>
+    </div>
 {% endblock %}
