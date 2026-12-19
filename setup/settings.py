@@ -151,6 +151,14 @@ if re.fullmatch(r'[0-9]{10,11}', whatsapp):
 if whatsapp and not re.fullmatch(r'[1-9][0-9]{7,14}', MENTORIA_WHATSAPP):
     raise ImproperlyConfigured('Configure MENTORIA_WHATSAPP com DDD e número ou no formato internacional.')
 
+CAKTO_CHECKOUT_URL = os.environ.get(
+    'CAKTO_CHECKOUT_URL', 'https://pay.cakto.com.br/344c637_1504434',
+).strip()
+if CAKTO_CHECKOUT_URL:
+    cakto_url = urlsplit(CAKTO_CHECKOUT_URL)
+    if cakto_url.scheme != 'https' or cakto_url.netloc != 'pay.cakto.com.br' or not cakto_url.path.strip('/'):
+        raise ImproperlyConfigured('Configure CAKTO_CHECKOUT_URL com o link HTTPS do checkout da Cakto.')
+
 MERCADO_PAGO_AMBIENTE = os.environ.get('MERCADO_PAGO_AMBIENTE', 'teste').strip()
 if MERCADO_PAGO_AMBIENTE not in ('teste', 'producao'):
     raise ImproperlyConfigured('MERCADO_PAGO_AMBIENTE deve ser teste ou producao.')

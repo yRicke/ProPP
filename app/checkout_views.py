@@ -43,20 +43,30 @@ def checkout(request):
     if perfil and perfil.mentoria_paga:
         return render(request, 'accounts/checkout.html', {'pago': True})
 
+    pedido_aberto = pedidos_do_ambiente().filter(
+        user=request.user, estado=PedidoMentoria.Estado.ABERTO,
+    ).only('referencia', 'ordem_id', 'valor').first()
+    pedido_consultavel = pedido_aberto if pedido_aberto and pedido_aberto.ordem_id else None
+
+    if settings.CAKTO_CHECKOUT_URL:
+        if request.method == 'POST':
+            return redirect(settings.CAKTO_CHECKOUT_URL)
+        return render(request, 'accounts/checkout.html', {
+            'cakto_checkout_url': settings.CAKTO_CHECKOUT_URL,
+            'pedido_aberto': pedido_consultavel,
+        })
+
     configurado = mercado_pago.checkout_configurado()
     email = request.user.email
     if settings.MERCADO_PAGO_AMBIENTE == 'teste':
         email = settings.MERCADO_PAGO_EMAIL_COMPRADOR_TESTE or email
 
-    pedido_aberto = pedidos_do_ambiente().filter(
-        user=request.user, estado=PedidoMentoria.Estado.ABERTO,
-    ).only('referencia', 'ordem_id', 'valor').first()
     contexto = {
         'configurado': configurado,
         'valor': pedido_aberto.valor if pedido_aberto else settings.MENTORIA_VALOR,
         'tem_email': bool(email),
         'ambiente_teste': settings.MERCADO_PAGO_AMBIENTE == 'teste',
-        'pedido_aberto': pedido_aberto if pedido_aberto and pedido_aberto.ordem_id else None,
+        'pedido_aberto': pedido_consultavel,
     }
     if request.method != 'POST' or not configurado or not email:
         return render(

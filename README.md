@@ -1,6 +1,6 @@
 # PRO — Prevenção & Performance
 
-Landing da mentoria online de treino personalizado. A inscrição usa o Checkout Pro do Mercado Pago via Orders API.
+Landing da mentoria online de treino personalizado. Novas inscrições usam o link de checkout da Cakto.
 
 ## Desenvolvimento local
 
@@ -21,13 +21,16 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 
 ## Inscrição e administração
 
-- Os CTAs levam a `/checkout/` até a cobrança ser confirmada. Visitantes entram ou criam uma conta e voltam ao checkout. O preço da ordem vem do servidor.
-- Depois da confirmação pela API do Mercado Pago, o sistema gera uma matrícula de cinco caracteres. A navbar exibe a matrícula no menu da conta e libera o link e o número do WhatsApp. Os CTAs passam a levar ao contato.
+- Os CTAs levam a `/checkout/`. Visitantes entram ou criam uma conta e voltam ao checkout. O botão de pagamento abre o link da Cakto, configurável por `CAKTO_CHECKOUT_URL`.
+- O link da Cakto recebe pagamentos. A confirmação automática e a emissão de matrícula no site dependem da integração com o provedor. O Mercado Pago continua processando a confirmação dos pedidos já emitidos por ele.
+- Com matrícula confirmada no site, o menu da conta exibe o código e os CTAs passam a levar ao WhatsApp.
 - Para alterar o número, edite `MENTORIA_WHATSAPP` na `.env`. Use DDD e número para contatos brasileiros ou `+` seguido do código do país e dos dígitos para contatos internacionais.
 - Use `manage.py createsuperuser` para criar uma conta administrativa, se precisar. A entrada em `/admin/` usa o nome de usuário do Django. O link **Verificar matrícula** abre `/admin/matriculas/` para membros ativos da equipe.
 - A consulta mostra **Pagamento confirmado** em verde para uma matrícula válida. A migração de pagamentos remove os códigos emitidos pelo checkout simulado e preserva as contas. Faça backup do banco antes de aplicá-la.
 
 ## Configurar o Mercado Pago
+
+Para ativar o checkout do Mercado Pago em um ambiente de teste, defina `CAKTO_CHECKOUT_URL` com valor vazio.
 
 Na sua aplicação do Checkout Pro, selecione **Teste** e copie o **Access Token**. No desenvolvimento, preencha a `.env` local com as variáveis abaixo. No deploy, cadastre o token e o segredo do webhook como segredos. [Credenciais do Mercado Pago](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/resources/credentials)
 

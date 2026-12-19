@@ -4,6 +4,10 @@
 {% block panel %}
     {% if pago %}
         {% include "accounts/pagamento_confirmado.html" %}
+    {% elif cakto_checkout_url %}
+        <p>Confira o valor e as formas de pagamento no checkout da Cakto.</p>
+        <a class="button button--full" href="{{ cakto_checkout_url }}">Ir para o checkout {% include "blocks/arrow.html" %}</a>
+        <p class="account-note">Depois de pagar, <a href="mailto:{{ contact_email }}">entre em contato</a> para combinar os próximos passos da mentoria.</p>
     {% elif not configurado %}
         <p role="status">O pagamento está temporariamente indisponível.</p>
     {% elif not tem_email %}
@@ -22,6 +26,6 @@
         </form>
     {% endif %}
     {% if pedido_aberto %}
-        <p class="account-note"><a href="{% url 'checkout-retorno' pedido_aberto.pk %}">Consultar pagamento</a></p>
+        <p class="account-note"><a href="{% url 'checkout-retorno' pedido_aberto.pk %}">Consultar pagamento{% if cakto_checkout_url %} no Mercado Pago{% endif %}</a></p>
     {% endif %}
 {% endblock %}

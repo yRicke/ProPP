@@ -146,7 +146,7 @@ FAQS = (
     ),
     (
         "O que acontece depois de confirmar minha inscrição?",
-        "Depois que o Mercado Pago confirma o pagamento, sua matrícula e o contato de Jériton pelo WhatsApp ficam disponíveis no site.",
+        "Depois de pagar, entre em contato com Jériton para combinar os próximos passos da mentoria.",
     ),
 )
 

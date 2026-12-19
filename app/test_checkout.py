@@ -22,6 +22,7 @@ SECRET = 'segredo-webhook-exclusivo-dos-testes'
 
 @override_settings(
     SECURE_SSL_REDIRECT=False,
+    CAKTO_CHECKOUT_URL='',
     MENTORIA_VALOR=Decimal('10.00'),
     MENTORIA_WHATSAPP='5564992915026',
     MERCADO_PAGO_ACCESS_TOKEN='token-exclusivo-dos-testes',
@@ -39,6 +40,17 @@ class MercadoPagoTests(TestCase):
         self.client.force_login(self.user, backend=BACKEND)
         self.checkout = reverse('checkout')
         self.webhook = reverse('mercado-pago-webhook')
+
+    @override_settings(CAKTO_CHECKOUT_URL='https://pay.cakto.com.br/344c637_1504434')
+    def test_checkout_cakto_exibe_link_sem_criar_pedido_no_mercado_pago(self):
+        url = 'https://pay.cakto.com.br/344c637_1504434'
+        with patch('app.checkout_views.mercado_pago.criar_ordem') as criar_ordem:
+            self.assertContains(self.client.get(self.checkout), f'href="{url}"')
+            self.assertRedirects(self.client.post(self.checkout), url, fetch_redirect_response=False)
+            criar_ordem.assert_not_called()
+        self.assertFalse(PedidoMentoria.objects.filter(user=self.user).exists())
+        self.perfil.refresh_from_db()
+        self.assertFalse(self.perfil.mentoria_paga)
 
     def dados_ordem(self, pedido, **overrides):
         return {
