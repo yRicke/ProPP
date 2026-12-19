@@ -81,8 +81,31 @@ FOOTBALL = (
     ("Internacional", "internacional", "Jériton no campo de treinamento"),
 )
 
-# Publique aqui depoimentos específicos da mentoria, quando estiverem disponíveis.
-TESTIMONIALS = ()
+TESTIMONIALS = (
+    {
+        "name": "Lê",
+        "role": "Corredora de montanha",
+        "video": "video/le.mp4",
+        "poster": "img/le.webp",
+        "summary": (
+            "Quando decidiu correr em montanhas, Lê procurou Jériton na MOV. "
+            "Ela conta como passou da musculação à preparação para as trilhas "
+            "e relembra os pódios que conquistou."
+        ),
+        "transcript": (
+            "Eu sou a Lê, corredora de trail. Subo as montanhas por aí afora no Brasil. "
+            "Ainda, em breve, fora do Brasil, né? E eu treino com o Jériton aqui na MOV faz algum tempo. "
+            "Alguns anos eu já conheço ele. Jériton me conhece há algum tempo, desde a época que eu era mais musculosa, tipo fisiculturista.",
+            "E quando eu decidi ser corredora mesmo, subir montanha, eu busquei ele, busquei o trabalho dele, "
+            "que eu sabia da capacidade dele. Sei o quanto ele é um profissional exemplar e busca sempre melhorar o que ele faz.",
+            "E desde quando eu comecei a querer subir a montanha eu busquei ele, e desde então a gente faz um trabalho "
+            "para prevenir lesão e para ter mais performance. Então, com isso, qual foi o resultado? "
+            "O resultado foi nunca ter lesão, ter performance aonde que eu vou, pegar alguns pódios.",
+            "E o trabalho aqui na MOV é dinâmico, é alegre, é feliz. E eu te convido a fazer parte dessa equipe "
+            "e desse lugar que para mim transformou.",
+        ),
+    },
+)
 
 FAQS = (
     (

@@ -609,6 +609,18 @@ em {
         gap: 14px;
     }
 }
+@media (max-width: 370px) {
+    .site-header .brand img {
+        width: 80px;
+    }
+    .header-actions {
+        gap: 5px;
+    }
+    .header-actions .button--small {
+        padding-inline: 7px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

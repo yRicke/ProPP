@@ -34,7 +34,7 @@
             <div class="journey-grid">
                 {% for country, code, photo, description in countries %}
                     <figure>
-                        <img loading="lazy" src="{% static 'img/' %}{{ photo }}.webp" alt="{{ description }}">
+                        <img class="journey-{{ photo }}" loading="lazy" src="{% static 'img/' %}{{ photo }}.webp" alt="{{ description }}">
                         <figcaption>
                             <img loading="lazy" src="{% static 'img/bandeiras/' %}{{ code }}.png" alt="">
                             {{ country }}
@@ -48,7 +48,7 @@
             <div class="journey-grid journey-grid--football">
                 {% for club, photo, description in football %}
                     <figure>
-                        <img loading="lazy" src="{% static 'img/' %}{{ photo }}.webp" alt="{{ description }}">
+                        <img class="journey-{{ photo }}" loading="lazy" src="{% static 'img/' %}{{ photo }}.webp" alt="{{ description }}">
                         <figcaption>{{ club }}</figcaption>
                     </figure>
                 {% endfor %}

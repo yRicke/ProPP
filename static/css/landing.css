@@ -655,6 +655,12 @@
     aspect-ratio: 5 / 4;
     object-position: center 39%;
 }
+.journey-grid .journey-internacional {
+    object-position: center top;
+}
+.journey-grid .journey-ira {
+    object-position: 18% center;
+}
 @media (max-width: 600px) {
     .journey-grid:not(.journey-grid--football) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -676,90 +682,48 @@
 .testimonials .section-index {
     color: var(--red-bright);
 }
-.testimonial-navigation {
-    display: flex;
-    gap: 10px;
-    padding-bottom: 6px;
-}
-.testimonial-navigation .icon-button {
-    border-color: #ffffff40;
-}
-.testimonial-navigation .icon-button:hover:not(:disabled) {
-    background: var(--paper);
-    color: var(--night);
-}
-.testimonial-track {
-    display: flex;
-    gap: 28px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #697267 var(--night);
-    padding-bottom: 25px;
-}
-.testimonial {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 calc((100% - 56px) / 3);
-    min-width: 0;
-    scroll-snap-align: start;
-    border-top: 1px solid var(--line-light);
-    padding-top: 15px;
-}
-.testimonial__quote {
-    font-family: var(--font-display);
-    font-size: 80px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--red-bright);
-    height: 66px;
-}
-.testimonial blockquote {
-    font-size: var(--text-lead);
-    line-height: 1.85;
-    padding-bottom: 36px;
-}
-.testimonial figcaption {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.testimonial__initials {
+.story {
     display: grid;
-    place-items: center;
-    width: 35px;
-    height: 35px;
-    border: 1px solid var(--line-light);
-    border-radius: 50%;
-    font-family: var(--font-display);
-    font-size: 19px;
+    grid-template-columns: minmax(220px, 30%) 1fr;
+    gap: clamp(28px, 7vw, 104px);
+    align-items: center;
 }
-.testimonial figcaption strong {
-    display: block;
-    font-size: var(--text-small);
-    font-weight: 600;
-}
-.testimonial figcaption div > span {
-    display: block;
-    margin-top: 3px;
-    font-size: var(--text-small);
-    color: #b2b8b0;
-}
-.testimonial-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 25px;
-    margin-top: 25px;
-    padding-top: 20px;
+.story + .story {
+    margin-top: 56px;
+    padding-top: 56px;
     border-top: 1px solid var(--line-light);
-    font-size: var(--text-caption);
-    color: #b2b8b0;
-    letter-spacing: 0.08em;
 }
-.carousel-position {
-    white-space: nowrap;
+.story--case {
+    grid-template-columns: 1fr 40%;
+}
+.story video, .story img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.story h3 {
+    font: 800 clamp(36px, 4vw, 64px)/1.05 var(--font-display);
+    margin: 16px 0;
+}
+.story p:not(.eyebrow) {
+    max-width: 54ch;
+    line-height: 1.7;
+    margin-top: 14px;
+}
+.story summary {
+    margin-top: 24px;
+    cursor: pointer;
+    font-weight: 700;
+}
+@media (max-width: 760px) {
+    .story {
+        grid-template-columns: 1fr;
+    }
+    .story video {
+        grid-row: 2;
+        max-width: 320px;
+        justify-self: center;
+    }
 }
 
 .enrollment {
@@ -1030,9 +994,6 @@
         grid-template-columns: 1fr;
         gap: 18px;
     }
-    .testimonial {
-        flex-basis: calc((100% - 28px) / 2);
-    }
     .enrollment-grid {
         gap: 40px;
     }
@@ -1196,19 +1157,6 @@
     }
     .mentor-photo img {
         object-position: center 31%;
-    }
-    .testimonial-navigation {
-        margin-top: 28px;
-        justify-content: flex-end;
-    }
-    .testimonial-track {
-        gap: 24px;
-    }
-    .testimonial {
-        flex-basis: 90%;
-    }
-    .testimonial-bottom {
-        gap: 20px;
     }
     .price-sheet {
         padding-inline: 24px;

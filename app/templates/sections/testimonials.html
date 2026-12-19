@@ -1,56 +1,36 @@
-<section class="section testimonials"
-         id="depoimentos"
-         aria-labelledby="testimonials-title">
+{% load static %}
+<section class="section testimonials" id="depoimentos" aria-labelledby="testimonials-title">
     <div class="container">
-        <div class="section-heading section-heading--split" data-reveal>
+        <div class="section-heading" data-reveal>
+            <p class="eyebrow"><span class="section-index">05 /</span> DEPOIMENTOS EM VÍDEO</p>
+            <h2 class="section-title" id="testimonials-title">QUEM TREINA <em>COM JÉRITON.</em></h2>
+        </div>
+        {% for story in testimonials %}
+            <article class="story" data-reveal>
+                <video controls playsinline preload="none" width="576" height="1024"
+                       aria-label="Depoimento de {{ story.name }}" poster="{% static story.poster %}"
+                       src="{% static story.video %}"></video>
+                <div>
+                    <p class="eyebrow">{{ story.role }}</p>
+                    <h3>{{ story.name }}</h3>
+                    <p>{{ story.summary }}</p>
+                    <details>
+                        <summary>Leia a transcrição</summary>
+                        {% for paragraph in story.transcript %}<p>{{ paragraph }}</p>{% endfor %}
+                    </details>
+                </div>
+            </article>
+        {% endfor %}
+        <article class="story story--case" data-reveal>
             <div>
-                <p class="eyebrow">
-                    <span class="section-index">05 /</span> QUEM JÁ ESTÁ EM MOVIMENTO
-                </p>
-                <h2 class="section-title" id="testimonials-title">
-                    NA VOZ DE QUEM
-                    <br>
-                    <em>TREINA COM A PRO.</em>
-                </h2>
+                <p class="eyebrow">Consultoria online</p>
+                <h3>O acompanhamento da Mari</h3>
+                <p>Em dois registros, de novembro de 2023 e outubro de 2024, Mari mostra sua evolução durante a consultoria online com Jériton.</p>
             </div>
-            <div class="testimonial-navigation" data-carousel-controls hidden>
-                <button class="icon-button"
-                        type="button"
-                        aria-label="Depoimento anterior"
-                        data-carousel-prev>←</button>
-                <button class="icon-button"
-                        type="button"
-                        aria-label="Próximo depoimento"
-                        data-carousel-next>→</button>
-            </div>
-        </div>
-        <div class="testimonial-track"
-             data-carousel
-             tabindex="0"
-             role="region"
-             aria-label="Depoimentos de alunos; use as setas para navegar">
-            {% for quote, name, role in testimonials %}
-                <figure class="testimonial">
-                    <span class="testimonial__quote" aria-hidden="true">“</span>
-                    <blockquote>
-                        {{ quote }}
-                    </blockquote>
-                    <figcaption>
-                        <span class="testimonial__initials" aria-hidden="true">{{ name|first }}</span>
-                        <div>
-                            <strong>{{ name }}</strong>
-                            <span>{{ role }}</span>
-                        </div>
-                    </figcaption>
-                </figure>
-            {% endfor %}
-        </div>
-        <div class="testimonial-bottom">
-            <span>HISTÓRIAS, MODALIDADES E OBJETIVOS DIFERENTES.</span>
-            <span class="carousel-position"
-                  data-carousel-position
-                  aria-live="polite"
-                  aria-atomic="true"></span>
-        </div>
+            <a href="{% static 'img/mari.webp' %}" aria-label="Ampliar os registros da Mari">
+                <img src="{% static 'img/mari.webp' %}" width="1024" height="1216" loading="lazy"
+                     alt="Mari em 9 de novembro de 2023 e 29 de outubro de 2024, em fotos lado a lado">
+            </a>
+        </article>
     </div>
 </section>
