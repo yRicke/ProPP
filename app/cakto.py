@@ -69,18 +69,50 @@ def _pedidos(token, moeda, **filtros):
     return pedidos, bool(data.get('next'))
 
 
+def _texto_contato(valor):
+    if not isinstance(valor, str):
+        return None
+    texto = valor.strip()
+    return texto or None
+
+
 @sensitive_variables()
-def consultar_pedido(referencia):
+def _buscar_pedido(referencia):
     token = _token()
     for moeda in ('BRL', 'USD'):
         pedidos, _ = _pedidos(token, moeda, refId=referencia)
         for pedido in pedidos:
             if pedido.get('refId') == referencia:
-                return {
-                    'referencia': pedido['refId'],
-                    'status': pedido.get('status'),
-                }
+                return pedido
     return None
+
+
+@sensitive_variables()
+def consultar_pedido(referencia):
+    pedido = _buscar_pedido(referencia)
+    if not pedido:
+        return None
+    return {
+        'referencia': pedido['refId'],
+        'status': pedido.get('status'),
+    }
+
+
+@sensitive_variables()
+def consultar_pedido_com_contato(referencia):
+    pedido = _buscar_pedido(referencia)
+    if not pedido:
+        return None
+    cliente = pedido.get('customer')
+    if not isinstance(cliente, dict):
+        cliente = {}
+    return {
+        'referencia': pedido['refId'],
+        'status': pedido.get('status'),
+        'nome': _texto_contato(cliente.get('name')),
+        'telefone': _texto_contato(cliente.get('phone')),
+        'email': _texto_contato(cliente.get('email')),
+    }
 
 
 @sensitive_variables()

@@ -2,6 +2,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from axes.models import AccessAttempt
+from django.contrib.auth.models import User
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
@@ -128,3 +129,131 @@ class ConferenciaPedidoTests(TestCase):
             {'refId': ['CxA42'], 'product': ['produto-mentoria'], 'currency': ['BRL']},
             {'refId': ['CxA42'], 'product': ['produto-mentoria'], 'currency': ['USD']},
         ])
+
+    @override_settings(CAKTO_MENTORIA_PRODUTO_ID='produto-mentoria')
+    @patch('app.cakto._token', return_value='token-de-teste')
+    @patch('app.cakto._json')
+    def test_api_admin_retorna_somente_campos_autorizados(self, requisicao, _token):
+        requisicao.side_effect = [
+            {'results': [
+                {'refId': 'CxA42', 'product': {'id': 'outro'}, 'customer': {'name': 'Outro'}},
+                {'refId': 'CxA420', 'product': {'id': 'produto-mentoria'}, 'customer': {'name': 'Parcial'}},
+            ]},
+            {'results': [{
+                'refId': 'CxA42',
+                'product': {'id': 'produto-mentoria', 'name': 'Mentoria'},
+                'status': 'paid',
+                'amount': 997,
+                'customer': {
+                    'name': ' Cliente Exemplo ',
+                    'phone': '61999990000',
+                    'email': 'cliente@example.com',
+                    'docNumber': 'privado',
+                },
+            }]},
+        ]
+        pedido = cakto.consultar_pedido_com_contato('CxA42')
+        self.assertEqual(pedido, {
+            'referencia': 'CxA42',
+            'status': 'paid',
+            'nome': 'Cliente Exemplo',
+            'telefone': '61999990000',
+            'email': 'cliente@example.com',
+        })
+        consultas = [parse_qs(urlsplit(call.args[0].full_url).query) for call in requisicao.call_args_list]
+        self.assertEqual(consultas, [
+            {'refId': ['CxA42'], 'product': ['produto-mentoria'], 'currency': ['BRL']},
+            {'refId': ['CxA42'], 'product': ['produto-mentoria'], 'currency': ['USD']},
+        ])
+
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class AdminPedidoTests(TestCase):
+    def setUp(self):
+        self.url = reverse('admin-pedidos')
+        self.staff = User.objects.create_user(
+            username='gerente', password='senha-segura-teste', is_staff=True,
+        )
+        self.comum = User.objects.create_user(
+            username='aluno', password='senha-segura-teste', is_staff=False,
+        )
+
+    @patch('app.pedidos_views.consultar_pedido_com_contato')
+    def test_acesso_sem_autorizacao_redireciona_para_login_admin(self, consultar):
+        login_url = reverse('admin:login')
+        esperado = f'{login_url}?next={self.url}'
+
+        self.assertRedirects(self.client.get(self.url), esperado, fetch_redirect_response=False)
+        self.assertRedirects(
+            self.client.post(self.url, {'pedido': 'CxA42'}), esperado, fetch_redirect_response=False,
+        )
+
+        self.client.force_login(self.comum)
+        self.assertRedirects(self.client.get(self.url), esperado, fetch_redirect_response=False)
+        self.assertRedirects(
+            self.client.post(self.url, {'pedido': 'CxA42'}), esperado, fetch_redirect_response=False,
+        )
+        consultar.assert_not_called()
+
+    @patch('app.pedidos_views.consultar_pedido_com_contato')
+    def test_consulta_admin_mostra_dados_de_contato(self, consultar):
+        consultar.return_value = {
+            'referencia': 'CxA42',
+            'status': 'paid',
+            'nome': 'Cliente Exemplo',
+            'telefone': '61999990000',
+            'email': 'cliente@example.com',
+        }
+        self.client.force_login(self.staff)
+        pagina = self.client.get(self.url)
+        self.assertContains(pagina, 'name="pedido"')
+        consultar.assert_not_called()
+
+        consulta = self.client.post(self.url, {'pedido': '#CxA42'})
+        consultar.assert_called_once_with('CxA42')
+        self.assertContains(consulta, 'Pedido #CxA42')
+        self.assertContains(consulta, 'Pago')
+        self.assertContains(consulta, 'Cliente Exemplo')
+        self.assertContains(consulta, '61999990000')
+        self.assertContains(consulta, 'cliente@example.com')
+        self.assertIn('no-store', consulta['Cache-Control'])
+
+    @patch('app.pedidos_views.consultar_pedido_com_contato', return_value=None)
+    def test_consulta_admin_pedido_inexistente(self, consultar):
+        self.client.force_login(self.staff)
+        resposta = self.client.post(self.url, {'pedido': 'NAOEXISTE'})
+        consultar.assert_called_once_with('NAOEXISTE')
+        self.assertContains(resposta, 'Pedido da mentoria não encontrado')
+        self.assertNotContains(resposta, 'Dados de contato indisponíveis')
+        self.assertNotContains(resposta, 'Não foi possível consultar a Cakto')
+
+    @patch('app.pedidos_views.consultar_pedido_com_contato')
+    def test_consulta_admin_dados_contato_indisponiveis(self, consultar):
+        consultar.return_value = {
+            'referencia': 'CxA42',
+            'status': 'paid',
+            'nome': None,
+            'telefone': None,
+            'email': None,
+        }
+        self.client.force_login(self.staff)
+        resposta = self.client.post(self.url, {'pedido': 'CxA42'})
+        self.assertContains(resposta, 'Pedido #CxA42')
+        self.assertContains(resposta, 'Pago')
+        self.assertContains(resposta, 'Dados de contato indisponíveis')
+        self.assertNotContains(resposta, 'Pedido da mentoria não encontrado')
+        self.assertNotContains(resposta, 'Não foi possível consultar a Cakto')
+
+    @patch('app.pedidos_views.consultar_pedido_com_contato', side_effect=cakto.CaktoIndisponivel)
+    def test_consulta_admin_falha_api(self, consultar):
+        self.client.force_login(self.staff)
+        resposta = self.client.post(self.url, {'pedido': 'CxA42'})
+        consultar.assert_called_once_with('CxA42')
+        self.assertContains(resposta, 'Não foi possível consultar a Cakto', status_code=503)
+        self.assertNotContains(resposta, 'Pedido da mentoria não encontrado', status_code=503)
+        self.assertNotContains(resposta, 'Dados de contato indisponíveis', status_code=503)
+
+    def test_consulta_admin_exige_csrf(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.staff)
+        self.assertEqual(client.post(self.url, {'pedido': 'CxA42'}).status_code, 403)

@@ -8,7 +8,12 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods
 
-from .cakto import CaktoIndisponivel, consultar_pedido, tem_compra_aprovada
+from .cakto import (
+    CaktoIndisponivel,
+    consultar_pedido,
+    consultar_pedido_com_contato,
+    tem_compra_aprovada,
+)
 
 
 STATUS_PEDIDO = {
@@ -108,5 +113,38 @@ def confirmar_pedido(request):
             }
         else:
             AxesProxyHandler.user_login_failed(sender=__name__, credentials=credenciais, request=request)
+        contexto['consultado'] = True
+    return render(request, template, contexto)
+
+
+@never_cache
+@sensitive_post_parameters('pedido')
+@sensitive_variables('pedido', 'form', 'referencia')
+@require_http_methods(['GET', 'HEAD', 'POST'])
+def consultar_pedido_admin(request):
+    template = 'accounts/admin_pedidos.html'
+    form = ConsultaPedidoForm(request.POST if request.method == 'POST' else None)
+    contexto = {'form': form}
+    if form.is_bound and form.is_valid():
+        referencia = form.cleaned_data['pedido']
+        try:
+            pedido = consultar_pedido_com_contato(referencia)
+        except CaktoIndisponivel:
+            contexto['indisponivel'] = True
+            return render(request, template, contexto, status=503)
+        if pedido:
+            status = pedido['status']
+            nome = pedido['nome']
+            telefone = pedido['telefone']
+            email = pedido['email']
+            contexto['pedido'] = {
+                'referencia': pedido['referencia'],
+                'status_texto': STATUS_PEDIDO.get(status, 'Status não reconhecido'),
+                'pago': status == 'paid',
+                'nome': nome,
+                'telefone': telefone,
+                'email': email,
+                'contato_indisponivel': not any((nome, telefone, email)),
+            }
         contexto['consultado'] = True
     return render(request, template, contexto)

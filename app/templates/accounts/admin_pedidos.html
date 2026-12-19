@@ -1,0 +1,38 @@
+{% extends "accounts/base.html" %}
+{% block title %}Consultar pedido | Admin | Jériton{% endblock %}
+{% block heading %}Consultar pedido{% endblock %}
+{% block toolbar %}
+    <div class="order-toolbar">
+        <a class="order-toolbar__button" href="{% url 'admin:index' %}">Painel admin</a>
+    </div>
+{% endblock %}
+{% block panel %}
+    <form method="post" class="account-form">
+        {% csrf_token %}
+        {% include "accounts/fields.html" %}
+        <button class="button button--full" type="submit">
+            Consultar pedido {% include "blocks/arrow.html" %}
+        </button>
+    </form>
+
+    {% if indisponivel %}
+        <p class="account-note" role="alert">Não foi possível consultar a Cakto agora. Tente novamente mais tarde.</p>
+    {% elif consultado %}
+        <div class="account-result" role="status">
+            {% if pedido %}
+                <h2>Pedido #{{ pedido.referencia }}</h2>
+                <p{% if pedido.pago %} class="status-pago"{% endif %}>{{ pedido.status_texto }}</p>
+                {% if pedido.contato_indisponivel %}
+                    <p class="account-note">Dados de contato indisponíveis na resposta da Cakto para este pedido.</p>
+                {% endif %}
+                <dl class="order-details">
+                    <div><dt>Nome</dt><dd>{{ pedido.nome|default:"Indisponível" }}</dd></div>
+                    <div><dt>Telefone</dt><dd>{{ pedido.telefone|default:"Indisponível" }}</dd></div>
+                    <div><dt>E-mail</dt><dd>{{ pedido.email|default:"Indisponível" }}</dd></div>
+                </dl>
+            {% else %}
+                <p>Pedido da mentoria não encontrado. Confira o número informado.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

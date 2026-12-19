@@ -26,6 +26,7 @@ handler404 = "app.error_views.page_not_found"
 handler500 = "app.error_views.server_error"
 
 urlpatterns = [
+    path('admin/pedidos/', admin.site.admin_view(pedidos_views.consultar_pedido_admin), name='admin-pedidos'),
     path('admin/', admin.site.urls),
     path('', views.landing, name='landing'),
     path('landing/', views.landing, name='landing-alias'),
