@@ -1,4 +1,4 @@
-# PRO — Prevenção & Performance
+# Jériton Saúde e Performance
 
 Landing da mentoria online de treino personalizado. Novas inscrições usam o link de checkout da Cakto.
 
@@ -22,10 +22,9 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 ## Inscrição e administração
 
 - Os CTAs da landing levam direto ao checkout da Cakto, configurável por `CAKTO_CHECKOUT_URL`. O comprador segue pelo WhatsApp com a referência do e-mail de confirmação. O gerente consulta a compra em `/confirmar-pedido/`.
-- Com a Cakto ativa, `/checkout/` redireciona ao checkout externo e `/entrar/` e `/cadastro/` redirecionam à landing. O Mercado Pago continua processando a confirmação dos pedidos já emitidos por ele.
+- O endereço `/checkout/` redireciona para a Cakto.
 - Para alterar o número, edite `MENTORIA_WHATSAPP` na `.env`. Use DDD e número para contatos brasileiros ou `+` seguido do código do país e dos dígitos para contatos internacionais.
-- Use `manage.py createsuperuser` para criar uma conta administrativa, se precisar. A entrada em `/admin/` usa o nome de usuário do Django. O link **Verificar matrícula** abre `/admin/matriculas/` para membros ativos da equipe.
-- A consulta mostra **Pagamento confirmado** em verde para uma matrícula válida. A migração de pagamentos remove os códigos emitidos pelo checkout simulado e preserva as contas. Faça backup do banco antes de aplicá-la.
+- A entrada em `/admin/` usa o nome de usuário do Django. Os cadastros e registros de pagamento históricos permanecem no banco.
 
 ## Conferir pedidos da Cakto
 
@@ -36,27 +35,6 @@ Instale a página pelo botão **Instalar aplicativo** no navegador compatível. 
 O endereço `/iniciar-mentoria/` é o atalho do FAQ quando o e-mail da Cakto não mostrar o link do WhatsApp. O comprador informa o e-mail usado no checkout. Se a API localizar uma compra aprovada da mentoria com aquele endereço, o site abre uma mensagem de pós-compra para o telefone definido em `MENTORIA_WHATSAPP`. O gerente continua conferindo o número do pedido na conversa.
 
 Configure `CAKTO_CLIENT_ID` e `CAKTO_CLIENT_SECRET` no ambiente do servidor. Gere a chave no painel da Cakto em **Integrações → Cakto API**, com permissão de leitura de pedidos (`read` e `orders`). A consulta usa a referência exata do e-mail de confirmação e o produto da mentoria. Se o produto mudar na Cakto, configure também `CAKTO_MENTORIA_PRODUTO_ID`. [Autenticação na API da Cakto](https://docs.cakto.com.br/authentication)
-
-## Configurar o Mercado Pago
-
-Para ativar o checkout do Mercado Pago em um ambiente de teste, defina `CAKTO_CHECKOUT_URL` com valor vazio.
-
-Na sua aplicação do Checkout Pro, selecione **Teste** e copie o **Access Token**. No desenvolvimento, preencha a `.env` local com as variáveis abaixo. No deploy, cadastre o token e o segredo do webhook como segredos. [Credenciais do Mercado Pago](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/resources/credentials)
-
-| Variável | Valor |
-| --- | --- |
-| `MERCADO_PAGO_AMBIENTE` | `teste` para desenvolvimento e preview. Use `producao` com as credenciais de produção. |
-| `MERCADO_PAGO_ACCESS_TOKEN` | Access Token do ambiente selecionado no painel. |
-| `MENTORIA_VALOR` | Valor cobrado em reais, com ponto decimal. Use `10.00` no teste ou o preço definido para produção. |
-| `MERCADO_PAGO_EMAIL_COMPRADOR_TESTE` | E-mail completo da conta **Comprador** de teste da mesma aplicação, para identificar o pagador no sandbox. Em produção, o pedido usa o e-mail do usuário logado na PRO. |
-| `MERCADO_PAGO_URL_PUBLICA` | Origem HTTPS pública do site, sem caminho, para as URLs de retorno. |
-| `MERCADO_PAGO_WEBHOOK_SECRET` | Assinatura secreta obtida ao salvar a configuração de webhooks do ambiente. |
-
-1. Aplique as migrações e reinicie o servidor. Para testar apenas no computador local, deixe a URL pública vazia. Depois de pagar, volte ao `/checkout/` da PRO e use **Consultar pagamento**.
-2. Para testar retorno e notificações em um ambiente publicado, em **Configuração de webhooks** selecione **Teste** e o evento **Order (Mercado Pago)**. Use a URL HTTPS pública do seu ambiente seguida de `/webhooks/mercado-pago/`. Salve e copie a assinatura secreta para a configuração do Django. [Webhooks do Checkout Pro com Orders](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/notifications)
-3. Crie uma conta e inicie o pagamento pelo botão. No Mercado Pago, use o cartão de teste e o titular `APRO`. Ao voltar, confira a matrícula e o WhatsApp na página de confirmação. No Django Admin, pesquise a matrícula para conferir o aviso verde. [Teste de compra com cartão](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/integration-test/test-purchase-with-card)
-
-O servidor consulta a ordem pela API antes de liberar a matrícula e o contato. A confirmação exige o estado aprovado e o valor esperado. O ambiente de produção exige também a URL pública e o segredo do webhook. Use um banco separado do ambiente de teste.
 
 ## Ambiente e deploy na Vercel
 
@@ -82,9 +60,9 @@ Execute `manage.py migrate` para cada banco antes de servir o fluxo de inscriç�
 
 - `app/landing_content.py` concentra as etapas da mentoria, perfis do público, credenciais da equipe e perguntas frequentes.
 - `app/templates/sections/` e `static/css/landing.css` compõem a landing. A prévia do aplicativo é ilustrativa.
-- `app/templates/accounts/` contém login, cadastro, checkout e consulta de matrícula.
+- `app/templates/accounts/` contém a conferência de pedido, a consulta pelo e-mail da compra e o aviso de bloqueio temporário.
 - `app/models.py` vincula telefone e matrícula ao modelo de usuário padrão do Django.
-- `app/mercado_pago.py`, `app/mentoria.py` e `app/checkout_views.py` cuidam das chamadas à API, da confirmação e das rotas de pagamento.
+- `app/cakto.py` consulta pedidos na Cakto. `app/pedidos_views.py` atende os formulários de conferência de pedido e de verificação de compra.
 - `app/error_views.py` renderiza as páginas personalizadas 400, 403, 404 e 500, inclusive falhas de CSRF. Em desenvolvimento, use `/preview/erros/400/`, `/preview/erros/403/`, `/preview/erros/404/` ou `/preview/erros/500/`.
 
 ## Verificação

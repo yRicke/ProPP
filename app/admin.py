@@ -24,7 +24,6 @@ class PerfilInline(admin.StackedInline):
 
 
 admin.site.unregister(User)
-admin.site.index_template = 'accounts/admin_index.html'
 
 
 @admin.register(User)

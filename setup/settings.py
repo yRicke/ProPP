@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 import re
 from datetime import timedelta
-from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -105,7 +104,7 @@ CSRF_FAILURE_VIEW = 'app.error_views.csrf_failure'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -113,7 +112,6 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'app.context_processors.contact',
-                'app.context_processors.mentoria',
             ],
         },
     },
@@ -151,43 +149,16 @@ if re.fullmatch(r'[0-9]{10,11}', whatsapp):
 if whatsapp and not re.fullmatch(r'[1-9][0-9]{7,14}', MENTORIA_WHATSAPP):
     raise ImproperlyConfigured('Configure MENTORIA_WHATSAPP com DDD e número ou no formato internacional.')
 
-CAKTO_CHECKOUT_URL = os.environ.get(
-    'CAKTO_CHECKOUT_URL', 'https://pay.cakto.com.br/344c637_1504434',
-).strip()
-if CAKTO_CHECKOUT_URL:
-    cakto_url = urlsplit(CAKTO_CHECKOUT_URL)
-    if cakto_url.scheme != 'https' or cakto_url.netloc != 'pay.cakto.com.br' or not cakto_url.path.strip('/'):
-        raise ImproperlyConfigured('Configure CAKTO_CHECKOUT_URL com o link HTTPS do checkout da Cakto.')
+CAKTO_CHECKOUT_URL = os.environ.get('CAKTO_CHECKOUT_URL', '').strip() or 'https://pay.cakto.com.br/344c637_1504434'
+cakto_url = urlsplit(CAKTO_CHECKOUT_URL)
+if cakto_url.scheme != 'https' or cakto_url.netloc != 'pay.cakto.com.br' or not cakto_url.path.strip('/'):
+    raise ImproperlyConfigured('Configure CAKTO_CHECKOUT_URL com o link HTTPS do checkout da Cakto.')
 
 CAKTO_CLIENT_ID = os.environ.get('CAKTO_CLIENT_ID', '').strip()
 CAKTO_CLIENT_SECRET = os.environ.get('CAKTO_CLIENT_SECRET', '').strip()
 CAKTO_MENTORIA_PRODUTO_ID = os.environ.get(
     'CAKTO_MENTORIA_PRODUTO_ID', '4e268ee7-7f68-449e-847c-7abcd80cf412',
 ).strip()
-
-MERCADO_PAGO_AMBIENTE = os.environ.get('MERCADO_PAGO_AMBIENTE', 'teste').strip()
-if MERCADO_PAGO_AMBIENTE not in ('teste', 'producao'):
-    raise ImproperlyConfigured('MERCADO_PAGO_AMBIENTE deve ser teste ou producao.')
-MERCADO_PAGO_ACCESS_TOKEN = os.environ.get('MERCADO_PAGO_ACCESS_TOKEN', '').strip()
-MERCADO_PAGO_WEBHOOK_SECRET = os.environ.get('MERCADO_PAGO_WEBHOOK_SECRET', '').strip()
-MERCADO_PAGO_EMAIL_COMPRADOR_TESTE = os.environ.get('MERCADO_PAGO_EMAIL_COMPRADOR_TESTE', '').strip()
-MERCADO_PAGO_URL_PUBLICA = os.environ.get('MERCADO_PAGO_URL_PUBLICA', '').strip().rstrip('/')
-if MERCADO_PAGO_URL_PUBLICA:
-    url_publica = urlsplit(MERCADO_PAGO_URL_PUBLICA)
-    if (
-        url_publica.scheme != 'https' or not url_publica.hostname or url_publica.username
-        or url_publica.path or url_publica.query or url_publica.fragment
-    ):
-        raise ImproperlyConfigured('MERCADO_PAGO_URL_PUBLICA deve ser a origem HTTPS pública do site.')
-
-valor_mentoria = os.environ.get('MENTORIA_VALOR', '').strip()
-if valor_mentoria and (
-    not re.fullmatch(r'[0-9]{1,8}(\.[0-9]{1,2})?', valor_mentoria)
-    or Decimal(valor_mentoria) <= 0
-):
-    raise ImproperlyConfigured('MENTORIA_VALOR deve ser positivo, no formato 0.00.')
-MENTORIA_VALOR = Decimal(valor_mentoria).quantize(Decimal('0.01')) if valor_mentoria else None
-
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -209,12 +180,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 AUTHENTICATION_BACKENDS = [
     'axes.backends.AxesStandaloneBackend',
-    'app.authentication.EmailBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'landing'
-LOGOUT_REDIRECT_URL = 'landing'
 
 AXES_FAILURE_LIMIT = 8
 AXES_COOLOFF_TIME = timedelta(minutes=15)
@@ -245,26 +212,3 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
-
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    'default': {
-        'BACKEND': (
-            'django.core.mail.backends.console.EmailBackend'
-            if DEBUG else 'django.core.mail.backends.smtp.EmailBackend'
-        ),
-    },
-}
-
-if not DEBUG:
-    MAILERS['default']['OPTIONS'] = {
-        'host': os.environ.get('SMTP_HOST', 'localhost'),
-        'port': int(os.environ.get('SMTP_PORT', '587')),
-        'username': os.environ.get('SMTP_USERNAME', ''),
-        'password': os.environ.get('SMTP_PASSWORD', ''),
-        'use_tls': env_bool('SMTP_USE_TLS', default=True),
-        'timeout': 10,
-    }

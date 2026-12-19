@@ -1,30 +1,13 @@
 from ipaddress import ip_address
 
-from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.models import User
 from django.db.models.functions import Lower
-from django.views.decorators.debug import sensitive_variables
 
 
 def users_with_email(email):
     return User.objects.exclude(email='').alias(email_normalizado=Lower('email')).filter(
         email_normalizado=email,
     )
-
-
-class EmailBackend(ModelBackend):
-    @sensitive_variables('password')
-    def authenticate(self, request, email=None, password=None, **kwargs):
-        if not email or password is None:
-            return None
-        try:
-            user = users_with_email(email).get()
-        except User.DoesNotExist:
-            User().set_password(password)
-        else:
-            if user.check_password(password) and self.user_can_authenticate(user):
-                return user
-        return None
 
 
 def attempt_username(request, credentials):

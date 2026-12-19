@@ -342,25 +342,6 @@ em {
     width: clamp(108px, 15vw, 178px);
     height: auto;
 }
-.profile-data {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    font-size: var(--text-small);
-}
-.profile-data dt {
-    color: var(--muted);
-    font-size: var(--text-caption);
-}
-.profile-data dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-    font-weight: 700;
-}
-.profile-data__code {
-    color: var(--red);
-    letter-spacing: 0.1em;
-}
 .site-footer {
     padding-top: 64px;
     background: var(--night);

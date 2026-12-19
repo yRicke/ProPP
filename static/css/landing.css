@@ -1110,10 +1110,6 @@
     width: 1.45em;
     height: 1.45em;
 }
-.closing-action p {
-    margin-top: 6px;
-    font-size: var(--text-small);
-}
 .reveal-pending:not(:focus-within) {
     opacity: 0;
 }

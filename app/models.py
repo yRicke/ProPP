@@ -45,20 +45,6 @@ class Perfil(models.Model):
             ),
         ]
 
-    @property
-    def mentoria_paga(self):
-        pedido = self.pagamento_confirmado
-        return (
-            pedido is not None
-            and pedido.ambiente == settings.MERCADO_PAGO_AMBIENTE
-            and pedido.estado == PedidoMentoria.Estado.PAGO
-        )
-
-    @classmethod
-    def for_user(cls, user, telefone=''):
-        perfil, _ = cls.objects.get_or_create(user_id=user.pk, defaults={'telefone': telefone})
-        return perfil
-
     def __str__(self):
         return self.matricula or str(self.user)
 
