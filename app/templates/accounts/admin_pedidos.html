@@ -2,18 +2,28 @@
 {% block title %}Consultar pedido | Admin | Jériton{% endblock %}
 {% block heading %}Consultar pedido{% endblock %}
 {% block toolbar %}
-    <div class="order-toolbar">
-        <a class="order-toolbar__button" href="{% url 'admin:index' %}">Painel admin</a>
-    </div>
+    {% if autorizado %}
+        <div class="order-toolbar">
+            <form method="post">
+                {% csrf_token %}
+                <button class="order-toolbar__button" name="acao" value="sair" type="submit">Sair</button>
+            </form>
+        </div>
+    {% endif %}
 {% endblock %}
 {% block panel %}
-    <form method="post" class="account-form">
-        {% csrf_token %}
-        {% include "accounts/fields.html" %}
-        <button class="button button--full" type="submit">
-            Consultar pedido {% include "blocks/arrow.html" %}
-        </button>
-    </form>
+    {% if desativado %}
+        <p role="status">A consulta privada ainda não está disponível.</p>
+    {% else %}
+        <form method="post" class="account-form">
+            {% csrf_token %}
+            {% include "accounts/fields.html" %}
+            <button class="button button--full" type="submit">
+                {% if autorizado %}Consultar pedido{% else %}Entrar{% endif %}
+                {% include "blocks/arrow.html" %}
+            </button>
+        </form>
+    {% endif %}
 
     {% if indisponivel %}
         <p class="account-note" role="alert">Não foi possível consultar a Cakto agora. Tente novamente mais tarde.</p>

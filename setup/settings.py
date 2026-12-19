@@ -12,11 +12,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 import re
-from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -76,13 +74,7 @@ SECURE_HSTS_PRELOAD = True
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
     'django.contrib.staticfiles',
-    'axes',
     'app',
 ]
 
@@ -91,11 +83,12 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'axes.middleware.AxesMiddleware',
 ]
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
 
 ROOT_URLCONF = 'setup.urls'
 
@@ -109,8 +102,6 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
                 'app.context_processors.contact',
             ],
         },
@@ -120,27 +111,8 @@ TEMPLATES = [
 WSGI_APPLICATION = 'setup.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
-DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
-if ON_VERCEL and not DATABASE_URL:
-    raise ImproperlyConfigured('Configure DATABASE_URL com um PostgreSQL na Vercel.')
-
-if DATABASE_URL:
-    database = dj_database_url.parse(DATABASE_URL)
-    if ON_VERCEL:
-        if database['ENGINE'] != 'django.db.backends.postgresql':
-            raise ImproperlyConfigured('Use PostgreSQL para DATABASE_URL na Vercel.')
-        options = database.setdefault('OPTIONS', {})
-        if options.get('sslmode') not in ('require', 'verify-ca', 'verify-full'):
-            options['sslmode'] = 'require'
-else:
-    database = {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-DATABASES = {'default': database}
+# Sem banco de dados: sessões usam cookies assinados e a consulta de pedidos fala direto com a API da Cakto.
+DATABASES = {}
 
 whatsapp = os.environ.get('MENTORIA_WHATSAPP', '').strip()
 MENTORIA_WHATSAPP = whatsapp.removeprefix('+')
@@ -159,40 +131,7 @@ CAKTO_CLIENT_SECRET = os.environ.get('CAKTO_CLIENT_SECRET', '').strip()
 CAKTO_MENTORIA_PRODUTO_ID = os.environ.get(
     'CAKTO_MENTORIA_PRODUTO_ID', '4e268ee7-7f68-449e-847c-7abcd80cf412',
 ).strip()
-
-# Password validation
-# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
-
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
-
-AUTHENTICATION_BACKENDS = [
-    'axes.backends.AxesStandaloneBackend',
-    'django.contrib.auth.backends.ModelBackend',
-]
-
-AXES_FAILURE_LIMIT = 8
-AXES_COOLOFF_TIME = timedelta(minutes=15)
-AXES_LOCKOUT_PARAMETERS = ['ip_address', 'username']
-AXES_USERNAME_CALLABLE = 'app.authentication.attempt_username'
-AXES_SENSITIVE_PARAMETERS = ['username', 'ip_address', 'email_compra', 'pedido']
-AXES_RESET_ON_SUCCESS = True
-AXES_HTTP_RESPONSE_CODE = 429
-AXES_LOCKOUT_TEMPLATE = 'accounts/locked.html'
-if ON_VERCEL:
-    AXES_CLIENT_IP_CALLABLE = 'app.authentication.vercel_client_ip'
+PEDIDOS_ADMIN_SENHA = os.environ.get('PEDIDOS_ADMIN_SENHA', '').strip()
 
 
 # Internationalization

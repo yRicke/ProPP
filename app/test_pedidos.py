@@ -1,16 +1,14 @@
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-from axes.models import AccessAttempt
-from django.contrib.auth.models import User
-from django.test import Client, TestCase, override_settings
+from django.test import Client, SimpleTestCase, override_settings
 from django.urls import reverse
 
 from . import cakto
 
 
 @override_settings(SECURE_SSL_REDIRECT=False)
-class ConferenciaPedidoTests(TestCase):
+class ConferenciaPedidoTests(SimpleTestCase):
     def setUp(self):
         self.url = reverse('confirmar-pedido')
 
@@ -36,15 +34,10 @@ class ConferenciaPedidoTests(TestCase):
         self.assertNotContains(consulta, 'status-pago')
         self.assertIn('no-store', consulta['Cache-Control'])
 
-    @override_settings(AXES_FAILURE_LIMIT=2)
     @patch('app.pedidos_views.consultar_pedido', return_value=None)
-    def test_limita_tentativas_sem_gravar_referencia(self, consultar):
-        dados = {'pedido': 'REFERENCIA-NAO-GRAVAR'}
-        self.assertContains(self.client.post(self.url, dados), 'Pedido da mentoria não encontrado')
-        self.assertFalse(AccessAttempt.objects.filter(post_data__contains=dados['pedido']).exists())
-        self.client.post(self.url, dados)
-        self.assertEqual(self.client.post(self.url, dados).status_code, 429)
-        self.assertEqual(consultar.call_count, 2)
+    def test_pedido_inexistente_no_publico(self, consultar):
+        self.assertContains(self.client.post(self.url, {'pedido': 'NAOEXISTE'}), 'Pedido da mentoria não encontrado')
+        consultar.assert_called_once_with('NAOEXISTE')
 
     def test_formulario_exige_csrf(self):
         client = Client(enforce_csrf_checks=True)
@@ -64,16 +57,13 @@ class ConferenciaPedidoTests(TestCase):
             'Oi, acabei de comprar a mentoria e gostaria de saber mais.',
         ])
 
-    @override_settings(MENTORIA_WHATSAPP='5564992915026', AXES_FAILURE_LIMIT=2)
+    @override_settings(MENTORIA_WHATSAPP='5564992915026')
     @patch('app.pedidos_views.tem_compra_aprovada', return_value=False)
-    def test_compra_ausente_limita_tentativas_sem_gravar_email(self, confirmar):
+    def test_compra_ausente_informa_erro(self, confirmar):
         url = reverse('iniciar-mentoria')
-        dados = {'email_compra': 'cliente@example.com'}
-        self.assertContains(self.client.post(url, dados), 'Não encontramos uma compra aprovada')
-        self.assertFalse(AccessAttempt.objects.filter(post_data__contains=dados['email_compra']).exists())
-        self.client.post(url, dados)
-        self.assertEqual(self.client.post(url, dados).status_code, 429)
-        self.assertEqual(confirmar.call_count, 2)
+        resposta = self.client.post(url, {'email_compra': 'cliente@example.com'})
+        self.assertContains(resposta, 'Não encontramos uma compra aprovada')
+        confirmar.assert_called_once_with('cliente@example.com')
 
     @override_settings(MENTORIA_WHATSAPP='5564992915026')
     @patch('app.pedidos_views.tem_compra_aprovada', side_effect=cakto.CaktoIndisponivel)
@@ -82,7 +72,6 @@ class ConferenciaPedidoTests(TestCase):
         resposta = self.client.post(url, {'email_compra': 'cliente@example.com'})
         self.assertContains(resposta, 'consulta à Cakto está indisponível', status_code=503)
         self.assertNotContains(resposta, 'Não encontramos uma compra', status_code=503)
-        self.assertFalse(AccessAttempt.objects.exists())
         confirmar.assert_called_once()
 
     @override_settings(CAKTO_MENTORIA_PRODUTO_ID='produto-mentoria')
@@ -167,36 +156,35 @@ class ConferenciaPedidoTests(TestCase):
         ])
 
 
-@override_settings(SECURE_SSL_REDIRECT=False)
-class AdminPedidoTests(TestCase):
+@override_settings(SECURE_SSL_REDIRECT=False, PEDIDOS_ADMIN_SENHA='senha-gerente-teste')
+class AdminPedidoTests(SimpleTestCase):
     def setUp(self):
         self.url = reverse('admin-pedidos')
-        self.staff = User.objects.create_user(
-            username='gerente', password='senha-segura-teste', is_staff=True,
-        )
-        self.comum = User.objects.create_user(
-            username='aluno', password='senha-segura-teste', is_staff=False,
-        )
 
+    def _autorizar(self):
+        resposta = self.client.post(self.url, {'senha': 'senha-gerente-teste'})
+        self.assertRedirects(resposta, self.url, fetch_redirect_response=False)
+
+    @override_settings(PEDIDOS_ADMIN_SENHA='')
     @patch('app.pedidos_views.consultar_pedido_com_contato')
-    def test_acesso_sem_autorizacao_redireciona_para_login_admin(self, consultar):
-        login_url = reverse('admin:login')
-        esperado = f'{login_url}?next={self.url}'
-
-        self.assertRedirects(self.client.get(self.url), esperado, fetch_redirect_response=False)
-        self.assertRedirects(
-            self.client.post(self.url, {'pedido': 'CxA42'}), esperado, fetch_redirect_response=False,
-        )
-
-        self.client.force_login(self.comum)
-        self.assertRedirects(self.client.get(self.url), esperado, fetch_redirect_response=False)
-        self.assertRedirects(
-            self.client.post(self.url, {'pedido': 'CxA42'}), esperado, fetch_redirect_response=False,
-        )
+    def test_sem_senha_configurada_desativa_consulta_privada(self, consultar):
+        resposta = self.client.get(self.url)
+        self.assertContains(resposta, 'ainda não está disponível', status_code=503)
         consultar.assert_not_called()
 
     @patch('app.pedidos_views.consultar_pedido_com_contato')
-    def test_consulta_admin_mostra_dados_de_contato(self, consultar):
+    def test_acesso_sem_autorizacao_pede_senha_sem_consultar_api(self, consultar):
+        pagina = self.client.get(self.url)
+        self.assertContains(pagina, 'type="password"')
+        self.assertNotContains(pagina, 'name="pedido"')
+
+        erro = self.client.post(self.url, {'senha': 'errada'})
+        self.assertContains(erro, 'Senha incorreta.')
+        self.assertNotContains(erro, 'name="pedido"')
+        consultar.assert_not_called()
+
+    @patch('app.pedidos_views.consultar_pedido_com_contato')
+    def test_consulta_admin_mostra_dados_de_contato_e_permite_sair(self, consultar):
         consultar.return_value = {
             'referencia': 'CxA42',
             'status': 'paid',
@@ -204,7 +192,7 @@ class AdminPedidoTests(TestCase):
             'telefone': '61999990000',
             'email': 'cliente@example.com',
         }
-        self.client.force_login(self.staff)
+        self._autorizar()
         pagina = self.client.get(self.url)
         self.assertContains(pagina, 'name="pedido"')
         consultar.assert_not_called()
@@ -218,9 +206,13 @@ class AdminPedidoTests(TestCase):
         self.assertContains(consulta, 'cliente@example.com')
         self.assertIn('no-store', consulta['Cache-Control'])
 
+        saida = self.client.post(self.url, {'acao': 'sair'})
+        self.assertRedirects(saida, self.url, fetch_redirect_response=False)
+        self.assertContains(self.client.get(self.url), 'type="password"')
+
     @patch('app.pedidos_views.consultar_pedido_com_contato', return_value=None)
     def test_consulta_admin_pedido_inexistente(self, consultar):
-        self.client.force_login(self.staff)
+        self._autorizar()
         resposta = self.client.post(self.url, {'pedido': 'NAOEXISTE'})
         consultar.assert_called_once_with('NAOEXISTE')
         self.assertContains(resposta, 'Pedido da mentoria não encontrado')
@@ -236,7 +228,7 @@ class AdminPedidoTests(TestCase):
             'telefone': None,
             'email': None,
         }
-        self.client.force_login(self.staff)
+        self._autorizar()
         resposta = self.client.post(self.url, {'pedido': 'CxA42'})
         self.assertContains(resposta, 'Pedido #CxA42')
         self.assertContains(resposta, 'Pago')
@@ -246,7 +238,7 @@ class AdminPedidoTests(TestCase):
 
     @patch('app.pedidos_views.consultar_pedido_com_contato', side_effect=cakto.CaktoIndisponivel)
     def test_consulta_admin_falha_api(self, consultar):
-        self.client.force_login(self.staff)
+        self._autorizar()
         resposta = self.client.post(self.url, {'pedido': 'CxA42'})
         consultar.assert_called_once_with('CxA42')
         self.assertContains(resposta, 'Não foi possível consultar a Cakto', status_code=503)
@@ -255,5 +247,4 @@ class AdminPedidoTests(TestCase):
 
     def test_consulta_admin_exige_csrf(self):
         client = Client(enforce_csrf_checks=True)
-        client.force_login(self.staff)
-        self.assertEqual(client.post(self.url, {'pedido': 'CxA42'}).status_code, 403)
+        self.assertEqual(client.post(self.url, {'senha': 'senha-gerente-teste'}).status_code, 403)
