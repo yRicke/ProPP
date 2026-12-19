@@ -29,5 +29,30 @@
                 </details>
             </div>
         </article>
+        <div class="journey" data-reveal>
+            <h3>Países que visitei</h3>
+            <div class="journey-grid">
+                {% for country, code, photo, description in countries %}
+                    <figure>
+                        <img loading="lazy" src="{% static 'img/' %}{{ photo }}.webp" alt="{{ description }}">
+                        <figcaption>
+                            <img loading="lazy" src="{% static 'img/bandeiras/' %}{{ code }}.png" alt="">
+                            {{ country }}
+                        </figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="journey" data-reveal>
+            <h3>Momentos no futebol brasileiro</h3>
+            <div class="journey-grid journey-grid--football">
+                {% for club, photo, description in football %}
+                    <figure>
+                        <img loading="lazy" src="{% static 'img/' %}{{ photo }}.webp" alt="{{ description }}">
+                        <figcaption>{{ club }}</figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+        </div>
     </div>
 </section>

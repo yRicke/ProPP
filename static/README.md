@@ -1,7 +1,6 @@
-# Assets da landing PRO
+# Assets da landing do Jériton
 
-- `img/`: fotografias da [landing original](https://proprevencaoeperformance.digital/), convertidas para WebP sem ampliar os originais. O maior lado tem no máximo 1080 pixels. `sources.json` registra a origem, as dimensões e o tamanho de cada fotografia. A capa tem uma variante de 640 px para telas menores.
+- Fotos e marca do acervo do Jériton em `img/`. As imagens anteriores da landing estão catalogadas em `img/sources.json`.
+- Bandeiras locais em `img/bandeiras/`, obtidas do [Flagcdn](https://flagcdn.com/).
 - `fonts/`: Manrope (corpo) e Saira Condensed (títulos), servidas localmente em WOFF2. O subconjunto Latin inclui os caracteres do português. As licenças SIL Open Font License acompanham os arquivos.
 - `js/vendor/`: GSAP 3.13.0, com o cabeçalho de licença original. A landing usa o Core e o plugin ScrollTrigger.
-
-Os retratos ilustrativos de depoimentos da página anterior não foram reutilizados. Os textos dos depoimentos e as fotografias de atletas e mentores foram preservados a partir da fonte fornecida.

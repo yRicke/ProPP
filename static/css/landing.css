@@ -609,6 +609,64 @@
     margin-right: 4px;
 }
 
+.journey {
+    border-top: 1px solid var(--line);
+    margin-top: clamp(36px, 5vw, 72px);
+    padding-top: 24px;
+}
+.journey h3 {
+    font: 800 clamp(28px, 3vw, 40px)/1.1 var(--font-display);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px clamp(12px, 1.5vw, 24px);
+}
+.journey-grid figure > img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 42% 38%;
+}
+.journey-grid figcaption {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: var(--text-small);
+    font-weight: 700;
+}
+.journey-grid figcaption img {
+    width: 26px;
+    height: 17px;
+    object-fit: fill;
+}
+@media (max-width: 1000px) {
+    .journey-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.journey-grid--football {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.journey-grid--football figure > img {
+    aspect-ratio: 5 / 4;
+    object-position: center 39%;
+}
+@media (max-width: 600px) {
+    .journey-grid:not(.journey-grid--football) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .journey-grid--football figure > img {
+        aspect-ratio: 3 / 4;
+    }
+    .journey-grid--football figcaption {
+        font-size: var(--text-caption);
+    }
+}
+
 .testimonials {
     background: var(--night);
     color: var(--paper);

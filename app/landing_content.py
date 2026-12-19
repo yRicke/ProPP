@@ -66,6 +66,21 @@ MENTOR = {
     "credentials": ("FBS Level 1/2", "Especialização em Personal Trainer — IBRAP"),
 }
 
+COUNTRIES = (
+    ("Brasil", "br", "brasil", "Equipe reunida no gramado em Rio Verde"),
+    ("Irã", "ir", "ira", "Jériton com jogadores em campo"),
+    ("Kuwait", "kw", "kuwait", "Jériton na Grande Mesquita do Kuwait"),
+    ("Emirados Árabes Unidos", "ae", "emirados", "Encontro no estádio em Dubai"),
+    ("Espanha", "es", "espanha", "Equipe reunida na quadra de futsal"),
+    ("França", "fr", "franca", "Jériton em frente à Torre Eiffel, em Paris"),
+)
+
+FOOTBALL = (
+    ("Botafogo", "botafogo", "Jériton na arquibancada do estádio"),
+    ("Corinthians", "corinthians", "Jériton à beira do campo"),
+    ("Internacional", "internacional", "Jériton no campo de treinamento"),
+)
+
 # Publique aqui depoimentos específicos da mentoria, quando estiverem disponíveis.
 TESTIMONIALS = ()
 
@@ -118,6 +133,8 @@ LANDING_CONTEXT = {
     "training_week": TRAINING_WEEK,
     "audiences": AUDIENCES,
     "mentor": MENTOR,
+    "countries": COUNTRIES,
+    "football": FOOTBALL,
     "testimonials": TESTIMONIALS,
     "faqs": FAQS,
 }
