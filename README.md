@@ -28,6 +28,12 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 - Use `manage.py createsuperuser` para criar uma conta administrativa, se precisar. A entrada em `/admin/` usa o nome de usuário do Django. O link **Verificar matrícula** abre `/admin/matriculas/` para membros ativos da equipe.
 - A consulta mostra **Pagamento confirmado** em verde para uma matrícula válida. A migração de pagamentos remove os códigos emitidos pelo checkout simulado e preserva as contas. Faça backup do banco antes de aplicá-la.
 
+## Conferir pedidos da Cakto
+
+O endereço `/confirmar-pedido/` exige a senha definida em `CONFIRMAR_PEDIDO_SENHA`. A sessão dura até um ano no navegador. O botão **Sair** encerra a sessão e a troca da senha invalida as sessões anteriores.
+
+Configure `CAKTO_CLIENT_ID` e `CAKTO_CLIENT_SECRET` no ambiente do servidor. Gere a chave no painel da Cakto em **Integrações → Cakto API**, com permissão de leitura de pedidos (`read` e `orders`). A consulta usa a referência exata do e-mail de confirmação e o produto da mentoria. Se o produto mudar na Cakto, configure também `CAKTO_MENTORIA_PRODUTO_ID`. [Autenticação na API da Cakto](https://docs.cakto.com.br/authentication)
+
 ## Configurar o Mercado Pago
 
 Para ativar o checkout do Mercado Pago em um ambiente de teste, defina `CAKTO_CHECKOUT_URL` com valor vazio.

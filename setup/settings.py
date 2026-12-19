@@ -159,6 +159,13 @@ if CAKTO_CHECKOUT_URL:
     if cakto_url.scheme != 'https' or cakto_url.netloc != 'pay.cakto.com.br' or not cakto_url.path.strip('/'):
         raise ImproperlyConfigured('Configure CAKTO_CHECKOUT_URL com o link HTTPS do checkout da Cakto.')
 
+CAKTO_CLIENT_ID = os.environ.get('CAKTO_CLIENT_ID', '').strip()
+CAKTO_CLIENT_SECRET = os.environ.get('CAKTO_CLIENT_SECRET', '').strip()
+CAKTO_MENTORIA_PRODUTO_ID = os.environ.get(
+    'CAKTO_MENTORIA_PRODUTO_ID', '4e268ee7-7f68-449e-847c-7abcd80cf412',
+).strip()
+CONFIRMAR_PEDIDO_SENHA = os.environ.get('CONFIRMAR_PEDIDO_SENHA', '')
+
 MERCADO_PAGO_AMBIENTE = os.environ.get('MERCADO_PAGO_AMBIENTE', 'teste').strip()
 if MERCADO_PAGO_AMBIENTE not in ('teste', 'producao'):
     raise ImproperlyConfigured('MERCADO_PAGO_AMBIENTE deve ser teste ou producao.')

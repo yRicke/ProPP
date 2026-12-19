@@ -81,6 +81,18 @@
     margin-bottom: 12px;
     font-size: var(--text-body);
 }
+.order-details {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 0;
+}
+.order-details dt {
+    font-weight: 700;
+}
+.order-details dd {
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+}
 .status-pago {
     display: inline-block;
     margin-bottom: 14px;

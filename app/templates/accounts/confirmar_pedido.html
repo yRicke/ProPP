@@ -1,0 +1,47 @@
+{% extends "accounts/base.html" %}
+{% block title %}Confirmar pedido | Jériton{% endblock %}
+{% block heading %}Confirmar pedido{% endblock %}
+{% block panel %}
+    {% if desativado %}
+        <p role="status">A consulta de pedidos ainda não está disponível.</p>
+    {% else %}
+        <form method="post" class="account-form">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="{% if autorizado %}consultar{% else %}entrar{% endif %}">
+            {% include "accounts/fields.html" %}
+            <button class="button button--full" type="submit">
+                {% if autorizado %}Consultar pedido{% else %}Entrar{% endif %}
+                {% include "blocks/arrow.html" %}
+            </button>
+        </form>
+    {% endif %}
+
+    {% if indisponivel %}
+        <p class="account-note" role="alert">A consulta à Cakto está indisponível. Tente novamente mais tarde.</p>
+    {% elif consultado %}
+        <div class="account-result" role="status">
+            {% if pedido %}
+                <h2>Pedido #{{ pedido.referencia }}</h2>
+                <p{% if pedido.pago %} class="status-pago"{% endif %}>{{ pedido.status_texto }}</p>
+                <dl class="order-details">
+                    <div><dt>Produto</dt><dd>{{ pedido.produto|default:"Indisponível" }}</dd></div>
+                    <div><dt>Comprador</dt><dd>{{ pedido.nome|default:"Indisponível" }}</dd></div>
+                    <div><dt>Telefone da compra</dt><dd>{{ pedido.telefone|default:"Indisponível" }}</dd></div>
+                    <div><dt>E-mail da compra</dt><dd>{{ pedido.email|default:"Indisponível" }}</dd></div>
+                </dl>
+                {% if pedido.pago %}
+                    <p class="account-note">Confira se o telefone da compra bate com o número da conversa no WhatsApp.</p>
+                {% endif %}
+            {% else %}
+                <p>Pedido da mentoria não encontrado. Confira o número no e-mail da Cakto.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if autorizado %}
+        <form method="post" class="account-note">
+            {% csrf_token %}
+            <button class="button button--outline button--small" name="acao" value="sair" type="submit">Sair</button>
+        </form>
+    {% endif %}
+{% endblock %}
