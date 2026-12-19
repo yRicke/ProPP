@@ -144,10 +144,6 @@ FAQS = (
         "Como é o suporte?",
         "Você tem um canal direto para tirar dúvidas e enviar vídeos de execução para correção técnica.",
     ),
-    (
-        "O que acontece depois de confirmar minha inscrição?",
-        "Depois de pagar, entre em contato com Jériton para combinar os próximos passos da mentoria.",
-    ),
 )
 
 LANDING_CONTEXT = {

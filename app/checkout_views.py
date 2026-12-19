@@ -36,9 +36,15 @@ def consultar_pedido(pedido):
 
 
 @never_cache
-@login_required
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def checkout(request):
+    if settings.CAKTO_CHECKOUT_URL:
+        return redirect(settings.CAKTO_CHECKOUT_URL)
+    return checkout_mercado_pago(request)
+
+
+@login_required
+def checkout_mercado_pago(request):
     perfil = getattr(request.user, 'perfil', None)
     if perfil and perfil.mentoria_paga:
         return render(request, 'accounts/checkout.html', {'pago': True})
@@ -47,14 +53,6 @@ def checkout(request):
         user=request.user, estado=PedidoMentoria.Estado.ABERTO,
     ).only('referencia', 'ordem_id', 'valor').first()
     pedido_consultavel = pedido_aberto if pedido_aberto and pedido_aberto.ordem_id else None
-
-    if settings.CAKTO_CHECKOUT_URL:
-        if request.method == 'POST':
-            return redirect(settings.CAKTO_CHECKOUT_URL)
-        return render(request, 'accounts/checkout.html', {
-            'cakto_checkout_url': settings.CAKTO_CHECKOUT_URL,
-            'pedido_aberto': pedido_consultavel,
-        })
 
     configurado = mercado_pago.checkout_configurado()
     email = request.user.email

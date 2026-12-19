@@ -16,11 +16,10 @@ Including another URLconf
 """
 from django.conf import settings
 from django.contrib import admin
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.views import LogoutView
 from django.urls import path
 from django.views.generic import TemplateView
 from app import checkout_views, error_views, pedidos_views, views
-from app.forms import EmailLoginForm
 
 handler400 = "app.error_views.bad_request"
 handler403 = "app.error_views.permission_denied"
@@ -32,9 +31,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.landing, name='landing'),
     path('landing/', views.landing, name='landing-alias'),
-    path('entrar/', LoginView.as_view(
-        template_name='accounts/login.html', authentication_form=EmailLoginForm,
-    ), name='login'),
+    path('entrar/', views.LoginMentoriaView.as_view(), name='login'),
     path('cadastro/', views.CadastroView.as_view(), name='cadastro'),
     path('sair/', LogoutView.as_view(), name='logout'),
     path('checkout/', checkout_views.checkout, name='checkout'),

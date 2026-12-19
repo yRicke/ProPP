@@ -30,6 +30,24 @@
                     </div>
                 </details>
             {% endfor %}
+            <details class="faq-item" name="faq">
+                <summary>
+                    <span>O que acontece depois da compra?</span>
+                    <span class="faq-item__plus" aria-hidden="true">+</span>
+                </summary>
+                <div>
+                    {% if checkout_cakto %}
+                        <ol class="faq-steps">
+                            <li>Clique em <strong>Começar</strong>, preencha seus dados no checkout da Cakto e faça o pagamento.</li>
+                            <li>Assim que o pagamento for aprovado, procure o e-mail <strong>Pagamento Confirmado</strong> da Cakto. O número do pedido aparece no assunto e nos detalhes da compra.</li>
+                            <li>Abra o link do WhatsApp no e-mail e envie a mensagem que já vem preenchida. Se o link não aparecer, <a href="{% url 'iniciar-mentoria' %}">abra o WhatsApp da mentoria por aqui</a>.</li>
+                            <li>Quando pedirem o número do pedido, copie o código do e-mail e envie na mesma conversa para continuar com a inscrição.</li>
+                        </ol>
+                    {% else %}
+                        <p>Após o pagamento, consulte o status no checkout. Com a confirmação, o contato da mentoria fica disponível para combinar os próximos passos.</p>
+                    {% endif %}
+                </div>
+            </details>
         </div>
     </div>
 </section>

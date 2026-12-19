@@ -323,10 +323,6 @@ em {
     top: 0;
     min-height: var(--header-height);
     background: var(--paper);
-    transition: box-shadow 200ms var(--ease);
-}
-.site-header.is-scrolled {
-    box-shadow: 0 1px 0 var(--line);
 }
 .header-inner {
     display: flex;
@@ -345,66 +341,6 @@ em {
 .brand img {
     width: clamp(108px, 15vw, 178px);
     height: auto;
-}
-.site-nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(18px, 2vw, 32px);
-}
-.site-nav a {
-    position: relative;
-    padding-block: 12px;
-    font-size: var(--text-small);
-    font-weight: 600;
-    white-space: nowrap;
-}
-.site-nav a::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 5px;
-    left: 0;
-    height: 1px;
-    background: var(--red);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 200ms var(--ease);
-}
-.site-nav a:hover::after,
-.site-nav a[aria-current]::after {
-    transform: scaleX(1);
-}
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-.profile-menu {
-    position: relative;
-}
-.profile-menu summary {
-    width: 44px;
-    height: 44px;
-    border-color: var(--line);
-    cursor: pointer;
-    list-style: none;
-}
-.profile-menu summary::-webkit-details-marker {
-    display: none;
-}
-.profile-menu[open] summary {
-    border-color: var(--ink);
-}
-.profile-menu__panel {
-    position: absolute;
-    inset: calc(100% + 12px) 0 auto auto;
-    width: min(272px, calc(100vw - var(--gutter) * 2));
-    max-height: calc(100svh - var(--header-height));
-    overflow-y: auto;
-    padding: 18px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: 0 16px 36px rgb(32 33 31 / 13%);
 }
 .profile-data {
     display: grid;
@@ -425,39 +361,6 @@ em {
     color: var(--red);
     letter-spacing: 0.1em;
 }
-.profile-menu form {
-    margin-top: 16px;
-}
-.profile-menu__whatsapp {
-    margin-top: 12px;
-    color: var(--red);
-}
-.profile-menu__whatsapp small {
-    display: block;
-    color: var(--ink);
-    font-size: var(--text-caption);
-}
-.menu-toggle {
-    width: 44px;
-    height: 44px;
-    background: transparent;
-    border: 1px solid var(--line);
-    padding: 11px;
-}
-.menu-toggle span {
-    display: block;
-    height: 1px;
-    margin: 6px 0;
-    background: var(--ink);
-    transition: transform 200ms var(--ease);
-}
-.menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(3.5px) rotate(45deg);
-}
-.menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-3.5px) rotate(-45deg);
-}
-
 .site-footer {
     padding-top: 64px;
     background: var(--night);
@@ -500,12 +403,6 @@ em {
 }
 
 @media (max-width: 1100px) {
-    .header-inner {
-        gap: 24px;
-    }
-    .site-nav {
-        gap: 16px;
-    }
     .footer-signature {
         display: none;
     }
@@ -513,28 +410,6 @@ em {
 @media (max-width: 900px) {
     :root {
         --header-height: 76px;
-    }
-    .header-inner {
-        flex-wrap: wrap;
-        gap: 0;
-    }
-    .site-nav {
-        order: 3;
-        flex-basis: 100%;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding-block: 6px;
-        gap: 12px;
-        border-top: 1px solid var(--line);
-    }
-    .site-nav.is-collapsible {
-        display: none;
-    }
-    .site-header:has(.site-nav:not(.is-collapsible)) {
-        position: relative;
-    }
-    .site-nav.is-open {
-        display: flex;
     }
     .section-heading--split {
         gap: 30px;
@@ -567,28 +442,9 @@ em {
     .eyebrow {
         gap: 9px;
     }
-    .site-header .brand img {
-        width: clamp(82px, 28vw, 140px);
-    }
-    .header-actions {
-        gap: 8px;
-    }
     .button--small {
         padding-inline: 10px;
         gap: 8px;
-    }
-    .header-buy .arrow-icon {
-        display: none;
-    }
-    .site-nav.is-open {
-        flex-direction: column;
-        align-items: stretch;
-        padding-block: 16px 20px;
-        gap: 0;
-    }
-    .site-nav.is-open a {
-        padding: 12px 0;
-        font-size: var(--text-body);
     }
     .footer-top {
         flex-wrap: wrap;
@@ -609,18 +465,6 @@ em {
         gap: 14px;
     }
 }
-@media (max-width: 370px) {
-    .site-header .brand img {
-        width: 80px;
-    }
-    .header-actions {
-        gap: 5px;
-    }
-    .header-actions .button--small {
-        padding-inline: 7px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

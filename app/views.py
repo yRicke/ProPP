@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import login
-from django.contrib.auth.views import RedirectURLMixin
+from django.contrib.auth.views import LoginView, RedirectURLMixin
 from django.db import IntegrityError
 from django.shortcuts import redirect, render
 from django.utils.decorators import method_decorator
@@ -11,14 +11,27 @@ from django.views.decorators.http import require_http_methods
 from django.views.generic import FormView
 
 from .authentication import users_with_email
-from .forms import DUPLICATE_EMAIL, CadastroForm, MatriculaForm
+from .forms import DUPLICATE_EMAIL, CadastroForm, EmailLoginForm, MatriculaForm
 from .landing_content import LANDING_CONTEXT
 from .models import Perfil
 
 
 @never_cache
 def landing(request):
-    return render(request, "landing.html", {**LANDING_CONTEXT, 'landing_page': True})
+    contexto = {**LANDING_CONTEXT, 'landing_page': True, 'checkout_cakto': bool(settings.CAKTO_CHECKOUT_URL)}
+    if settings.CAKTO_CHECKOUT_URL:
+        contexto.update(mentoria_cta_url=settings.CAKTO_CHECKOUT_URL, mentoria_whatsapp=None)
+    return render(request, "landing.html", contexto)
+
+
+class LoginMentoriaView(LoginView):
+    template_name = 'accounts/login.html'
+    authentication_form = EmailLoginForm
+
+    def dispatch(self, request, *args, **kwargs):
+        if settings.CAKTO_CHECKOUT_URL:
+            return redirect('landing')
+        return super().dispatch(request, *args, **kwargs)
 
 
 @method_decorator([sensitive_post_parameters(), csrf_protect, never_cache], name='dispatch')
@@ -28,7 +41,7 @@ class CadastroView(RedirectURLMixin, FormView):
     next_page = 'landing'
 
     def dispatch(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
+        if settings.CAKTO_CHECKOUT_URL or request.user.is_authenticated:
             return redirect('landing')
         return super().dispatch(request, *args, **kwargs)
 

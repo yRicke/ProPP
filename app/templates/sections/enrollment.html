@@ -30,7 +30,7 @@
             <a class="button button--full" href="{{ mentoria_cta_url }}" data-magnetic>{% if mentoria_whatsapp %}Falar no WhatsApp{% else %}Quero começar minha mentoria{% endif %}
                 {% include "blocks/arrow.html" %}
             </a>
-            <p class="payment-note">{% if mentoria_whatsapp %}<a href="{{ mentoria_whatsapp.url }}">{{ mentoria_whatsapp.numero }}</a>{% else %}Após o pagamento, <a href="mailto:{{ contact_email }}">entre em contato</a> para combinar os próximos passos.{% endif %}</p>
+            <p class="payment-note">{% if mentoria_whatsapp %}<a href="{{ mentoria_whatsapp.url }}">{{ mentoria_whatsapp.numero }}</a>{% elif checkout_cakto %}Depois de pagar, confira o e-mail de confirmação da Cakto para iniciar o atendimento.{% else %}Após o pagamento, <a href="mailto:{{ contact_email }}">entre em contato</a> para combinar os próximos passos.{% endif %}</p>
         </div>
     </div>
 </section>

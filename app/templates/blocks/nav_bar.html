@@ -1,37 +1,11 @@
-<header class="site-header" data-header>
+<header class="site-header">
     {% url 'landing' as home %}
     <div class="container header-inner">
         <a class="brand"
            href="{{ home }}"
            aria-label="Jériton Saúde e Performance — início">{% include "blocks/brand.html" %}</a>
-        <nav class="site-nav"
-             id="navegacao"
-             aria-label="Navegação principal"
-             data-navigation>
-            <a href="{% if not landing_page %}{{ home }}{% endif %}#metodo">Como funciona</a>
-            <a href="{% if not landing_page %}{{ home }}{% endif %}#para-quem">Para quem</a>
-            <a href="{% if not landing_page %}{{ home }}{% endif %}#mentores">Conheça o Jériton</a>
-            <a href="{% if not landing_page %}{{ home }}{% endif %}#duvidas">Dúvidas</a>
-        </nav>
-        <div class="header-actions">
-            {% if landing_page %}
-                <a class="button button--small header-buy" href="{{ mentoria_cta_url }}" data-magnetic>{% if mentoria_whatsapp %}WhatsApp{% else %}Começar{% endif %} {% include "blocks/arrow.html" with small=True %}</a>
-            {% endif %}
-            {% if user.is_authenticated %}
-                {% include "blocks/profile_menu.html" %}
-            {% else %}
-                <a class="button button--small button--outline" href="{% url 'login' %}">Entrar</a>
-            {% endif %}
-            <button class="menu-toggle"
-                    type="button"
-                    aria-label="Abrir menu"
-                    aria-controls="navegacao"
-                    aria-expanded="false"
-                    data-menu-toggle
-                    hidden>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+        {% if landing_page %}
+            <a class="button button--small" href="{{ mentoria_cta_url }}" data-magnetic>Começar {% include "blocks/arrow.html" with small=True %}</a>
+        {% endif %}
     </div>
 </header>

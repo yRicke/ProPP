@@ -57,15 +57,13 @@ class ConsultaPedidoForm(forms.Form):
 
 
 @never_cache
-@require_http_methods(['GET', 'HEAD', 'POST'])
+@require_http_methods(['GET', 'HEAD'])
 def iniciar_mentoria(request):
     numero = settings.MENTORIA_WHATSAPP
-    form = ConsultaPedidoForm(request.POST if request.method == 'POST' else None)
-    if numero and form.is_bound and form.is_valid():
-        pedido = form.cleaned_data['pedido']
-        texto = f'Oi, Jériton! Comprei a mentoria. O número do meu pedido é #{pedido}.'
+    if numero:
+        texto = 'Oi, acabei de comprar a mentoria e gostaria de saber mais.'
         return redirect(f'https://wa.me/{numero}?{urlencode({"text": texto})}')
-    return render(request, 'accounts/iniciar_mentoria.html', {'form': form, 'whatsapp_configurado': bool(numero)})
+    return redirect('landing')
 
 
 @never_cache

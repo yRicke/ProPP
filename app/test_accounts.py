@@ -7,7 +7,7 @@ PASSWORD = 'Um-treino@72-Seguro'
 MODEL_BACKEND = 'django.contrib.auth.backends.ModelBackend'
 
 
-@override_settings(SECURE_SSL_REDIRECT=False, MENTORIA_WHATSAPP='5564992915026')
+@override_settings(SECURE_SSL_REDIRECT=False, MENTORIA_WHATSAPP='5564992915026', CAKTO_CHECKOUT_URL='')
 class MentoriaAccountTests(TestCase):
     def setUp(self):
         self.checkout = reverse('checkout')
@@ -48,14 +48,23 @@ class MentoriaAccountTests(TestCase):
         landing = self.client.get(reverse('landing'))
         self.assertNotContains(landing, 'profile-data__code')
         self.assertNotContains(landing, 'https://wa.me/')
-        self.assertContains(landing, self.cadastro_data['telefone'])
+        self.assertNotContains(landing, self.cadastro_data['telefone'])
         self.assertIn('private', landing.headers['Cache-Control'])
 
     @override_settings(CAKTO_CHECKOUT_URL='https://pay.cakto.com.br/344c637_1504434')
     def test_cta_abre_checkout_cakto_direto(self):
-        self.assertContains(
-            self.client.get(reverse('landing')), 'href="https://pay.cakto.com.br/344c637_1504434"', count=5,
-        )
+        url = 'https://pay.cakto.com.br/344c637_1504434'
+        landing = self.client.get(reverse('landing'))
+        self.assertContains(landing, f'href="{url}"', count=5)
+        self.assertContains(landing, 'O que acontece depois da compra?')
+        self.assertContains(landing, 'Pagamento Confirmado')
+        self.assertContains(landing, 'href="/iniciar-mentoria/"')
+        self.assertNotContains(landing, 'href="/entrar/"')
+        self.assertNotContains(landing, 'href="/cadastro/"')
+        self.assertRedirects(self.client.get(self.checkout), url, fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(self.login), reverse('landing'))
+        self.assertRedirects(self.cadastrar(), reverse('landing'))
+        self.assertFalse(User.objects.exists())
 
     def test_case_insensitive_login_and_post_only_logout(self):
         self.cadastrar()

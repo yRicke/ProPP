@@ -21,9 +21,8 @@ A landing abre em [http://127.0.0.1:8000/](http://127.0.0.1:8000/) e também est
 
 ## Inscrição e administração
 
-- Os CTAs da landing levam direto ao checkout da Cakto, configurável por `CAKTO_CHECKOUT_URL`. Quem já tem matrícula confirmada e está logado recebe o botão de contato pelo WhatsApp.
-- O link da Cakto recebe pagamentos. A confirmação automática e a emissão de matrícula no site dependem da integração com o provedor. O Mercado Pago continua processando a confirmação dos pedidos já emitidos por ele.
-- Com matrícula confirmada no site, o menu da conta exibe o código e os CTAs passam a levar ao WhatsApp.
+- Os CTAs da landing levam direto ao checkout da Cakto, configurável por `CAKTO_CHECKOUT_URL`. O comprador segue pelo WhatsApp com a referência do e-mail de confirmação. O gerente consulta a compra em `/confirmar-pedido/`.
+- Com a Cakto ativa, `/checkout/` redireciona ao checkout externo e `/entrar/` e `/cadastro/` redirecionam à landing. O Mercado Pago continua processando a confirmação dos pedidos já emitidos por ele.
 - Para alterar o número, edite `MENTORIA_WHATSAPP` na `.env`. Use DDD e número para contatos brasileiros ou `+` seguido do código do país e dos dígitos para contatos internacionais.
 - Use `manage.py createsuperuser` para criar uma conta administrativa, se precisar. A entrada em `/admin/` usa o nome de usuário do Django. O link **Verificar matrícula** abre `/admin/matriculas/` para membros ativos da equipe.
 - A consulta mostra **Pagamento confirmado** em verde para uma matrícula válida. A migração de pagamentos remove os códigos emitidos pelo checkout simulado e preserva as contas. Faça backup do banco antes de aplicá-la.
@@ -34,7 +33,7 @@ O endereço `/confirmar-pedido/` exige a senha definida em `CONFIRMAR_PEDIDO_SEN
 
 Instale a página pelo botão **Instalar aplicativo** no navegador compatível. No Safari do iPhone, use **Compartilhar → Adicionar à Tela de Início**. A consulta é feita online.
 
-O endereço `/iniciar-mentoria/` pode ser usado como link de entrega. O comprador informa a referência que recebeu no e-mail da Cakto e abre uma mensagem pronta para o telefone definido em `MENTORIA_WHATSAPP`.
+O endereço `/iniciar-mentoria/` abre diretamente uma mensagem de pós-compra para o telefone definido em `MENTORIA_WHATSAPP`. O comprador pode usar esse atalho quando o e-mail da Cakto não mostrar o link do WhatsApp.
 
 Configure `CAKTO_CLIENT_ID` e `CAKTO_CLIENT_SECRET` no ambiente do servidor. Gere a chave no painel da Cakto em **Integrações → Cakto API**, com permissão de leitura de pedidos (`read` e `orders`). A consulta usa a referência exata do e-mail de confirmação e o produto da mentoria. Se o produto mudar na Cakto, configure também `CAKTO_MENTORIA_PRODUTO_ID`. [Autenticação na API da Cakto](https://docs.cakto.com.br/authentication)
 
@@ -55,7 +54,7 @@ Na sua aplicação do Checkout Pro, selecione **Teste** e copie o **Access Token
 
 1. Aplique as migrações e reinicie o servidor. Para testar apenas no computador local, deixe a URL pública vazia. Depois de pagar, volte ao `/checkout/` da PRO e use **Consultar pagamento**.
 2. Para testar retorno e notificações em um ambiente publicado, em **Configuração de webhooks** selecione **Teste** e o evento **Order (Mercado Pago)**. Use a URL HTTPS pública do seu ambiente seguida de `/webhooks/mercado-pago/`. Salve e copie a assinatura secreta para a configuração do Django. [Webhooks do Checkout Pro com Orders](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/notifications)
-3. Crie uma conta na PRO e inicie o pagamento pelo botão. No Mercado Pago, use o cartão de teste e o titular `APRO`. Ao voltar, confira a matrícula e o WhatsApp no menu da conta. No Django Admin, pesquise a matrícula para conferir o aviso verde. [Teste de compra com cartão](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/integration-test/test-purchase-with-card)
+3. Crie uma conta e inicie o pagamento pelo botão. No Mercado Pago, use o cartão de teste e o titular `APRO`. Ao voltar, confira a matrícula e o WhatsApp na página de confirmação. No Django Admin, pesquise a matrícula para conferir o aviso verde. [Teste de compra com cartão](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/integration-test/test-purchase-with-card)
 
 O servidor consulta a ordem pela API antes de liberar a matrícula e o contato. A confirmação exige o estado aprovado e o valor esperado. O ambiente de produção exige também a URL pública e o segredo do webhook. Use um banco separado do ambiente de teste.
 

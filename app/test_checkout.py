@@ -42,10 +42,10 @@ class MercadoPagoTests(TestCase):
         self.webhook = reverse('mercado-pago-webhook')
 
     @override_settings(CAKTO_CHECKOUT_URL='https://pay.cakto.com.br/344c637_1504434')
-    def test_checkout_cakto_exibe_link_sem_criar_pedido_no_mercado_pago(self):
+    def test_checkout_cakto_redireciona_sem_criar_pedido_no_mercado_pago(self):
         url = 'https://pay.cakto.com.br/344c637_1504434'
         with patch('app.checkout_views.mercado_pago.criar_ordem') as criar_ordem:
-            self.assertContains(self.client.get(self.checkout), f'href="{url}"')
+            self.assertRedirects(self.client.get(self.checkout), url, fetch_redirect_response=False)
             self.assertRedirects(self.client.post(self.checkout), url, fetch_redirect_response=False)
             criar_ordem.assert_not_called()
         self.assertFalse(PedidoMentoria.objects.filter(user=self.user).exists())
@@ -140,7 +140,7 @@ class MercadoPagoTests(TestCase):
         self.assertIn(f'João Alencar, matrícula {self.perfil.matricula}', parse_qs(destino.query)['text'][0])
         landing = self.client.get(reverse('landing'))
         self.assertContains(landing, '+5564992915026')
-        self.assertContains(landing, self.perfil.matricula)
+        self.assertNotContains(landing, 'profile-data__code')
         self.assertNotContains(landing, 'href="/checkout/"')
         with patch('app.mercado_pago.requisitar') as requisitar:
             self.assertContains(self.client.post(self.checkout), 'Pagamento confirmado')
