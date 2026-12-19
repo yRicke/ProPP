@@ -51,21 +51,31 @@ def _token():
 
 
 @sensitive_variables()
-def consultar_pedido(referencia):
+def _pedidos(token, moeda, **filtros):
     produto_id = settings.CAKTO_MENTORIA_PRODUTO_ID
     if not produto_id:
         raise CaktoIndisponivel
 
+    params = urlencode({'product': produto_id, 'currency': moeda, **filtros})
+    request = Request(API_URL + 'orders/?' + params, headers={'Accept': 'application/json'})
+    request.add_unredirected_header('Authorization', f'Bearer {token}')
+    data = _json(request)
+    if not isinstance(data, dict) or not isinstance(data.get('results'), list):
+        raise CaktoIndisponivel
+    pedidos = [
+        pedido for pedido in data['results']
+        if (pedido.get('product') or {}).get('id') == produto_id
+    ]
+    return pedidos, bool(data.get('next'))
+
+
+@sensitive_variables()
+def consultar_pedido(referencia):
     token = _token()
     for moeda in ('BRL', 'USD'):
-        params = urlencode({'refId': referencia, 'product': produto_id, 'currency': moeda})
-        request = Request(API_URL + 'orders/?' + params, headers={'Accept': 'application/json'})
-        request.add_unredirected_header('Authorization', f'Bearer {token}')
-        data = _json(request)
-        if not isinstance(data, dict) or not isinstance(data.get('results'), list):
-            raise CaktoIndisponivel
-        for pedido in data['results']:
-            if pedido.get('refId') == referencia and (pedido.get('product') or {}).get('id') == produto_id:
+        pedidos, _ = _pedidos(token, moeda, refId=referencia)
+        for pedido in pedidos:
+            if pedido.get('refId') == referencia:
                 cliente = pedido.get('customer') or {}
                 return {
                     'referencia': pedido['refId'],
@@ -76,3 +86,28 @@ def consultar_pedido(referencia):
                     'telefone': cliente.get('phone'),
                 }
     return None
+
+
+@sensitive_variables()
+def tem_compra_aprovada(email):
+    token = _token()
+    email = email.casefold()
+    email_oculto = False
+    for moeda in ('BRL', 'USD'):
+        for pagina in range(1, 6):
+            pedidos, tem_proxima = _pedidos(token, moeda, customer=email, status='paid', page=pagina, limit=100)
+            for pedido in pedidos:
+                if pedido.get('status') != 'paid':
+                    continue
+                email_compra = (pedido.get('customer') or {}).get('email')
+                if not email_compra:
+                    email_oculto = True
+                elif email_compra.casefold() == email:
+                    return True
+            if not tem_proxima:
+                break
+        else:
+            raise CaktoIndisponivel
+    if email_oculto:
+        raise CaktoIndisponivel
+    return False

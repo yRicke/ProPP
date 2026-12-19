@@ -33,7 +33,7 @@ O endereço `/confirmar-pedido/` exige a senha definida em `CONFIRMAR_PEDIDO_SEN
 
 Instale a página pelo botão **Instalar aplicativo** no navegador compatível. No Safari do iPhone, use **Compartilhar → Adicionar à Tela de Início**. A consulta é feita online.
 
-O endereço `/iniciar-mentoria/` abre diretamente uma mensagem de pós-compra para o telefone definido em `MENTORIA_WHATSAPP`. O comprador pode usar esse atalho quando o e-mail da Cakto não mostrar o link do WhatsApp.
+O endereço `/iniciar-mentoria/` é o atalho do FAQ quando o e-mail da Cakto não mostrar o link do WhatsApp. O comprador informa o e-mail usado no checkout. Se a API localizar uma compra aprovada da mentoria com aquele endereço, o site abre uma mensagem de pós-compra para o telefone definido em `MENTORIA_WHATSAPP`. O gerente continua conferindo o número do pedido na conversa.
 
 Configure `CAKTO_CLIENT_ID` e `CAKTO_CLIENT_SECRET` no ambiente do servidor. Gere a chave no painel da Cakto em **Integrações → Cakto API**, com permissão de leitura de pedidos (`read` e `orders`). A consulta usa a referência exata do e-mail de confirmação e o produto da mentoria. Se o produto mudar na Cakto, configure também `CAKTO_MENTORIA_PRODUTO_ID`. [Autenticação na API da Cakto](https://docs.cakto.com.br/authentication)
 

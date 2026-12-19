@@ -39,6 +39,9 @@ class ConferenciaPedidoTests(TestCase):
         self.assertContains(consulta, 'Reembolsado')
         self.assertNotContains(consulta, 'status-pago')
         self.assertIn('no-store', consulta['Cache-Control'])
+        html = consulta.content.decode()
+        self.assertLess(html.index('value="sair"'), html.index('<h1>Confirmar pedido</h1>'))
+        self.assertLess(html.index('data-pwa-install'), html.index('<h1>Confirmar pedido</h1>'))
 
         self.assertRedirects(self.client.post(self.url, {'acao': 'sair'}), self.url)
         self.assertFalse(SessionStore().exists(cookie.value))
@@ -59,14 +62,62 @@ class ConferenciaPedidoTests(TestCase):
         self.assertEqual(client.post(self.url, {'acao': 'entrar', 'password': 'senha-exclusiva-de-teste'}).status_code, 403)
 
     @override_settings(MENTORIA_WHATSAPP='5564992915026')
-    def test_abre_whatsapp_com_mensagem_de_pos_compra(self):
+    @patch('app.pedidos_views.tem_compra_aprovada', return_value=True)
+    def test_abre_whatsapp_so_apos_confirmar_a_compra(self, confirmar):
         url = reverse('iniciar-mentoria')
-        resposta = self.client.get(url)
+        self.assertContains(self.client.get(url), 'E-mail usado na compra')
+        confirmar.assert_not_called()
+        resposta = self.client.post(url, {'email_compra': 'cliente@example.com'})
+        confirmar.assert_called_once_with('cliente@example.com')
         destino = urlsplit(resposta['Location'])
         self.assertEqual((destino.netloc, destino.path), ('wa.me', '/5564992915026'))
         self.assertEqual(parse_qs(destino.query)['text'], [
             'Oi, acabei de comprar a mentoria e gostaria de saber mais.',
         ])
+
+    @override_settings(MENTORIA_WHATSAPP='5564992915026', AXES_FAILURE_LIMIT=2)
+    @patch('app.pedidos_views.tem_compra_aprovada', return_value=False)
+    def test_compra_ausente_limita_tentativas_sem_gravar_email(self, confirmar):
+        url = reverse('iniciar-mentoria')
+        dados = {'email_compra': 'cliente@example.com'}
+        self.assertContains(self.client.post(url, dados), 'Não encontramos uma compra aprovada')
+        self.assertFalse(AccessAttempt.objects.filter(post_data__contains=dados['email_compra']).exists())
+        self.client.post(url, dados)
+        self.assertEqual(self.client.post(url, dados).status_code, 429)
+        self.assertEqual(confirmar.call_count, 2)
+
+    @override_settings(MENTORIA_WHATSAPP='5564992915026')
+    @patch('app.pedidos_views.tem_compra_aprovada', side_effect=cakto.CaktoIndisponivel)
+    def test_consulta_fora_do_ar_nao_e_tratada_como_compra_ausente(self, confirmar):
+        url = reverse('iniciar-mentoria')
+        resposta = self.client.post(url, {'email_compra': 'cliente@example.com'})
+        self.assertContains(resposta, 'consulta à Cakto está indisponível', status_code=503)
+        self.assertNotContains(resposta, 'Não encontramos uma compra', status_code=503)
+        self.assertFalse(AccessAttempt.objects.exists())
+        confirmar.assert_called_once()
+
+    @override_settings(CAKTO_MENTORIA_PRODUTO_ID='produto-mentoria')
+    @patch('app.cakto._token', return_value='token-de-teste')
+    @patch('app.cakto._json')
+    def test_api_filtra_por_email_status_e_produto(self, requisicao, _token):
+        valido = {
+            'status': 'paid', 'product': {'id': 'produto-mentoria'},
+            'customer': {'email': 'Cliente@Example.com'},
+        }
+        requisicao.side_effect = [
+            {'results': [
+                {**valido, 'status': 'refunded'},
+                {**valido, 'product': {'id': 'outro-produto'}},
+                {**valido, 'customer': {'email': 'outro@example.com'}},
+            ], 'next': 'https://api.cakto.com.br/public_api/orders/?page=2'},
+            {'results': [valido]},
+        ]
+        self.assertTrue(cakto.tem_compra_aprovada('cliente@example.com'))
+        filtros = parse_qs(urlsplit(requisicao.call_args.args[0].full_url).query)
+        self.assertEqual(filtros['customer'], ['cliente@example.com'])
+        self.assertEqual(filtros['product'], ['produto-mentoria'])
+        self.assertEqual(filtros['status'], ['paid'])
+        self.assertEqual(filtros['page'], ['2'])
 
     @override_settings(CAKTO_MENTORIA_PRODUTO_ID='produto-mentoria')
     @patch('app.cakto._token', return_value='token-de-teste')

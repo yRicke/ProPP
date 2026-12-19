@@ -1,0 +1,22 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+{% block title %}Verificar compra | Jériton{% endblock %}
+{% block scripts %}
+    <script defer src="{% static 'js/verificar-compra.js' %}"></script>
+{% endblock %}
+{% block heading %}Verificar compra{% endblock %}
+{% block panel %}
+    <p>Informe o e-mail usado no checkout da Cakto. Se o pagamento estiver aprovado, abriremos o WhatsApp da mentoria.</p>
+    {% if indisponivel %}
+        <p class="account-note" role="alert">A consulta à Cakto está indisponível agora. Tente novamente mais tarde ou <a href="mailto:{{ contact_email }}">entre em contato por e-mail</a>.</p>
+    {% endif %}
+    <form method="post" class="account-form" data-verificar-compra>
+        {% csrf_token %}
+        {% include "accounts/fields.html" %}
+        <button class="button button--full" type="submit">
+            <span data-compra-texto>Verificar compra</span>
+            <span class="purchase-spinner" data-compra-spinner aria-hidden="true" hidden></span>
+        </button>
+        <div class="visually-hidden" role="status" data-compra-status></div>
+    </form>
+{% endblock %}

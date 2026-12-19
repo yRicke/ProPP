@@ -221,6 +221,7 @@ AXES_FAILURE_LIMIT = 8
 AXES_COOLOFF_TIME = timedelta(minutes=15)
 AXES_LOCKOUT_PARAMETERS = ['ip_address', 'username']
 AXES_USERNAME_CALLABLE = 'app.authentication.attempt_username'
+AXES_SENSITIVE_PARAMETERS = ['username', 'ip_address', 'email_compra']
 AXES_RESET_ON_SUCCESS = True
 AXES_HTTP_RESPONSE_CODE = 429
 AXES_LOCKOUT_TEMPLATE = 'accounts/locked.html'

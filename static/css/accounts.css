@@ -21,6 +21,54 @@
 .account-card > p:not(.status-pago) {
     color: var(--muted);
 }
+.order-toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -8px 0 16px;
+}
+.order-toolbar:not(:has(form, [data-pwa-install]:not([hidden]), [data-pwa-ios]:not([hidden]))) {
+    margin: 0;
+}
+.order-toolbar__install {
+    margin-left: auto;
+    max-width: 185px;
+    text-align: right;
+}
+.order-toolbar__install p,
+.order-toolbar__button {
+    font-size: var(--text-caption);
+}
+.order-toolbar__button {
+    padding: 5px 9px;
+    min-height: 28px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+}
+.order-toolbar__button:hover {
+    border-color: var(--ink);
+}
+.purchase-spinner {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: purchase-spinner .65s linear infinite;
+}
+@keyframes purchase-spinner {
+    to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .purchase-spinner {
+        animation: none;
+    }
+}
 .account-form {
     display: grid;
     gap: 18px;

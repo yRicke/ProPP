@@ -11,7 +11,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods
 
-from .cakto import CaktoIndisponivel, consultar_pedido
+from .cakto import CaktoIndisponivel, consultar_pedido, tem_compra_aprovada
 
 
 COOKIE = 'conferencia_pedidos'
@@ -56,14 +56,40 @@ class ConsultaPedidoForm(forms.Form):
         return self.cleaned_data['pedido'].removeprefix('#')
 
 
+class EmailCompraForm(forms.Form):
+    email_compra = forms.EmailField(
+        label='E-mail usado na compra', max_length=254,
+        widget=forms.EmailInput(attrs={'autocomplete': 'email', 'autocapitalize': 'none', 'spellcheck': 'false'}),
+    )
+
+
 @never_cache
-@require_http_methods(['GET', 'HEAD'])
+@sensitive_post_parameters('email_compra')
+@sensitive_variables('form', 'email')
+@require_http_methods(['GET', 'HEAD', 'POST'])
 def iniciar_mentoria(request):
-    numero = settings.MENTORIA_WHATSAPP
-    if numero:
-        texto = 'Oi, acabei de comprar a mentoria e gostaria de saber mais.'
-        return redirect(f'https://wa.me/{numero}?{urlencode({"text": texto})}')
-    return redirect('landing')
+    template = 'accounts/iniciar_mentoria.html'
+    form = EmailCompraForm(request.POST if request.method == 'POST' else None)
+    contexto = {'form': form}
+    if form.is_bound and form.is_valid():
+        credenciais = {'username': '[consulta-email-compra]'}
+        if not AxesProxyHandler.is_allowed(request, credenciais):
+            form.add_error(None, 'Muitas tentativas. Aguarde alguns minutos para tentar novamente.')
+            return render(request, template, contexto, status=429)
+        email = form.cleaned_data['email_compra']
+        try:
+            numero = settings.MENTORIA_WHATSAPP
+            if not numero:
+                raise CaktoIndisponivel
+            if tem_compra_aprovada(email):
+                texto = 'Oi, acabei de comprar a mentoria e gostaria de saber mais.'
+                return redirect(f'https://wa.me/{numero}?{urlencode({"text": texto})}')
+        except CaktoIndisponivel:
+            contexto['indisponivel'] = True
+            return render(request, template, contexto, status=503)
+        AxesProxyHandler.user_login_failed(sender=__name__, credentials=credenciais, request=request)
+        form.add_error('email_compra', 'Não encontramos uma compra aprovada para este e-mail. Confira o endereço usado na Cakto.')
+    return render(request, template, contexto)
 
 
 @never_cache
