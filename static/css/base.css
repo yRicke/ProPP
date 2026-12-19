@@ -342,26 +342,9 @@ em {
     gap: 13px;
     flex-shrink: 0;
 }
-.brand-word {
-    font-family: var(--font-display);
-    font-size: 43px;
-    line-height: 1;
-    font-weight: 900;
-    letter-spacing: -0.055em;
-}
-.brand-slashes {
-    color: var(--red);
-    letter-spacing: -0.12em;
-    padding-left: 3px;
-    padding-right: 5px;
-}
-.brand-descriptor {
-    border-left: 1px solid var(--line);
-    padding-left: 12px;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1.45;
-    letter-spacing: 0.06em;
+.brand img {
+    width: clamp(108px, 15vw, 178px);
+    height: auto;
 }
 .site-nav {
     display: flex;
@@ -480,12 +463,6 @@ em {
     background: var(--night);
     color: var(--paper);
 }
-.brand--light .brand-descriptor {
-    border-color: var(--line-light);
-}
-.brand--light .brand-slashes {
-    color: var(--red-bright);
-}
 .footer-top {
     display: flex;
     justify-content: space-between;
@@ -523,9 +500,6 @@ em {
 }
 
 @media (max-width: 1100px) {
-    .brand-descriptor {
-        display: none;
-    }
     .header-inner {
         gap: 24px;
     }
@@ -562,9 +536,6 @@ em {
     .site-nav.is-open {
         display: flex;
     }
-    .brand-descriptor {
-        display: block;
-    }
     .section-heading--split {
         gap: 30px;
     }
@@ -596,11 +567,8 @@ em {
     .eyebrow {
         gap: 9px;
     }
-    .brand-word {
-        font-size: 36px;
-    }
-    .brand-descriptor {
-        display: none;
+    .site-header .brand img {
+        width: clamp(82px, 28vw, 140px);
     }
     .header-actions {
         gap: 8px;

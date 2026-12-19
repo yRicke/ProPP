@@ -4,55 +4,30 @@
         <use href="{% static 'img/training.svg' %}#field"></use>
     </svg>
     <div class="container">
-        <div class="section-heading section-heading--split" data-reveal>
-            <div>
-                <p class="eyebrow">
-                <span class="section-index">04 /</span> EQUIPE PRO
-                </p>
-                <h2 class="section-title" id="mentors-title">
-                    EXPERIÊNCIA
-                    <br>
-                    <em>APLICADA AO TREINO.</em>
-                </h2>
+        <article class="mentor-grid" data-reveal>
+            <div class="mentor-photo">
+                <img src="{% static 'img/jeriton-perfil.webp' %}" alt="Jériton no campo de futebol"
+                     width="1024" height="1280" loading="lazy">
             </div>
-            <p>Conheça os profissionais por trás da PRO e sua trajetória na preparação física, na prevenção de lesões e na performance esportiva.</p>
-        </div>
-        <div class="mentor-grid">
-            {% for mentor in mentors %}
-                <article class="mentor" data-reveal>
-                    <div class="mentor-photo">
-                        <img src="{% static mentor.image %}"
-                             alt="{{ mentor.alt }}"
-                             width="{{ mentor.width }}"
-                             height="{{ mentor.height }}"
-                             loading="lazy"
-                             decoding="async">
-                        <div class="mentor-photo__caption">
-                            <span>EXPERIÊNCIA INTERNACIONAL</span>
-                            <span>{{ mentor.location }} {% include "blocks/arrow.html" with small=True %}</span>
-                        </div>
-                        <span class="mentor-photo__index" aria-hidden="true">0{{ forloop.counter }}</span>
+            <div>
+                <p class="eyebrow"><span class="section-index">04 /</span> SEU MENTOR</p>
+                <h2 class="section-title" id="mentors-title">CONHEÇA <em>JÉRITON.</em></h2>
+                <p class="mentor-experience">{{ mentor.experience }}</p>
+                <p class="mentor-experience">Na mentoria, ele acompanha seus vídeos de treino e ajusta exercícios, cargas e séries de acordo com sua evolução.</p>
+                <details class="mentor-details">
+                    <summary>
+                        Formação e certificações <span aria-hidden="true">+</span>
+                    </summary>
+                    <div>
+                        <p>{{ mentor.formation }}</p>
+                        <ul>
+                            {% for credential in mentor.credentials %}
+                                <li>{% include "blocks/arrow.html" with small=True %} {{ credential }}</li>
+                            {% endfor %}
+                        </ul>
                     </div>
-                    <div class="mentor-heading">
-                        <h3>{{ mentor.name }}</h3>
-                        <p>{{ mentor.role }}</p>
-                    </div>
-                    <p class="mentor-experience">{{ mentor.experience }}</p>
-                    <details class="mentor-details">
-                        <summary>
-                            Formação e certificações <span aria-hidden="true">+</span>
-                        </summary>
-                        <div>
-                            <p>{{ mentor.formation }}</p>
-                            <ul>
-                                {% for credential in mentor.credentials %}
-                                    <li>{% include "blocks/arrow.html" with small=True %} {{ credential }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </details>
-                </article>
-            {% endfor %}
-        </div>
+                </details>
+            </div>
+        </article>
     </div>
 </section>

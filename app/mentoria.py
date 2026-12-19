@@ -20,7 +20,7 @@ def contato_whatsapp(user):
     name = user.get_full_name() or user.username
     message = (
         f'Olá! Sou {name}, matrícula {perfil.matricula}. '
-        'Meu pagamento da mentoria PRO foi confirmado. '
+        'Meu pagamento da mentoria com Jériton foi confirmado. '
         'Gostaria de saber quais são os próximos passos.'
     )
     return {'numero': f'+{number}', 'url': f'https://wa.me/{number}?{urlencode({"text": message})}'}

@@ -1,5 +1,5 @@
 {% extends "accounts/base.html" %}
-{% block title %}Inscrição na mentoria | PRO{% endblock %}
+{% block title %}Inscrição na mentoria | Jériton{% endblock %}
 {% block heading %}Inscrição na mentoria{% endblock %}
 {% block panel %}
     {% if pago %}
@@ -9,7 +9,7 @@
     {% elif not tem_email %}
         <p role="status">Sua conta precisa de um e-mail para iniciar o pagamento.</p>
     {% else %}
-        <p>O pagamento de <strong>R$ {{ valor|floatformat:2 }}</strong> é feito no Mercado Pago. Após a confirmação, sua matrícula e o contato da equipe ficam disponíveis aqui.</p>
+        <p>O pagamento de <strong>R$ {{ valor|floatformat:2 }}</strong> é feito no Mercado Pago. Após a confirmação, sua matrícula e o contato de Jériton ficam disponíveis aqui.</p>
         {% if ambiente_teste %}
             <p class="account-note">Ambiente de teste. Use um cartão de teste do Mercado Pago.</p>
         {% endif %}

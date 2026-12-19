@@ -25,7 +25,7 @@
                     <span data-hero-line>ONDE VOCÊ ESTIVER.</span>
                 </span>
             </h1>
-            <p class="hero-description">Treine com um plano feito para você. Envie vídeos dos exercícios e receba correções e ajustes da equipe PRO.</p>
+            <p class="hero-description">Receba seu treino no app e conte com Jériton para orientar a execução e ajustar o plano à sua rotina.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ mentoria_cta_url }}" data-magnetic>{% if mentoria_whatsapp %}WhatsApp {{ mentoria_whatsapp.numero }}{% else %}Quero começar minha mentoria{% endif %}
                     {% include "blocks/arrow.html" %}
@@ -34,16 +34,13 @@
                 </a>
             </div>
         </div>
-        <figure class="hero-art" aria-label="Equipe PRO">
-            <div class="hero-photos">
-                <img src="{% static 'img/mentores-pro.webp' %}"
-                     srcset="{% static 'img/mentores-pro-640.webp' %} 640w,
-                             {% static 'img/mentores-pro.webp' %} 1080w"
-                     sizes="(max-width: 760px) 100vw, 72vw"
-                     alt="Mario de Andrade e Jériton no centro de treinamento"
-                     width="1080" height="603" fetchpriority="high">
-            </div>
-        </figure>
+        <div class="hero-photos">
+            <img src="{% static 'img/jeriton-campo.webp' %}"
+                 srcset="{% static 'img/jeriton-campo-640.webp' %} 640w, {% static 'img/jeriton-campo.webp' %} 1280w"
+                 sizes="(max-width: 760px) 100vw, 72vw"
+                 alt="Jériton com uma prancheta no campo de treino"
+                 width="1280" height="854" fetchpriority="high">
+        </div>
     </div>
 </section>
 <div class="mentorship-strip">

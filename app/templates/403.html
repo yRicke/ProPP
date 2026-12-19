@@ -1,6 +1,6 @@
 {% extends "errors/base.html" %}
 
-{% block title %}403 — Acesso não disponível | PRO{% endblock %}
+{% block title %}403 — Acesso não disponível | Jériton{% endblock %}
 {% block code %}403{% endblock %}
 {% block label %}ACESSO NÃO DISPONÍVEL{% endblock %}
 {% block heading %}ESSE CAMINHO{% endblock %}
@@ -9,6 +9,6 @@
     {% if csrf_failure %}
         Não foi possível confirmar sua solicitação. A página pode ter ficado aberta por muito tempo. Volte ao início e tente novamente.
     {% else %}
-        Você não tem permissão para acessar esta página. Volte ao início ou fale com a equipe da PRO se precisar de ajuda.
+        Você não tem permissão para acessar esta página. Volte ao início ou fale com o suporte se precisar de ajuda.
     {% endif %}
 {% endblock %}

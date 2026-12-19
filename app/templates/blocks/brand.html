@@ -1,5 +1,3 @@
-<span class="brand-word" aria-hidden="true">PRO<span class="brand-slashes">///</span>
-</span>
-<span class="brand-descriptor" aria-hidden="true">PREVENÇÃO &
-    <br>
-PERFORMANCE</span>
+{% load static %}
+<img src="{% if light %}{% static 'img/marca-jeriton.png' %}{% else %}{% static 'img/marca-escura.png' %}{% endif %}"
+     width="800" height="203" alt="Jériton Saúde e Performance">

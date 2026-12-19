@@ -3,14 +3,14 @@
     <div class="container header-inner">
         <a class="brand"
            href="{{ home }}"
-           aria-label="PRO Prevenção e Performance — início">{% include "blocks/brand.html" %}</a>
+           aria-label="Jériton Saúde e Performance — início">{% include "blocks/brand.html" %}</a>
         <nav class="site-nav"
              id="navegacao"
              aria-label="Navegação principal"
              data-navigation>
             <a href="{% if not landing_page %}{{ home }}{% endif %}#metodo">Como funciona</a>
             <a href="{% if not landing_page %}{{ home }}{% endif %}#para-quem">Para quem</a>
-            <a href="{% if not landing_page %}{{ home }}{% endif %}#mentores">A equipe</a>
+            <a href="{% if not landing_page %}{{ home }}{% endif %}#mentores">Conheça o Jériton</a>
             <a href="{% if not landing_page %}{{ home }}{% endif %}#duvidas">Dúvidas</a>
         </nav>
         <div class="header-actions">

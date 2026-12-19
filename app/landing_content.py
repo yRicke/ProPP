@@ -1,9 +1,9 @@
-"""Conteúdo da mentoria online da PRO."""
+"""Conteúdo da mentoria online do Jériton."""
 
 METHOD = (
     (
         "Anamnese e avaliação inicial",
-        "A equipe avalia seu histórico, rotina, nível atual, limitações, equipamentos e metas.",
+        "Jériton avalia seu histórico, rotina, nível atual, limitações, equipamentos e metas.",
     ),
     (
         "Prescrição individualizada",
@@ -15,7 +15,7 @@ METHOD = (
     ),
     (
         "Suporte e correção técnica",
-        "Tire dúvidas com a equipe e envie vídeos da execução para receber orientações.",
+        "Tire dúvidas com Jériton e envie vídeos da execução para receber orientações.",
     ),
     (
         "Ajustes ao longo do acompanhamento",
@@ -41,7 +41,7 @@ TRAINING_WEEK = (
             ("Terça", "Corpo inteiro · foco em pernas"),
             ("Quinta", "Corpo inteiro · foco em braços e costas"),
         ),
-        "note": "A equipe redistribuiu os exercícios em dois treinos e reduziu o número de séries para caber no tempo disponível.",
+        "note": "Jériton redistribuiu os exercícios em dois treinos e reduziu o número de séries para caber no tempo disponível.",
     },
 )
 
@@ -56,40 +56,15 @@ AUDIENCES = (
     },
     {
         "title": "Minha rotina muda toda semana",
-        "description": "Se os horários apertarem ou você precisar treinar em casa, a equipe adapta o plano ao que estiver disponível.",
+        "description": "Se os horários apertarem ou você precisar treinar em casa, Jériton adapta o plano ao que estiver disponível.",
     },
 )
 
-MENTORS = (
-    {
-        "name": "Mario de Andrade",
-        "role": "Preparador físico",
-        "location": "Portugal",
-        "image": "img/mario-de-andrade.webp",
-        "width": 675,
-        "height": 900,
-        "alt": "Mario de Andrade orientando atletas durante um treino no campo",
-        "formation": "Bacharelado em Educação Física — UNISUAM",
-        "experience": "Preparador físico do SC Salgueiros, em Portugal.",
-        "credentials": (
-            "FBS Level 1/2 — Sistemas Complexos",
-            "EXOS Level 1/2",
-            "CFSC Level 1 — Michael Boyle",
-        ),
-    },
-    {
-        "name": "Jériton",
-        "role": "Prevenção & performance",
-        "location": "Irã",
-        "image": "img/jeriton.webp",
-        "width": 720,
-        "height": 900,
-        "alt": "Jériton no campo de futebol, acompanhando uma sessão de preparação física",
-        "formation": "Licenciatura e Bacharelado em Educação Física — FESURV/UNIRV",
-        "experience": "Prevenção e performance no KHEYBAR CLUB (Irã). Proprietário da MOV — Centro de Reabilitação, Prevenção e Performance. Preparador físico de atletas de elite.",
-        "credentials": ("FBS Level 1/2", "Especialização em Personal Trainer — IBRAP"),
-    },
-)
+MENTOR = {
+    "formation": "Licenciatura e Bacharelado em Educação Física — FESURV/UNIRV",
+    "experience": "Jériton atua na preparação física de atletas e é proprietário da MOV, centro de reabilitação, prevenção e performance. Sua trajetória inclui o trabalho no Kheybar Club, no Irã.",
+    "credentials": ("FBS Level 1/2", "Especialização em Personal Trainer — IBRAP"),
+}
 
 # Publique aqui depoimentos específicos da mentoria, quando estiverem disponíveis.
 TESTIMONIALS = ()
@@ -97,7 +72,7 @@ TESTIMONIALS = ()
 FAQS = (
     (
         "Como funciona a mentoria online?",
-        "Você começa com uma avaliação inicial. A partir dela, a equipe prepara seu treino no aplicativo e acompanha dúvidas, execução e evolução para orientar os ajustes.",
+        "Você começa com uma avaliação inicial. A partir dela, Jériton prepara seu treino no aplicativo e acompanha dúvidas, execução e evolução para orientar os ajustes.",
     ),
     (
         "O treino é individual?",
@@ -105,7 +80,7 @@ FAQS = (
     ),
     (
         "Posso treinar em casa ou no condomínio?",
-        "Sim. A equipe considera o espaço e os equipamentos disponíveis na hora de montar o seu plano.",
+        "Sim. Jériton considera o espaço e os equipamentos disponíveis na hora de montar o seu plano.",
     ),
     (
         "Como recebo os treinos?",
@@ -113,11 +88,11 @@ FAQS = (
     ),
     (
         "Posso enviar vídeos dos exercícios?",
-        "Sim. Você pode enviar vídeos da execução para receber orientações e correções da equipe.",
+        "Sim. Você pode enviar vídeos da execução para receber orientações e correções de Jériton.",
     ),
     (
         "Como funcionam os ajustes?",
-        "A equipe ajusta o planejamento conforme a execução, a evolução, o retorno sobre os treinos e mudanças na sua rotina.",
+        "Jériton ajusta o planejamento conforme a execução, a evolução, o retorno sobre os treinos e mudanças na sua rotina.",
     ),
     (
         "A mentoria funciona para iniciantes?",
@@ -133,7 +108,7 @@ FAQS = (
     ),
     (
         "O que acontece depois de confirmar minha inscrição?",
-        "Depois que o Mercado Pago confirma o pagamento, sua matrícula e o contato da equipe pelo WhatsApp ficam disponíveis no site.",
+        "Depois que o Mercado Pago confirma o pagamento, sua matrícula e o contato de Jériton pelo WhatsApp ficam disponíveis no site.",
     ),
 )
 
@@ -142,7 +117,7 @@ LANDING_CONTEXT = {
     "weekdays": ("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"),
     "training_week": TRAINING_WEEK,
     "audiences": AUDIENCES,
-    "mentors": MENTORS,
+    "mentor": MENTOR,
     "testimonials": TESTIMONIALS,
     "faqs": FAQS,
 }

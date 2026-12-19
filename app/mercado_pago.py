@@ -65,7 +65,7 @@ def criar_ordem(pedido):
         'total_amount': valor,
         'external_reference': str(pedido.pk),
         'payer': {'email': pedido.email_comprador},
-        'items': [{'title': 'Mentoria PRO', 'quantity': 1, 'unit_price': valor}],
+        'items': [{'title': 'Mentoria com Jériton', 'quantity': 1, 'unit_price': valor}],
     }
     if pedido.url_publica:
         url = pedido.url_publica + reverse('checkout-retorno', args=[pedido.pk])
