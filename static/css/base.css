@@ -342,12 +342,6 @@ em {
     width: clamp(108px, 15vw, 178px);
     height: auto;
 }
-.brand-filters {
-    position: absolute;
-}
-.brand-dark {
-    filter: url(#brand-dark-ink);
-}
 .site-footer {
     padding-top: 64px;
     background: var(--night);
