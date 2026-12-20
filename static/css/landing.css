@@ -677,6 +677,7 @@
     background: var(--night);
     color: var(--paper);
     overflow: clip;
+    padding-bottom: 0;
 }
 .testimonials em {
     color: var(--red-bright);
@@ -728,6 +729,12 @@
 .story--case {
     position: relative;
     isolation: isolate;
+    margin-top: clamp(20px, 3vw, 40px);
+    padding-block: clamp(40px, 7vw, 104px);
+}
+.story__case-inner {
+    display: grid;
+    align-items: center;
     grid-template-columns: minmax(0, 1fr) minmax(0, 49%);
     gap: clamp(24px, 4vw, 60px);
     max-width: 1080px;
@@ -737,12 +744,15 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 1px -6% -40px 22%;
+    inset: 0;
     background:
-        radial-gradient(ellipse at 78% 25%, #551e2b 0%, transparent 58%),
-        radial-gradient(ellipse at 77% 68%, #142b5a 0%, transparent 68%);
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 76%, transparent);
-    opacity: .78;
+        radial-gradient(ellipse 72% 64% at 73% 27%, #602231, transparent 78%),
+        radial-gradient(ellipse 80% 66% at 72% 76%, #193772, transparent 84%),
+        radial-gradient(ellipse at 24% 46%, #3c293d, transparent 77%);
+    mask-image:
+        linear-gradient(to bottom, transparent, #000 23%, #000 70%, transparent),
+        linear-gradient(to right, transparent, #000 18%, #000 81%, transparent);
+    mask-composite: intersect;
     pointer-events: none;
 }
 .story--case img {
@@ -904,10 +914,10 @@
     .story {
         grid-template-columns: 1fr;
     }
-    .story--case::before {
-        inset: 18% -6% -24px;
+    .story__case-inner {
+        grid-template-columns: 1fr;
     }
-    .story--case > a {
+    .story__case-inner > a {
         width: min(100%, 480px);
         justify-self: center;
     }
