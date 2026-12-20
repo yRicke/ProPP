@@ -741,6 +741,7 @@
     background:
         radial-gradient(ellipse at 78% 25%, #551e2b 0%, transparent 58%),
         radial-gradient(ellipse at 77% 68%, #142b5a 0%, transparent 68%);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 76%, transparent);
     opacity: .78;
     pointer-events: none;
 }
