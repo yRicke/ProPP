@@ -1,3 +1,21 @@
 {% load static %}
+{% if not light %}
+    <svg class="brand-filters" width="0" height="0" aria-hidden="true">
+        <defs>
+            <filter id="brand-dark-ink" color-interpolation-filters="sRGB">
+                <feColorMatrix in="SourceGraphic" type="matrix"
+                               values="0 0 0 0 0
+                                       0 0 0 0 0
+                                       0 0 0 0 0
+                                       0 8 0 0 -1.2" result="light-ink"/>
+                <feFlood flood-color="#1e1f1e" result="dark-ink"/>
+                <feComposite in="dark-ink" in2="light-ink" operator="in" result="recolored"/>
+                <feComposite in="recolored" in2="SourceAlpha" operator="in" result="letter"/>
+                <feComposite in="letter" in2="SourceGraphic" operator="over"/>
+            </filter>
+        </defs>
+    </svg>
+{% endif %}
 <img src="{% if light %}{% static 'img/marca-jeriton.png' %}{% else %}{% static 'img/marca-escura.png' %}{% endif %}"
+     {% if not light %}class="brand-dark"{% endif %}
      width="800" height="203" alt="Jériton Saúde e Performance">
