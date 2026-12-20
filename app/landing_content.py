@@ -3,7 +3,7 @@
 METHOD = (
     (
         "Anamnese e avaliação inicial",
-        "Jériton avalia seu histórico, rotina, nível atual, limitações, equipamentos e metas.",
+        "Avaliação do seu histórico, rotina, nível atual, limitações, equipamentos disponíveis e objetivos.",
     ),
     (
         "Prescrição individualizada",
@@ -15,7 +15,7 @@ METHOD = (
     ),
     (
         "Suporte e correção técnica",
-        "Tire dúvidas com Jériton e envie vídeos da execução para receber orientações.",
+        "Orientação para tirar dúvidas e corrigir a execução dos exercícios a partir dos vídeos que você enviar.",
     ),
     (
         "Ajustes ao longo do acompanhamento",
@@ -41,28 +41,28 @@ TRAINING_WEEK = (
             ("Terça", "Corpo inteiro · foco em pernas"),
             ("Quinta", "Corpo inteiro · foco em braços e costas"),
         ),
-        "note": "Jériton redistribuiu os exercícios em dois treinos e reduziu o número de séries para caber no tempo disponível.",
+        "note": "Exercícios redistribuídos em dois treinos, com menos séries para caber no tempo disponível.",
     },
 )
 
 AUDIENCES = (
     {
-        "title": "Estou começando",
+        "title": "Está começando?",
         "description": "Veja como fazer os exercícios no app e envie um vídeo seu para receber orientações sobre a execução.",
     },
     {
-        "title": "Já treino, mas parei de evoluir",
-        "description": "Vamos revisar suas cargas, séries e repetições para entender onde o treino parou de funcionar.",
+        "title": "Já treina, mas parou de evoluir?",
+        "description": "Revisão de cargas, séries e repetições para identificar o que pode estar limitando sua evolução.",
     },
     {
-        "title": "Minha rotina muda toda semana",
-        "description": "Se os horários apertarem ou você precisar treinar em casa, Jériton adapta o plano ao que estiver disponível.",
+        "title": "Sua rotina muda toda semana?",
+        "description": "Ajustes no plano quando os horários apertam ou quando você precisa treinar em casa.",
     },
 )
 
 MENTOR = {
     "formation": "Licenciatura e Bacharelado em Educação Física — FESURV/UNIRV",
-    "experience": "Jériton atua na preparação física de atletas e é proprietário da MOV, centro de reabilitação, prevenção e performance. Sua trajetória inclui o trabalho no Kheybar Club, no Irã.",
+    "experience": "Eu atuo na preparação física de atletas e sou proprietário da MOV, centro de reabilitação, prevenção e performance. Também trabalhei no Kheybar Club, no Irã.",
     "credentials": ("FBS Level 1/2", "Especialização em Personal Trainer — IBRAP"),
 }
 
@@ -88,9 +88,8 @@ TESTIMONIALS = (
         "video": "video/le.webm",
         "poster": "img/le.webp",
         "summary": (
-            "Quando decidiu correr em montanhas, Lê procurou Jériton na MOV. "
-            "Ela conta como passou da musculação à preparação para as trilhas "
-            "e relembra os pódios que conquistou."
+            "Da musculação às corridas de montanha, com preparação na MOV. "
+            "Um relato sobre a transição para as trilhas e os pódios conquistados."
         ),
         "transcript": (
             "Eu sou a Lê, corredora de trail. Subo as montanhas por aí afora no Brasil. "
@@ -110,7 +109,7 @@ TESTIMONIALS = (
 FAQS = (
     (
         "Como funciona a mentoria online?",
-        "Você começa com uma avaliação inicial. A partir dela, Jériton prepara seu treino no aplicativo e acompanha dúvidas, execução e evolução para orientar os ajustes.",
+        "Você começa com uma avaliação inicial e recebe seu treino personalizado no app. Durante a mentoria, pode tirar dúvidas, enviar vídeos da execução e receber ajustes conforme evolui.",
     ),
     (
         "O treino é individual?",
@@ -118,7 +117,7 @@ FAQS = (
     ),
     (
         "Posso treinar em casa ou no condomínio?",
-        "Sim. Jériton considera o espaço e os equipamentos disponíveis na hora de montar o seu plano.",
+        "Sim. O espaço e os equipamentos disponíveis são considerados na montagem do seu plano.",
     ),
     (
         "Como recebo os treinos?",
@@ -126,11 +125,11 @@ FAQS = (
     ),
     (
         "Posso enviar vídeos dos exercícios?",
-        "Sim. Você pode enviar vídeos da execução para receber orientações e correções de Jériton.",
+        "Sim. Envie vídeos dos exercícios para receber orientações e correções de execução.",
     ),
     (
         "Como funcionam os ajustes?",
-        "Jériton ajusta o planejamento conforme a execução, a evolução, o retorno sobre os treinos e mudanças na sua rotina.",
+        "Ajustes no planejamento a partir da execução dos exercícios, da sua evolução, do seu retorno sobre os treinos e de mudanças na rotina.",
     ),
     (
         "A mentoria funciona para iniciantes?",
